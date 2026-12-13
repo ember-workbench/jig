@@ -13,11 +13,11 @@
   "author": "Joe Gaudet joe@joegaudet.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joegaudet/jig.git",
+    "url": "git+https://github.com/ember-workbench/jig.git",
     "directory": "packages/core"
   },
   "homepage": "https://ember-workbench.dev/jig/",
-  "bugs": "https://github.com/joegaudet/jig/issues",
+  "bugs": "https://github.com/ember-workbench/jig/issues",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
