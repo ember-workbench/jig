@@ -1,5 +1,5 @@
 {
-  "repo": "joegaudet/jig",
+  "repo": "ember-workbench/jig",
   "npm": {
     "packages": "packages/*"
   },
