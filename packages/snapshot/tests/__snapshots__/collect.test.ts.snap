@@ -1,0 +1,4738 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`exportDesignSystem > exports a build with no stories and keeps the docs prose of a folder 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 0,
+ "tokens": 8,
+ "exported": [],
+ "failed": [],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(4px * 2)\` is not a valid value."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Acme",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": "#111",
+        "usage": "Used for color."
+      },
+      {
+        "name": "alias",
+        "value": "{bg}",
+        "usage": "Declared on :root."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme</h1>
+<p class="cover-tagline">0 components and 3 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme
+
+Acme is a design system that Jig exported from 0 stories. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#111\` | Used for color. |
+| \`alias\` | \`{bg}\` | \`{bg}\` | Declared on :root. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(4px * 2)\` is not a valid value.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Acme",
+  "namespace": "Acme",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 0 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > exports stories, docs, tokens and CSS, and closes the browser and the server 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Button/README.md",
+  "project/components/Button/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 1,
+ "tokens": 8,
+ "exported": [
+  "UI/Button/Primary"
+ ],
+ "failed": [
+  "UI/Broken"
+ ],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(4px * 2)\` is not a valid value.",
+  "The story \\"UI/Broken\\": it failed in the canvas."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Acme",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": "#111",
+        "usage": "Used for color."
+      },
+      {
+        "name": "alias",
+        "value": "{bg}",
+        "usage": "Declared on :root."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Button/README.md
+# Button
+
+The button docs.
+
+## Stories
+
+- Primary
+
+## Controls
+
+| Story | Control | Type | Default | Options | Description |
+|---|---|---|---|---|---|
+| Primary | \`label\` | \`select\` | \`Go\` | string, number | The label |
+| Primary | \`size\` | \`number\` | \`1\` |  | Size |
+
+## Actions
+
+| Story | Action | Description |
+|---|---|---|
+| Primary | \`onClick\` | Fires |
+
+Static rendition of the Jig stories: UI/Button/Primary.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=56 subtitle="Primary" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Primary</p>
+<div class="jig-ds-story"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme</h1>
+<p class="cover-tagline">1 component and 3 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme
+
+Acme is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#111\` | Used for color. |
+| \`alias\` | \`{bg}\` | \`{bg}\` | Declared on :root. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Button** (UI): The button docs.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(4px * 2)\` is not a valid value.
+- The story "UI/Broken": it failed in the canvas.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Acme",
+  "namespace": "Acme",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > leaves out a theme that no try changes, and a media try only for dark 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Button/README.md",
+  "project/components/Button/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 1,
+ "tokens": 7,
+ "exported": [
+  "UI/Button/Primary"
+ ],
+ "failed": [
+  "UI/Broken"
+ ],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.",
+  "The story \\"UI/Broken\\": it failed in the canvas."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Acme",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "night",
+        "name": "Night"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "night": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": "#111",
+        "usage": "Used for color."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Button/README.md
+# Button
+
+The button docs.
+
+## Stories
+
+- Primary
+
+## Controls
+
+| Story | Control | Type | Default | Options | Description |
+|---|---|---|---|---|---|
+| Primary | \`label\` | \`select\` | \`Go\` | string, number | The label |
+| Primary | \`size\` | \`number\` | \`1\` |  | Size |
+
+## Actions
+
+| Story | Action | Description |
+|---|---|---|
+| Primary | \`onClick\` | Fires |
+
+Static rendition of the Jig stories: UI/Button/Primary.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=56 subtitle="Primary" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Primary</p>
+<div class="jig-ds-story"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme</h1>
+<p class="cover-tagline">1 component and 2 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme
+
+Acme is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Night)
+
+| Token | Light | Night | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#111\` | Used for color. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Button** (UI): The button docs.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.
+- The story "UI/Broken": it failed in the canvas.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="night">Night</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","night":"night"};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of ["night"]) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Acme",
+  "namespace": "Acme",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="night">Night</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","night":"night"};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of ["night"]) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > lists the actions of a story that has no docs page when other stories have one 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Button/README.md",
+  "project/components/Button/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 1,
+ "tokens": 8,
+ "exported": [
+  "UI/Button/Primary",
+  "UI/Button/Other"
+ ],
+ "failed": [],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(4px * 2)\` is not a valid value.",
+  "The actions of the story \\"UI/Button/Other\\": it has no docs page."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Acme",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": "#111",
+        "usage": "Used for color."
+      },
+      {
+        "name": "alias",
+        "value": "{bg}",
+        "usage": "Declared on :root."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Button/README.md
+# Button
+
+The button docs.
+
+## Stories
+
+- Primary
+- Other
+
+## Controls
+
+| Story | Control | Type | Default | Options | Description |
+|---|---|---|---|---|---|
+| Primary | \`label\` | \`select\` | \`Go\` | string, number | The label |
+| Primary | \`size\` | \`number\` | \`1\` |  | Size |
+
+## Actions
+
+| Story | Action | Description |
+|---|---|---|
+| Primary | \`onClick\` | Fires |
+
+Static rendition of the Jig stories: UI/Button/Primary, UI/Button/Other.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=96 subtitle="Primary, Other" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Primary</p>
+<div class="jig-ds-story"><b>p</b></div>
+<p class="jig-ds-caption">Other</p>
+<div class="jig-ds-story"><b>o</b></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme</h1>
+<p class="cover-tagline">1 component and 3 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme
+
+Acme is a design system that Jig exported from 2 stories. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#111\` | Used for color. |
+| \`alias\` | \`{bg}\` | \`{bg}\` | Declared on :root. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Button** (UI): The button docs.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(4px * 2)\` is not a valid value.
+- The actions of the story "UI/Button/Other": it has no docs page.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><b>p</b></div></figure>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Other"><figcaption>Other</figcaption><div style="padding: 16px;"><b>o</b></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Acme",
+  "namespace": "Acme",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 2 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><b>p</b></div></figure>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Other"><figcaption>Other</figcaption><div style="padding: 16px;"><b>o</b></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > names a story with no docs, a build with no action lists, and the same name twice 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Card/README.md",
+  "project/components/Card/preview.html",
+  "project/components/OtherCard/README.md",
+  "project/components/OtherCard/preview.html",
+  "project/components/ThirdCard/README.md",
+  "project/components/ThirdCard/preview.html",
+  "project/components/Card2/README.md",
+  "project/components/Card2/preview.html",
+  "project/components/Card3/README.md",
+  "project/components/Card3/preview.html",
+  "project/components/Solo/README.md",
+  "project/components/Solo/preview.html",
+  "project/components/ComponentsCover/README.md",
+  "project/components/ComponentsCover/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 7,
+ "tokens": 8,
+ "exported": [
+  "UI/Card/A",
+  "UI/Card/B",
+  "Other/Card/C",
+  "Third/Card/D",
+  "W/Other/Card/E",
+  "V/Other/Card/F",
+  "Solo",
+  "Cover"
+ ],
+ "failed": [],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(4px * 2)\` is not a valid value.",
+  "The actions of the stories: the docs pages of this build do not list them. Build the stories again with a newer Jig to export them."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Design system",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": "#111",
+        "usage": "Used for color."
+      },
+      {
+        "name": "alias",
+        "value": "{bg}",
+        "usage": "Declared on :root."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Card/README.md
+# Card
+
+Card: 2 stories.
+
+## Stories
+
+- A
+- B
+
+Static rendition of the Jig stories: UI/Card/A, UI/Card/B.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Card/preview.html
+<!-- @dsCard group="UI" height=96 subtitle="A, B" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">A</p>
+<div class="jig-ds-story"><b>a</b></div>
+<p class="jig-ds-caption">B</p>
+<div class="jig-ds-story"><b>b</b></div>
+</body>
+</html>
+
+=== project/components/OtherCard/README.md
+# OtherCard
+
+OtherCard: 1 story.
+
+## Stories
+
+- C
+
+Static rendition of the Jig stories: Other/Card/C.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/OtherCard/preview.html
+<!-- @dsCard group="Other" height=56 subtitle="C" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OtherCard</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">C</p>
+<div class="jig-ds-story"><b>c</b></div>
+</body>
+</html>
+
+=== project/components/ThirdCard/README.md
+# ThirdCard
+
+ThirdCard: 1 story.
+
+## Stories
+
+- D
+
+Static rendition of the Jig stories: Third/Card/D.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/ThirdCard/preview.html
+<!-- @dsCard group="Third" height=56 subtitle="D" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ThirdCard</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">D</p>
+<div class="jig-ds-story"><b>d</b></div>
+</body>
+</html>
+
+=== project/components/Card2/README.md
+# Card2
+
+Card2: 1 story.
+
+## Stories
+
+- E
+
+Static rendition of the Jig stories: W/Other/Card/E.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Card2/preview.html
+<!-- @dsCard group="Other" height=56 subtitle="E" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card2</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">E</p>
+<div class="jig-ds-story"><b>e</b></div>
+</body>
+</html>
+
+=== project/components/Card3/README.md
+# Card3
+
+Card3: 1 story.
+
+## Stories
+
+- F
+
+Static rendition of the Jig stories: V/Other/Card/F.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Card3/preview.html
+<!-- @dsCard group="Other" height=56 subtitle="F" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card3</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">F</p>
+<div class="jig-ds-story"><b>f</b></div>
+</body>
+</html>
+
+=== project/components/Solo/README.md
+# Solo
+
+Solo: 1 story.
+
+## Stories
+
+- Solo
+
+Static rendition of the Jig stories: Solo.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Solo/preview.html
+<!-- @dsCard group="Components" height=56 subtitle="Solo" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solo</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Solo</p>
+<div class="jig-ds-story"><b>s</b></div>
+</body>
+</html>
+
+=== project/components/ComponentsCover/README.md
+# ComponentsCover
+
+ComponentsCover: 1 story.
+
+## Stories
+
+- ComponentsCover
+
+Static rendition of the Jig stories: Cover.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/ComponentsCover/preview.html
+<!-- @dsCard group="Components" height=56 subtitle="ComponentsCover" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ComponentsCover</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">ComponentsCover</p>
+<div class="jig-ds-story"></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 118px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 118px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Design<br>system</h1>
+<p class="cover-tagline">7 components and 3 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Design system
+
+Design system is a design system that Jig exported from 8 stories. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#111\` | Used for color. |
+| \`alias\` | \`{bg}\` | \`{bg}\` | Declared on :root. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Card** (UI): Card: 2 stories.
+- **OtherCard** (Other): OtherCard: 1 story.
+- **ThirdCard** (Third): ThirdCard: 1 story.
+- **Card2** (Other): Card2: 1 story.
+- **Card3** (Other): Card3: 1 story.
+- **Solo** (Components): Solo: 1 story.
+- **ComponentsCover** (Components): ComponentsCover: 1 story.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(4px * 2)\` is not a valid value.
+- The actions of the stories: the docs pages of this build do not list them. Build the stories again with a newer Jig to export them.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Design system</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-card">Card</a></li></ul>
+<h2>Other</h2>
+<ul><li><a href="#other-card">OtherCard</a></li><li><a href="#w-other-card">Card2</a></li><li><a href="#v-other-card">Card3</a></li></ul>
+<h2>Third</h2>
+<ul><li><a href="#third-card">ThirdCard</a></li></ul>
+<h2>Components</h2>
+<ul><li><a href="#solo">Solo</a></li><li><a href="#cover">ComponentsCover</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-card"><h3>Card</h3><p>Card: 2 stories.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Card/A"><figcaption>A</figcaption><div style="padding: 16px;"><b>a</b></div></figure>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Card/B"><figcaption>B</figcaption><div style="padding: 16px;"><b>b</b></div></figure></section></section>
+<section class="jig-ks-group"><h2>Other</h2>
+<section class="jig-ks-component" id="other-card"><h3>OtherCard</h3><p>OtherCard: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Other/Card/C"><figcaption>C</figcaption><div style="padding: 16px;"><b>c</b></div></figure></section>
+<section class="jig-ks-component" id="w-other-card"><h3>Card2</h3><p>Card2: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="W/Other/Card/E"><figcaption>E</figcaption><div style="padding: 16px;"><b>e</b></div></figure></section>
+<section class="jig-ks-component" id="v-other-card"><h3>Card3</h3><p>Card3: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="V/Other/Card/F"><figcaption>F</figcaption><div style="padding: 16px;"><b>f</b></div></figure></section></section>
+<section class="jig-ks-group"><h2>Third</h2>
+<section class="jig-ks-component" id="third-card"><h3>ThirdCard</h3><p>ThirdCard: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Third/Card/D"><figcaption>D</figcaption><div style="padding: 16px;"><b>d</b></div></figure></section></section>
+<section class="jig-ks-group"><h2>Components</h2>
+<section class="jig-ks-component" id="solo"><h3>Solo</h3><p>Solo: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Solo"><figcaption>Solo</figcaption><div style="padding: 16px;"><b>s</b></div></figure></section>
+<section class="jig-ks-component" id="cover"><h3>ComponentsCover</h3><p>ComponentsCover: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Cover"><figcaption>ComponentsCover</figcaption><div style="padding: 16px;"></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Design system",
+  "namespace": "DesignSystem",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 8 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Design system</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-card">Card</a></li></ul>
+<h2>Other</h2>
+<ul><li><a href="#other-card">OtherCard</a></li><li><a href="#w-other-card">Card2</a></li><li><a href="#v-other-card">Card3</a></li></ul>
+<h2>Third</h2>
+<ul><li><a href="#third-card">ThirdCard</a></li></ul>
+<h2>Components</h2>
+<ul><li><a href="#solo">Solo</a></li><li><a href="#cover">ComponentsCover</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-card"><h3>Card</h3><p>Card: 2 stories.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Card/A"><figcaption>A</figcaption><div style="padding: 16px;"><b>a</b></div></figure>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Card/B"><figcaption>B</figcaption><div style="padding: 16px;"><b>b</b></div></figure></section></section>
+<section class="jig-ks-group"><h2>Other</h2>
+<section class="jig-ks-component" id="other-card"><h3>OtherCard</h3><p>OtherCard: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Other/Card/C"><figcaption>C</figcaption><div style="padding: 16px;"><b>c</b></div></figure></section>
+<section class="jig-ks-component" id="w-other-card"><h3>Card2</h3><p>Card2: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="W/Other/Card/E"><figcaption>E</figcaption><div style="padding: 16px;"><b>e</b></div></figure></section>
+<section class="jig-ks-component" id="v-other-card"><h3>Card3</h3><p>Card3: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="V/Other/Card/F"><figcaption>F</figcaption><div style="padding: 16px;"><b>f</b></div></figure></section></section>
+<section class="jig-ks-group"><h2>Third</h2>
+<section class="jig-ks-component" id="third-card"><h3>ThirdCard</h3><p>ThirdCard: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Third/Card/D"><figcaption>D</figcaption><div style="padding: 16px;"><b>d</b></div></figure></section></section>
+<section class="jig-ks-group"><h2>Components</h2>
+<section class="jig-ks-component" id="solo"><h3>Solo</h3><p>Solo: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Solo"><figcaption>Solo</figcaption><div style="padding: 16px;"><b>s</b></div></figure></section>
+<section class="jig-ks-component" id="cover"><h3>ComponentsCover</h3><p>ComponentsCover: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="Cover"><figcaption>ComponentsCover</figcaption><div style="padding: 16px;"></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > reads the CSS of sheets: imports, fonts and a sheet from another origin 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Button/README.md",
+  "project/components/Button/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 1,
+ "tokens": 8,
+ "exported": [
+  "UI/Button/Primary"
+ ],
+ "failed": [
+  "UI/Broken"
+ ],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(4px * 2)\` is not a valid value.",
+  "The stylesheet https://other.test/a.css: it is from another origin.",
+  "The story \\"UI/Broken\\": it failed in the canvas."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Acme",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": "#111",
+        "usage": "Used for color."
+      },
+      {
+        "name": "alias",
+        "value": "{bg}",
+        "usage": "Declared on :root."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+@import url("https://fonts.googleapis.com/css?a");
+@import url("https://fonts.googleapis.com/css?b");
+:root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+:root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+
+
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+
+=== project/components/Button/README.md
+# Button
+
+The button docs.
+
+## Stories
+
+- Primary
+
+## Controls
+
+| Story | Control | Type | Default | Options | Description |
+|---|---|---|---|---|---|
+| Primary | \`label\` | \`select\` | \`Go\` | string, number | The label |
+| Primary | \`size\` | \`number\` | \`1\` |  | Size |
+
+## Actions
+
+| Story | Action | Description |
+|---|---|---|
+| Primary | \`onClick\` | Fires |
+
+Static rendition of the Jig stories: UI/Button/Primary.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=56 subtitle="Primary" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?b">
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Primary</p>
+<div class="jig-ds-story"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?b">
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme</h1>
+<p class="cover-tagline">1 component and 3 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme
+
+Acme is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#111\` | Used for color. |
+| \`alias\` | \`{bg}\` | \`{bg}\` | Declared on :root. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Button** (UI): The button docs.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(4px * 2)\` is not a valid value.
+- The stylesheet https://other.test/a.css: it is from another origin.
+- The story "UI/Broken": it failed in the canvas.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?b">
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://127.0.0.1:1/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Acme",
+  "namespace": "Acme",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?b">
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://127.0.0.1:1/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":""};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of []) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > tries a class and the media query for a theme, and keeps the first that changes a value 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Button/README.md",
+  "project/components/Button/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 1,
+ "tokens": 7,
+ "exported": [
+  "UI/Button/Primary"
+ ],
+ "failed": [
+  "UI/Broken"
+ ],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.",
+  "The story \\"UI/Broken\\": it failed in the canvas."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Acme",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": {
+          "light": "#111",
+          "dark": "#eee"
+        },
+        "usage": "Used for color."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Button/README.md
+# Button
+
+The button docs.
+
+## Stories
+
+- Primary
+
+## Controls
+
+| Story | Control | Type | Default | Options | Description |
+|---|---|---|---|---|---|
+| Primary | \`label\` | \`select\` | \`Go\` | string, number | The label |
+| Primary | \`size\` | \`number\` | \`1\` |  | Size |
+
+## Actions
+
+| Story | Action | Description |
+|---|---|---|
+| Primary | \`onClick\` | Fires |
+
+Static rendition of the Jig stories: UI/Button/Primary.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=56 subtitle="Primary" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Primary</p>
+<div class="jig-ds-story"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme</h1>
+<p class="cover-tagline">1 component and 2 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme
+
+Acme is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#eee\` | Used for color. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Button** (UI): The button docs.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.
+- The story "UI/Broken": it failed in the canvas.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":"dark"};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of ["dark"]) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Acme",
+  "namespace": "Acme",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":"dark"};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of ["dark"]) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > uses the dark media query when no class changes a value 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Button/README.md",
+  "project/components/Button/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 1,
+ "tokens": 7,
+ "exported": [
+  "UI/Button/Primary"
+ ],
+ "failed": [
+  "UI/Broken"
+ ],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.",
+  "The story \\"UI/Broken\\": it failed in the canvas."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Acme",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": {
+          "light": "#111",
+          "dark": "#eee"
+        },
+        "usage": "Used for color."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Button/README.md
+# Button
+
+The button docs.
+
+## Stories
+
+- Primary
+
+## Controls
+
+| Story | Control | Type | Default | Options | Description |
+|---|---|---|---|---|---|
+| Primary | \`label\` | \`select\` | \`Go\` | string, number | The label |
+| Primary | \`size\` | \`number\` | \`1\` |  | Size |
+
+## Actions
+
+| Story | Action | Description |
+|---|---|---|
+| Primary | \`onClick\` | Fires |
+
+Static rendition of the Jig stories: UI/Button/Primary.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=56 subtitle="Primary" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Primary</p>
+<div class="jig-ds-story"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme</h1>
+<p class="cover-tagline">1 component and 2 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme
+
+Acme is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`bg\` | \`#fff\` | \`#000\` | Used for background. |
+| \`fg\` | \`#111\` | \`#eee\` | Used for color. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Button** (UI): The button docs.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.
+- The story "UI/Broken": it failed in the canvas.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":"dark"};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of ["dark"]) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Acme",
+  "namespace": "Acme",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme</h1>
+<label>Theme <select data-jig-ks-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+<script>
+const classes = {"light":"","dark":"dark"};
+document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
+  const theme = event.target.value
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+  for (const name of ["dark"]) root.classList.toggle(name, name === classes[theme])
+})
+</script>
+</body>
+</html>
+"
+`;
+
+exports[`exportDesignSystem > uses the title option, the viewport and one theme that the page does not switch 1`] = `
+"{
+ "files": [
+  "project/tokens.json",
+  "project/components/bundle.css",
+  "project/components/Button/README.md",
+  "project/components/Button/preview.html",
+  "project/components/Cover/preview.html",
+  "project/README.md",
+  "kitchen-sink.html",
+  "project/design-system.json"
+ ],
+ "components": 1,
+ "tokens": 7,
+ "exported": [
+  "UI/Button/Primary"
+ ],
+ "failed": [
+  "UI/Broken"
+ ],
+ "notExported": [
+  "\`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.",
+  "\`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.",
+  "\`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.",
+  "The story \\"UI/Broken\\": it failed in the canvas."
+ ]
+}
+=== project/tokens.json
+{
+  "name": "Mine",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "TIME"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg",
+        "value": "#fff",
+        "usage": "Used for background."
+      },
+      {
+        "name": "fg",
+        "value": "#111",
+        "usage": "Used for color."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "depends on user agent",
+      "mono": "monospace"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "medium"
+          },
+          {
+            "name": "h1",
+            "fontSize": "2em"
+          },
+          {
+            "name": "h2",
+            "fontSize": "1.5em"
+          },
+          {
+            "name": "h3",
+            "fontSize": "1.17em"
+          },
+          {
+            "name": "small",
+            "fontSize": "smaller"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "code",
+            "fontSize": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-five",
+        "value": "5px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-four",
+        "value": "4px",
+        "usage": "Used for padding, margin, top, left."
+      },
+      {
+        "name": "pad-many",
+        "value": "1px",
+        "usage": "Used for padding, margin, top, left and more."
+      },
+      {
+        "name": "space-solo",
+        "value": "2px",
+        "usage": "Used by the tokens user."
+      },
+      {
+        "name": "pad",
+        "value": "4px",
+        "usage": "Used for padding, margin."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+:root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+
+=== project/components/Button/README.md
+# Button
+
+The button docs.
+
+## Stories
+
+- Primary
+
+## Controls
+
+| Story | Control | Type | Default | Options | Description |
+|---|---|---|---|---|---|
+| Primary | \`label\` | \`select\` | \`Go\` | string, number | The label |
+| Primary | \`size\` | \`number\` | \`1\` |  | Size |
+
+## Actions
+
+| Story | Action | Description |
+|---|---|---|
+| Primary | \`onClick\` | Fires |
+
+Static rendition of the Jig stories: UI/Button/Primary.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=56 subtitle="Primary" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: var(--bg); color: var(--fg); }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Primary</p>
+<div class="jig-ds-story"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mine</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-fg { fill: var(--fg); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: depends on user agent; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: fg (ink, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in fg, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 120px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-fg" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-fg" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Mine</h1>
+<p class="cover-tagline">1 component and 2 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Mine
+
+Mine is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light)
+
+| Token | Light | Usage |
+|---|---|---|
+| \`bg\` | \`#fff\` | Used for background. |
+| \`fg\` | \`#111\` | Used for color. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`space-five\` | \`5px\` | Used for padding, margin, top, left and more. |
+| \`space-four\` | \`4px\` | Used for padding, margin, top, left. |
+| \`pad-many\` | \`1px\` | Used for padding, margin, top, left and more. |
+| \`space-solo\` | \`2px\` | Used by the tokens user. |
+| \`pad\` | \`4px\` | Used for padding, margin. |
+
+### Type
+
+- \`sans\`: depends on user agent
+- \`mono\`: monospace
+- Text \`body\`: medium
+- Text \`h1\`: 2em
+- Text \`h2\`: 1.5em
+- Text \`h3\`: 1.17em
+- Text \`small\`: smaller
+- Mono \`code\`: medium
+
+## Components
+
+- **Button** (UI): The button docs.
+
+## Not exported
+
+- \`--user\`: \`var(--space-solo) var(--pad-many)\` is not a valid colour, and has no token family.
+- \`--alias\`: \`var(--bg)\` is not a valid colour, and has no token family.
+- \`--gap\`: \`calc(var(--pad)*2)\` is not a valid value.
+- The story "UI/Broken": it failed in the canvas.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Mine</h1>
+
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "TIME"
+  },
+  "title": "Mine",
+  "namespace": "Mine",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "TIME",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+
+=== sink
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine: kitchen sink</title>
+
+<style>
+:root { --space-five: 5px; --space-four: 4px; --pad-many: 1px; --space-solo: 2px; --user: var(--space-solo) var(--pad-many); --bg: #fff; --fg: #111; --pad: 4px; --alias: var(--bg); --gap: calc(var(--pad)*2); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
+.five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
+.four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
+.p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
+@media (prefers-color-scheme: dark) {
+:root { --bg: #000; }
+}
+.btn { background: var(--bg); color: var(--fg); padding: var(--pad); }
+.u1,.u2,.u3,.u4,.u5 { margin: var(--pad-many); }
+.u1 { color: var(--pad-many); }
+[data-theme] { color: blue; }
+@media (min-width: 10px) {
+.btn { margin: var(--pad); }
+}
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Mine</h1>
+
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>The button docs.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Button/Primary"><figcaption>Primary</figcaption><div style="padding: 16px;"><button class="btn">Go</button><input value="x"><input type="checkbox" checked="">
+  <input type="radio"><textarea>hello</textarea><select><option selected="">A</option><option>B</option></select>
+  <img src="http://localhost:3000/a.png"><a id="keep">l</a>
+  <i id="emberx"></i></div></figure></section></section>
+</main>
+</div>
+
+</body>
+</html>
+"
+`;

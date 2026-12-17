@@ -413,6 +413,15 @@ describe('writeDesignSystem', () => {
   })
 })
 
+describe('kitchenSink with themes that are not valid', () => {
+  it('reads the class name of each theme, also when there is one theme', () => {
+    const bad = (themes: unknown) => ({ ...model(), themes }) as unknown as DesignSystemModel
+    expect(() => kitchenSink(bad([null]))).toThrow(TypeError)
+    expect(() => kitchenSink(bad([null]))).toThrow(/reading 'className'/)
+    expect(() => kitchenSink(bad(5))).toThrow('model.themes.map is not a function')
+  })
+})
+
 describe('kitchenSink', () => {
   const html = kitchenSink(model())
 

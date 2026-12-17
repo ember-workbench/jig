@@ -109,101 +109,141 @@ const ALIAS = /^var\(\s*(--[\w-]+)\s*\)$/
 const title = (id: string) => id[0]!.toUpperCase() + id.slice(1)
 const used = (source: TokenSource) => source.usage ?? 'Declared on :root.'
 
-/**
- * Maps the custom properties and computed styles of a page to the token families of the
- * format. What has no valid value or no family goes to `notExported`, with the reason.
- */
-export function mapTokens(input: TokenInput): { tokens: TokensJson; notExported: string[] } {
-  const notExported: string[] = []
-  const [first = 'light', ...others] = input.themes
+/** What the mapping steps share: the theme ids, the names in use and the list of problems. */
+interface MapContext {
+  first: string
+  others: string[]
+  notExported: string[]
+  unique: (property: string) => string
+  lists: LengthFamilies
+  families: Record<string, string>
+  /** The ids of the themes that change the value of a colour. */
+  changed: Set<string>
+}
+
+function uniqueNamer(): (property: string) => string {
   const names = new Set<string>()
-  const unique = (property: string) => {
+  return property => {
     const base = tokenName(property) || 'token'
     let name = base
     for (let n = 2; names.has(name); n++) name = `${base}-${n}`
     names.add(name)
     return name
   }
+}
 
-  const colors = new Map<string, TokenSource>()
-  for (const source of input.variables) {
-    if (isColor(source.values[first] ?? '')) colors.set(source.name, source)
+/** The token of a colour that is not an alias. Records the themes whose value differs. */
+function colorValues(
+  property: string,
+  source: TokenSource,
+  context: MapContext,
+): Record<string, string> {
+  const { first, others, notExported, changed } = context
+  const base = colorValue(source.values[first]!)
+  const value: Record<string, string> = { [first]: base }
+  for (const theme of others) {
+    const other = source.values[theme]
+    if (other === undefined) continue
+    if (!isColor(other)) {
+      notExported.push(`\`${property}\` in the ${theme} theme: \`${other}\` is not a valid colour.`)
+    } else if (colorValue(other) !== base) {
+      value[theme] = colorValue(other)
+      changed.add(theme)
+    }
   }
+  return value
+}
+
+/** The colour tokens, and the ids of the themes that change a value. */
+function mapColors(
+  colors: Map<string, TokenSource>,
+  context: MapContext,
+): { color: Token[]; themes: string[] } {
+  const { first, others, unique } = context
   const tokenNames = new Map<string, string>()
   for (const property of colors.keys()) tokenNames.set(property, unique(property))
 
-  const changed = new Set<string>()
+  const { changed } = context
   const color: Token[] = []
   for (const [property, source] of colors) {
     const alias = ALIAS.exec(source.declared)?.[1]
+    const name = tokenNames.get(property)!
     if (alias && tokenNames.has(alias)) {
-      color.push({
-        name: tokenNames.get(property)!,
-        value: `{${tokenNames.get(alias)}}`,
-        usage: used(source),
-      })
+      color.push({ name, value: `{${tokenNames.get(alias)}}`, usage: used(source) })
       continue
     }
-    const base = colorValue(source.values[first]!)
-    const value: Record<string, string> = { [first]: base }
-    for (const theme of others) {
-      const other = source.values[theme]
-      if (other === undefined) continue
-      if (!isColor(other)) {
-        notExported.push(
-          `\`${property}\` in the ${theme} theme: \`${other}\` is not a valid colour.`,
-        )
-      } else if (colorValue(other) !== base) {
-        value[theme] = colorValue(other)
-        changed.add(theme)
-      }
-    }
-    color.push({ name: tokenNames.get(property)!, value, usage: used(source) })
+    color.push({ name, value: colorValues(property, source, context), usage: used(source) })
   }
-  const themes = [first, ...others.filter(theme => changed.has(theme))]
   for (const token of color) {
     if (typeof token.value !== 'string' && Object.keys(token.value).length === 1) {
       token.value = token.value[first]!
     }
   }
+  return { color, themes: [first, ...others.filter(theme => changed.has(theme))] }
+}
 
-  const spacing: Token[] = []
-  const radius: Token[] = []
-  const shadow: Token[] = []
-  const families: Record<string, string> = {}
+/** The font stacks that the format takes. The others go to `notExported`. */
+function mapFamilies(input: TokenInput, { families, notExported }: MapContext): void {
   for (const [key, stack] of Object.entries(input.families)) {
     if (FAMILY_STACK.test(stack)) families[key] = stack
     else notExported.push(`The font family "${key}": \`${stack}\` is not a plain font stack.`)
   }
-  for (const source of input.variables) {
-    if (colors.has(source.name)) continue
-    const property = source.name
-    const value = source.values[first] ?? ''
-    const literal = NOT_LITERAL.test(value) ? (source.px ?? value) : value
-    const name = property.replace(/^--/, '')
-    if (/^font-/.test(name) && !/size|weight|height|leading|tracking/.test(name)) {
-      if (FAMILY_STACK.test(value)) families[name.slice(5)] = value
-      else notExported.push(`\`${property}\`: \`${value}\` is not a plain font stack.`)
-      continue
-    }
-    const family = /shadow/.test(name)
-      ? shadow
-      : /radius|rounded/.test(name)
-        ? radius
-        : /space|gap|pad|spacing/.test(name)
-          ? spacing
-          : undefined
-    const valid =
-      family === shadow ? literal !== '' && !NOT_LITERAL.test(literal) : LENGTH.test(literal)
-    if (family && valid)
-      family.push({ name: unique(property), value: literal, usage: used(source) })
-    else if (family) notExported.push(`\`${property}\`: \`${value}\` is not a valid value.`)
-    else
-      notExported.push(
-        `\`${property}\`: \`${value}\` is not a valid colour, and has no token family.`,
-      )
-  }
+}
 
+interface LengthFamilies {
+  spacing: Token[]
+  radius: Token[]
+  shadow: Token[]
+}
+
+/** The family of a custom property that is not a colour, by the words of its name. */
+function familyOf(name: string, lists: LengthFamilies): Token[] | undefined {
+  if (/shadow/.test(name)) return lists.shadow
+  if (/radius|rounded/.test(name)) return lists.radius
+  if (/space|gap|pad|spacing/.test(name)) return lists.spacing
+  return undefined
+}
+
+/** A font stack in a custom property: `--font-sans`, but not `--font-size`. */
+const isFontName = (name: string) =>
+  /^font-/.test(name) && !/size|weight|height|leading|tracking/.test(name)
+
+/** The literal value of a custom property: its px value when the text is a `calc()` or a `var()`. */
+const literalOf = (source: TokenSource, value: string) =>
+  NOT_LITERAL.test(value) ? (source.px ?? value) : value
+
+/** A shadow is any literal text. The other families take a length. */
+const isValidLength = (isShadow: boolean, literal: string) =>
+  isShadow ? literal !== '' && !NOT_LITERAL.test(literal) : LENGTH.test(literal)
+
+/** Sorts one custom property that is not a colour into a family, or into `notExported`. */
+function mapOther(source: TokenSource, context: MapContext): void {
+  const { notExported, lists, families } = context
+  const property = source.name
+  const value = source.values[context.first] ?? ''
+  const literal = literalOf(source, value)
+  const name = property.replace(/^--/, '')
+  if (isFontName(name)) {
+    if (FAMILY_STACK.test(value)) families[name.slice(5)] = value
+    else notExported.push(`\`${property}\`: \`${value}\` is not a plain font stack.`)
+    return
+  }
+  const family = familyOf(name, lists)
+  const valid = isValidLength(family === lists.shadow, literal)
+  if (family && valid)
+    family.push({ name: context.unique(property), value: literal, usage: used(source) })
+  else if (family) notExported.push(`\`${property}\`: \`${value}\` is not a valid value.`)
+  else
+    notExported.push(
+      `\`${property}\`: \`${value}\` is not a valid colour, and has no token family.`,
+    )
+}
+
+/** The text styles, grouped by the family that the format knows. */
+function mapGroups(
+  input: TokenInput,
+  families: Record<string, string>,
+): TokensJson['type']['groups'] {
   const groups: TokensJson['type']['groups'] = []
   for (const style of input.textStyles) {
     if (!families[style.family]) continue
@@ -218,6 +258,39 @@ export function mapTokens(input: TokenInput): { tokens: TokensJson; notExported:
       ...(weight >= 1 && weight <= 1000 ? { fontWeight: weight } : {}),
     })
   }
+  return groups
+}
+
+/**
+ * Maps the custom properties and computed styles of a page to the token families of the
+ * format. What has no valid value or no family goes to `notExported`, with the reason.
+ */
+export function mapTokens(input: TokenInput): { tokens: TokensJson; notExported: string[] } {
+  const notExported: string[] = []
+  const [first = 'light', ...others] = input.themes
+  const lists: LengthFamilies = { spacing: [], radius: [], shadow: [] }
+  const context: MapContext = {
+    first,
+    others,
+    notExported,
+    unique: uniqueNamer(),
+    lists,
+    families: {},
+    changed: new Set<string>(),
+  }
+
+  const colors = new Map<string, TokenSource>()
+  for (const source of input.variables) {
+    if (isColor(source.values[first] ?? '')) colors.set(source.name, source)
+  }
+  const { color, themes } = mapColors(colors, context)
+
+  mapFamilies(input, context)
+  for (const source of input.variables) {
+    if (!colors.has(source.name)) mapOther(source, context)
+  }
+  const { families } = context
+  const groups = mapGroups(input, families)
 
   return {
     tokens: {
@@ -226,9 +299,9 @@ export function mapTokens(input: TokenInput): { tokens: TokensJson; notExported:
       meta: { source: 'jig', exported: new Date().toISOString() },
       color: { themes: themes.map(id => ({ id, name: title(id) })), tokens: color },
       type: { fonts: [], families, groups },
-      spacing: { tokens: spacing },
-      radius: { tokens: radius },
-      shadow: { tokens: shadow },
+      spacing: { tokens: lists.spacing },
+      radius: { tokens: lists.radius },
+      shadow: { tokens: lists.shadow },
     },
     notExported,
   }
@@ -410,35 +483,28 @@ function componentReadme(component: ComponentModel): string {
 const valueText = (value: Token['value'], theme: string, first: string) =>
   typeof value === 'string' ? value : (value[theme] ?? value[first] ?? '')
 
-function readme(model: DesignSystemModel): string {
-  const { tokens } = model
+/** The colour table of the README: one column for each theme. */
+function colorSection(tokens: TokensJson): string[] {
+  if (!tokens.color.tokens.length) return []
   const themes = tokens.color.themes
   const first = themes[0]?.id ?? 'light'
   const lines = [
-    `# ${model.title}`,
+    `### Colour (${themes.map(theme => theme.name).join(', ')})`,
     '',
-    `${model.title} is a design system that Jig exported from ${plural(model.storyCount, 'story')}. ` +
-      'The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.',
-    '',
-    '## Use the tokens',
-    '',
-    'Use a token by its name. In CSS, the token `primary` is `var(--primary)`. ' +
-      'Use the tokens, not literal values, so that each theme applies.',
-    '',
+    `| Token | ${themes.map(theme => theme.name).join(' | ')} | Usage |`,
+    `|---|${themes.map(() => '---|').join('')}---|`,
   ]
-  if (tokens.color.tokens.length) {
-    lines.push(
-      `### Colour (${themes.map(theme => theme.name).join(', ')})`,
-      '',
-      `| Token | ${themes.map(theme => theme.name).join(' | ')} | Usage |`,
-      `|---|${themes.map(() => '---|').join('')}---|`,
-    )
-    for (const token of tokens.color.tokens) {
-      const values = themes.map(theme => `\`${valueText(token.value, theme.id, first)}\``)
-      lines.push(`| \`${token.name}\` | ${values.join(' | ')} | ${cell(token.usage)} |`)
-    }
-    lines.push('')
+  for (const token of tokens.color.tokens) {
+    const values = themes.map(theme => `\`${valueText(token.value, theme.id, first)}\``)
+    lines.push(`| \`${token.name}\` | ${values.join(' | ')} | ${cell(token.usage)} |`)
   }
+  lines.push('')
+  return lines
+}
+
+/** The tables of the spacing, radius and shadow tokens that the system has. */
+function lengthSections(tokens: TokensJson): string[] {
+  const lines: string[] = []
   for (const family of ['spacing', 'radius', 'shadow'] as const) {
     const list = tokens[family].tokens
     if (!list.length) continue
@@ -447,7 +513,12 @@ function readme(model: DesignSystemModel): string {
       lines.push(`| \`${token.name}\` | \`${cell(String(token.value))}\` | ${cell(token.usage)} |`)
     lines.push('')
   }
-  lines.push('### Type', '')
+  return lines
+}
+
+/** The font families and the text styles. */
+function typeSection(tokens: TokensJson): string[] {
+  const lines = ['### Type', '']
   for (const [name, stack] of Object.entries(tokens.type.families))
     lines.push(`- \`${name}\`: ${stack}`)
   for (const group of tokens.type.groups) {
@@ -460,14 +531,39 @@ function readme(model: DesignSystemModel): string {
       lines.push(`- ${group.name} \`${style.name}\`: ${parts.filter(Boolean).join(', ')}`)
     }
   }
-  lines.push('', '## Components', '')
-  for (const component of model.components) {
-    lines.push(`- **${component.name}** (${component.group}): ${summaryOf(component)}`)
-  }
-  lines.push('', '## Not exported', '')
-  if (model.notExported.length) for (const item of model.notExported) lines.push(`- ${item}`)
-  else lines.push('All tokens and stories were exported.')
-  lines.push('')
+  return lines
+}
+
+function readme(model: DesignSystemModel): string {
+  const { tokens } = model
+  const lines = [
+    `# ${model.title}`,
+    '',
+    `${model.title} is a design system that Jig exported from ${plural(model.storyCount, 'story')}. ` +
+      'The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.',
+    '',
+    '## Use the tokens',
+    '',
+    'Use a token by its name. In CSS, the token `primary` is `var(--primary)`. ' +
+      'Use the tokens, not literal values, so that each theme applies.',
+    '',
+    ...colorSection(tokens),
+    ...lengthSections(tokens),
+    ...typeSection(tokens),
+    '',
+    '## Components',
+    '',
+    ...model.components.map(
+      component => `- **${component.name}** (${component.group}): ${summaryOf(component)}`,
+    ),
+    '',
+    '## Not exported',
+    '',
+    ...(model.notExported.length
+      ? model.notExported.map(item => `- ${item}`)
+      : ['All tokens and stories were exported.']),
+    '',
+  ]
   return lines.join('\n')
 }
 
@@ -557,19 +653,27 @@ function wrap(text: string, max: number): string[] {
   return lines.length ? lines : [text]
 }
 
-/**
- * The cover, from the tokens: the identity colours as blocks of unequal size, one pattern
- * that the radius chooses, and the size of the name. The renderer only draws this plan.
- */
-export function coverPlan(model: DesignSystemModel): CoverPlan {
-  const tokens = model.tokens.color.tokens
+/** Follows the aliases of a colour token (`{primary}`) to its value, at most 8 levels deep. */
+function colorResolver(
+  tokens: Token[],
+): (name: string, depth?: number) => Token['value'] | undefined {
   const byName = new Map(tokens.map(token => [token.name, token]))
   const resolve = (name: string, depth = 0): Token['value'] | undefined => {
     const value = byName.get(name)?.value
     const alias = typeof value === 'string' ? /^\{(.+)\}$/.exec(value)?.[1] : undefined
     return alias && depth < 8 ? resolve(alias, depth + 1) : value
   }
-  const valueOf = (name: string) => JSON.stringify(resolve(name))
+  return resolve
+}
+
+/** The colour tokens that can be blocks: not the page colour, and not a text colour. */
+function usableColors(model: DesignSystemModel): {
+  names: string[]
+  usable: string[]
+  ink: string | undefined
+} {
+  const tokens = model.tokens.color.tokens
+  const resolve = colorResolver(tokens)
   const themes = model.tokens.color.themes.map(theme => theme.id)
   const inTheme = (name: string, theme: string) => {
     const value = resolve(name)
@@ -586,6 +690,17 @@ export function coverPlan(model: DesignSystemModel): CoverPlan {
   const usable = names.filter(
     name => name !== page && !onPage(name) && !(TEXT.test(name) && name !== ink),
   )
+  return { names, usable, ink }
+}
+
+/** The colours of the blocks, with their roles, largest slot first. */
+function pickColors(model: DesignSystemModel): {
+  picked: { token: string; role: string }[]
+  ink: string | undefined
+} {
+  const resolve = colorResolver(model.tokens.color.tokens)
+  const valueOf = (name: string) => JSON.stringify(resolve(name))
+  const { usable, ink } = usableColors(model)
   const plain = usable.filter(name => !STATE.test(name))
   const primary = PRIMARY.map(pattern => shortest(plain, pattern)).find(Boolean)
   const picked: { token: string; role: string }[] = []
@@ -610,7 +725,11 @@ export function coverPlan(model: DesignSystemModel): CoverPlan {
   // last, in the smallest slot.
   for (const name of usable.filter(name => STATE.test(name)))
     if (picked.length < 3) add(name, 'state')
+  return { picked, ink }
+}
 
+/** The spacing steps in px, the unit of the grid and the largest corner radius. */
+function coverScale(model: DesignSystemModel): { steps: number[]; unit: number; radius: number } {
   const steps = model.tokens.spacing.tokens
     .map(token => px(token.value))
     .filter(n => n >= 2)
@@ -618,9 +737,16 @@ export function coverPlan(model: DesignSystemModel): CoverPlan {
   let unit = steps[0] ?? 8
   while (unit > 24) unit /= 2
   const radii = model.tokens.radius.tokens.map(token => px(token.value)).filter(n => n >= 0)
-  const radius = radii.length ? Math.max(...radii) : 0
+  return { steps, unit, radius: radii.length ? Math.max(...radii) : 0 }
+}
+
+/** The blocks of the cover: each colour in its slot, on the grid of `unit`. */
+function coverBlocks(
+  picked: { token: string; role: string }[],
+  { unit, radius }: { unit: number; radius: number },
+): CoverPlan['blocks'] {
   const snap = (n: number) => Math.max(unit, Math.round(n / unit) * unit)
-  const blocks = picked.map(({ token, role }, i) => {
+  return picked.map(({ token, role }, i) => {
     const slot = SLOTS[i]!
     const w = snap(slot.w)
     const h = snap(slot.h)
@@ -634,6 +760,26 @@ export function coverPlan(model: DesignSystemModel): CoverPlan {
       rx: Math.min(radius, w / 2, h / 2),
     }
   })
+}
+
+/** The lines of the name and its size, so that the longest line fits. */
+function coverName(text: string): CoverPlan['name'] {
+  const lines = wrap(text, Math.floor(NAME_WIDTH / (NAME_EM * 64)))
+  const longest = Math.max(...lines.map(line => line.length))
+  // shortcut: a word of more than 11 characters stays at 64px and can be wider than 440px.
+  // Break the word if a system has such a name.
+  const fontSize = Math.min(120, Math.max(64, Math.floor(NAME_WIDTH / (NAME_EM * longest))))
+  return { lines, fontSize, em: NAME_EM }
+}
+
+/**
+ * The cover, from the tokens: the identity colours as blocks of unequal size, one pattern
+ * that the radius chooses, and the size of the name. The renderer only draws this plan.
+ */
+export function coverPlan(model: DesignSystemModel): CoverPlan {
+  const { picked, ink } = pickColors(model)
+  const { steps, unit, radius } = coverScale(model)
+  const blocks = coverBlocks(picked, { unit, radius })
 
   const kind = radius >= 12 ? 'pills' : 'dots'
   const fits = (step: number) => {
@@ -641,12 +787,6 @@ export function coverPlan(model: DesignSystemModel): CoverPlan {
     return count >= 12 && count <= 60
   }
   const step = [...steps, 16].find(fits) ?? 16
-
-  const lines = wrap(model.title, Math.floor(NAME_WIDTH / (NAME_EM * 64)))
-  const longest = Math.max(...lines.map(line => line.length))
-  // shortcut: a word of more than 11 characters stays at 64px and can be wider than 440px.
-  // Break the word if a system has such a name.
-  const fontSize = Math.min(120, Math.max(64, Math.floor(NAME_WIDTH / (NAME_EM * longest))))
   return {
     blocks,
     arrangement: 'a tall slab with satellites',
@@ -659,13 +799,28 @@ export function coverPlan(model: DesignSystemModel): CoverPlan {
     },
     unit,
     radius,
-    name: { lines, fontSize, em: NAME_EM },
+    name: coverName(model.title),
   }
 }
 
 const fillClass = (token: string) => `c-${token.replace(/[^A-Za-z0-9_-]/g, '-')}`
 const shape = (box: CoverShape, token: string) =>
   `<rect class="${fillClass(token)}" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="${box.rx}"/>`
+
+/** The comment of the cover: how the plan came from the tokens. */
+function coverDerivation(model: DesignSystemModel, plan: CoverPlan): string {
+  const { pattern } = plan
+  return [
+    'Cover derivation (Jig).',
+    `Blocks, largest first: ${plan.blocks.map(block => `${block.token} (${block.role}, ${block.w}x${block.h})`).join(', ')}.`,
+    `Arrangement: ${plan.arrangement}, right of x = 480. The slab and the last block bleed off the edges.`,
+    `Pattern: ${pattern.kind === 'pills' ? 'rows of pills' : 'a dot grid'}, ${pattern.units.length} units in ${pattern.token}, at a step of ${pattern.step}px, because ${pattern.why}.`,
+    `Scales: the sides are multiples of ${plan.unit}px (${model.tokens.spacing.tokens.length ? 'the smallest spacing token' : 'there are no spacing tokens, so 8px'}). The corners are ${plan.radius}px (the largest radius token).`,
+    `Name: ${plan.name.fontSize}px, so that its longest line fits in 440px.`,
+  ]
+    .join('\n')
+    .replace(/--/g, '-')
+}
 
 function cover(model: DesignSystemModel): string {
   const plan = coverPlan(model)
@@ -678,16 +833,7 @@ function cover(model: DesignSystemModel): string {
   const classes = used.map(token => `.${fillClass(token)} { fill: var(--${token}); }`).join('\n')
   const { pattern } = plan
   const { families } = model.tokens.type
-  const derivation = [
-    'Cover derivation (Jig).',
-    `Blocks, largest first: ${plan.blocks.map(block => `${block.token} (${block.role}, ${block.w}x${block.h})`).join(', ')}.`,
-    `Arrangement: ${plan.arrangement}, right of x = 480. The slab and the last block bleed off the edges.`,
-    `Pattern: ${pattern.kind === 'pills' ? 'rows of pills' : 'a dot grid'}, ${pattern.units.length} units in ${pattern.token}, at a step of ${pattern.step}px, because ${pattern.why}.`,
-    `Scales: the sides are multiples of ${plan.unit}px (${model.tokens.spacing.tokens.length ? 'the smallest spacing token' : 'there are no spacing tokens, so 8px'}). The corners are ${plan.radius}px (the largest radius token).`,
-    `Name: ${plan.name.fontSize}px, so that its longest line fits in 440px.`,
-  ]
-    .join('\n')
-    .replace(/--/g, '-')
+  const derivation = coverDerivation(model, plan)
   return `<!-- @dsCard height=288 -->
 <!doctype html>
 <html lang="en">
@@ -739,43 +885,41 @@ const KITCHEN_CSS = `
 @media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
 `
 
-/** One HTML page that shows every exported story, with a table of contents. */
-export function kitchenSink(model: DesignSystemModel): string {
-  const groups = new Map<string, ComponentModel[]>()
-  for (const component of model.components) {
-    groups.set(component.group, [...(groups.get(component.group) ?? []), component])
-  }
-  const toc = [...groups]
+const sinkToc = (groups: Map<string, ComponentModel[]>) =>
+  [...groups]
     .map(
       ([group, components]) =>
         `<h2>${escape(group)}</h2>\n<ul>${components.map(c => `<li><a href="#${slug(c.path)}">${escape(c.name)}</a></li>`).join('')}</ul>`,
     )
     .join('\n')
-  const main = [...groups]
-    .map(([group, components]) => {
-      const sections = components.map(component => {
-        const stories = component.stories
-          .map(
-            story =>
-              `<figure class="jig-ks-story" data-jig-ks-story="${escape(story.name)}"><figcaption>${escape(caption(component, story.name))}</figcaption><div style="padding: 16px;">${story.html}</div></figure>`,
-          )
-          .join('\n')
-        return `<section class="jig-ks-component" id="${slug(component.path)}"><h3>${escape(component.name)}</h3><p>${escape(summaryOf(component))}</p>\n${stories}</section>`
-      })
-      return `<section class="jig-ks-group"><h2>${escape(group)}</h2>\n${sections.join('\n')}</section>`
-    })
+
+function sinkSection(component: ComponentModel): string {
+  const stories = component.stories
+    .map(
+      story =>
+        `<figure class="jig-ks-story" data-jig-ks-story="${escape(story.name)}"><figcaption>${escape(caption(component, story.name))}</figcaption><div style="padding: 16px;">${story.html}</div></figure>`,
+    )
     .join('\n')
-  const first = model.themes[0]?.id ?? 'light'
-  const colors = pageColors(model.tokens)
-  const classes = model.themes.map(theme => theme.className).filter(Boolean)
-  const themeSwitch =
-    model.themes.length > 1
-      ? `<label>Theme <select data-jig-ks-theme>${model.themes.map(theme => `<option value="${escape(theme.id)}">${escape(title(theme.id))}</option>`).join('')}</select></label>`
-      : ''
-  const script =
-    model.themes.length > 1
-      ? `<script>
-const classes = ${JSON.stringify(Object.fromEntries(model.themes.map(theme => [theme.id, theme.className ?? ''])))};
+  return `<section class="jig-ks-component" id="${slug(component.path)}"><h3>${escape(component.name)}</h3><p>${escape(summaryOf(component))}</p>\n${stories}</section>`
+}
+
+const sinkMain = (groups: Map<string, ComponentModel[]>) =>
+  [...groups]
+    .map(
+      ([group, components]) =>
+        `<section class="jig-ks-group"><h2>${escape(group)}</h2>\n${components.map(sinkSection).join('\n')}</section>`,
+    )
+    .join('\n')
+
+const sinkThemeSwitch = (themes: DesignSystemModel['themes']) =>
+  themes.length > 1
+    ? `<label>Theme <select data-jig-ks-theme>${themes.map(theme => `<option value="${escape(theme.id)}">${escape(title(theme.id))}</option>`).join('')}</select></label>`
+    : ''
+
+function sinkScript(themes: DesignSystemModel['themes'], classes: unknown[]): string {
+  if (themes.length <= 1) return ''
+  return `<script>
+const classes = ${JSON.stringify(Object.fromEntries(themes.map(theme => [theme.id, theme.className ?? ''])))};
 document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
   const theme = event.target.value
   const root = document.documentElement
@@ -784,7 +928,22 @@ document.querySelector('[data-jig-ks-theme]').addEventListener('change', event =
   for (const name of ${JSON.stringify(classes)}) root.classList.toggle(name, name === classes[theme])
 })
 </script>`
-      : ''
+}
+
+/** One HTML page that shows every exported story, with a table of contents. */
+export function kitchenSink(model: DesignSystemModel): string {
+  const groups = new Map<string, ComponentModel[]>()
+  for (const component of model.components) {
+    groups.set(component.group, [...(groups.get(component.group) ?? []), component])
+  }
+  const toc = sinkToc(groups)
+  const main = sinkMain(groups)
+  const first = model.themes[0]?.id ?? 'light'
+  const colors = pageColors(model.tokens)
+  // The class names are read for each model, also when the page has one theme.
+  const classes = model.themes.map(theme => theme.className).filter(Boolean)
+  const themeSwitch = sinkThemeSwitch(model.themes)
+  const script = sinkScript(model.themes, classes)
   return `<!doctype html>
 <html lang="en" data-theme="${escape(first)}">
 <head>

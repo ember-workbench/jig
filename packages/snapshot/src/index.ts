@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import pixelmatch from 'pixelmatch'
+import type { Page } from 'playwright'
 import { PNG } from 'pngjs'
 import { serve } from './server.js'
 
@@ -38,30 +39,45 @@ export function compare(
   baseline: string,
   { update = false, maxDiffRatio = 0, threshold = 0.1 }: CompareOptions = {},
 ): CompareResult {
-  if (!existsSync(baseline) || update) {
-    mkdirSync(dirname(baseline), { recursive: true })
-    const added = !existsSync(baseline)
-    writeFileSync(baseline, actual)
-    return { status: added ? 'added' : 'updated' }
-  }
+  if (!existsSync(baseline) || update) return writeBaseline(actual, baseline)
   const before = PNG.sync.read(readFileSync(baseline))
   const after = PNG.sync.read(actual)
-  const { width, height } = before
-  let ratio = 1
-  const diff = new PNG({ width, height })
-  if (after.width === width && after.height === height) {
-    ratio =
-      pixelmatch(before.data, after.data, diff.data, width, height, { threshold }) /
-      (width * height)
-  }
+  const diff = new PNG({ width: before.width, height: before.height })
+  const ratio = diffRatio(before, after, diff, threshold)
   if (ratio <= maxDiffRatio) return { status: 'same' }
+  return { status: 'changed', ratio, ...writeChange(actual, diff, baseline) }
+}
+
+/** Writes the image as the baseline. */
+function writeBaseline(actual: Buffer, baseline: string): CompareResult {
+  mkdirSync(dirname(baseline), { recursive: true })
+  const added = !existsSync(baseline)
+  writeFileSync(baseline, actual)
+  return { status: added ? 'added' : 'updated' }
+}
+
+/** The part of the pixels that differ. An image of another size differs in all of them. */
+function diffRatio(before: PNG, after: PNG, diff: PNG, threshold: number): number {
+  const { width, height } = before
+  if (after.width !== width || after.height !== height) return 1
+  return (
+    pixelmatch(before.data, after.data, diff.data, width, height, { threshold }) / (width * height)
+  )
+}
+
+/** Writes the new image and the diff to `.new/` beside the baseline. */
+function writeChange(
+  actual: Buffer,
+  diff: PNG,
+  baseline: string,
+): { actual: string; diff: string } {
   const out = join(dirname(baseline), '.new')
   mkdirSync(out, { recursive: true })
   const name = basename(baseline, '.png')
   const files = { actual: join(out, `${name}.png`), diff: join(out, `${name}.diff.png`) }
   writeFileSync(files.actual, actual)
   writeFileSync(files.diff, PNG.sync.write(diff))
-  return { status: 'changed', ratio, ...files }
+  return files
 }
 
 export interface SnapshotOptions extends CompareOptions {
@@ -121,33 +137,9 @@ export async function snapshot({
     const page = await browser.newPage({ viewport })
     await page.goto(url)
     await page.locator('[data-jig-shell]').waitFor()
-    const words = filter.toLowerCase().split(/\s+/).filter(Boolean)
-    const stories = (
-      await page
-        .locator('[data-jig-story-link]')
-        .evaluateAll(links => links.map(link => link.getAttribute('data-jig-story-link') ?? ''))
-    ).filter(name => words.every(word => name.toLowerCase().includes(word)))
-
-    for (const story of stories) {
-      await page.goto(`${url}?jig-canvas&story=${encodeURIComponent(story)}`)
-      await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
-      const root = page.locator('html')
-      if ((await root.getAttribute('data-jig-snapshot')) === 'skip') {
-        report.skipped.push(story)
-        onResult?.(story, { status: 'skipped' })
-        continue
-      }
-      if ((await root.getAttribute('data-jig-phase')) === 'failed') {
-        const error = (await page.locator('[data-jig-error]').textContent()) ?? undefined
-        report.failed.push(story)
-        onResult?.(story, { status: 'failed', ...(error ? { error } : {}) })
-        continue
-      }
-      const result = compare(
-        await page.screenshot({ animations: 'disabled', caret: 'hide' }),
-        join(dir, fileName(story)),
-        compareOptions,
-      )
+    const run: StoryRun = { page, url, dir, compareOptions }
+    for (const story of await listStories(page, filter)) {
+      const result = await snapshotStory(run, story)
       report[result.status].push(story)
       onResult?.(story, result)
     }
@@ -156,4 +148,42 @@ export async function snapshot({
     server.close()
   }
   return report
+}
+
+type StoryResult = CompareResult | { status: 'skipped' | 'failed'; error?: string }
+
+interface StoryRun {
+  page: Page
+  url: string
+  dir: string
+  compareOptions: CompareOptions
+}
+
+/** The stories of the sidebar whose name has every word of the filter. */
+async function listStories(page: Page, filter: string): Promise<string[]> {
+  const words = filter.toLowerCase().split(/\s+/).filter(Boolean)
+  const names = await page
+    .locator('[data-jig-story-link]')
+    .evaluateAll(links => links.map(link => link.getAttribute('data-jig-story-link') ?? ''))
+  return names.filter(name => words.every(word => name.toLowerCase().includes(word)))
+}
+
+/** Opens the canvas of one story, and compares its screenshot with the baseline. */
+async function snapshotStory(
+  { page, url, dir, compareOptions }: StoryRun,
+  story: string,
+): Promise<StoryResult> {
+  await page.goto(`${url}?jig-canvas&story=${encodeURIComponent(story)}`)
+  await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
+  const root = page.locator('html')
+  if ((await root.getAttribute('data-jig-snapshot')) === 'skip') return { status: 'skipped' }
+  if ((await root.getAttribute('data-jig-phase')) === 'failed') {
+    const error = (await page.locator('[data-jig-error]').textContent()) ?? undefined
+    return { status: 'failed', ...(error ? { error } : {}) }
+  }
+  return compare(
+    await page.screenshot({ animations: 'disabled', caret: 'hide' }),
+    join(dir, fileName(story)),
+    compareOptions,
+  )
 }

@@ -1,0 +1,4494 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`coverPlan, whole output > plans a long alias chain and a large radius 1`] = `
+{
+  "arrangement": "a tall slab with satellites",
+  "blocks": [
+    {
+      "h": 280,
+      "role": "primary",
+      "rx": 40,
+      "token": "primary",
+      "w": 192,
+      "x": 528,
+      "y": -24,
+    },
+    {
+      "h": 128,
+      "role": "ink",
+      "rx": 40,
+      "token": "foreground",
+      "w": 144,
+      "x": 744,
+      "y": 40,
+    },
+    {
+      "h": 72,
+      "role": "accent",
+      "rx": 36,
+      "token": "secondary",
+      "w": 88,
+      "x": 744,
+      "y": 192,
+    },
+    {
+      "h": 56,
+      "role": "other",
+      "rx": 28,
+      "token": "link-0",
+      "w": 96,
+      "x": 904,
+      "y": -24,
+    },
+  ],
+  "name": {
+    "em": 0.62,
+    "fontSize": 101,
+    "lines": [
+      "Acme UI",
+    ],
+  },
+  "pattern": {
+    "kind": "pills",
+    "step": 8,
+    "token": "foreground",
+    "units": [
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 848,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 864,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 880,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 896,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 912,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 928,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 856,
+        "y": 200,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 872,
+        "y": 200,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 888,
+        "y": 200,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 904,
+        "y": 200,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 920,
+        "y": 200,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 936,
+        "y": 200,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 848,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 864,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 880,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 896,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 912,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 928,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 856,
+        "y": 216,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 872,
+        "y": 216,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 888,
+        "y": 216,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 904,
+        "y": 216,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 920,
+        "y": 216,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 936,
+        "y": 216,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 848,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 864,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 880,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 896,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 912,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 928,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 856,
+        "y": 232,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 872,
+        "y": 232,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 888,
+        "y": 232,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 904,
+        "y": 232,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 920,
+        "y": 232,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 936,
+        "y": 232,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 848,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 864,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 880,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 896,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 912,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 928,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 856,
+        "y": 248,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 872,
+        "y": 248,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 888,
+        "y": 248,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 904,
+        "y": 248,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 920,
+        "y": 248,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 936,
+        "y": 248,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 848,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 864,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 880,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 896,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 912,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 928,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 856,
+        "y": 264,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 872,
+        "y": 264,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 888,
+        "y": 264,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 904,
+        "y": 264,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 920,
+        "y": 264,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 12,
+        "x": 936,
+        "y": 264,
+      },
+    ],
+    "why": "the largest radius is 40px, so the corners are round",
+  },
+  "radius": 40,
+  "unit": 8,
+}
+`;
+
+exports[`coverPlan, whole output > plans an alias chain of nine links that ends at the page colour 1`] = `
+{
+  "arrangement": "a tall slab with satellites",
+  "blocks": [
+    {
+      "h": 280,
+      "role": "primary",
+      "rx": 0,
+      "token": "primary",
+      "w": 192,
+      "x": 528,
+      "y": -24,
+    },
+    {
+      "h": 128,
+      "role": "ink",
+      "rx": 0,
+      "token": "foreground",
+      "w": 144,
+      "x": 744,
+      "y": 40,
+    },
+    {
+      "h": 72,
+      "role": "other",
+      "rx": 0,
+      "token": "step-0",
+      "w": 88,
+      "x": 744,
+      "y": 192,
+    },
+  ],
+  "name": {
+    "em": 0.62,
+    "fontSize": 101,
+    "lines": [
+      "Acme UI",
+    ],
+  },
+  "pattern": {
+    "kind": "dots",
+    "step": 16,
+    "token": "foreground",
+    "units": [
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 256,
+      },
+    ],
+    "why": "the largest radius is 0px, so the corners are small",
+  },
+  "radius": 0,
+  "unit": 8,
+}
+`;
+
+exports[`coverPlan, whole output > plans brand, accent, tint and state colours, a deep alias chain 1`] = `
+{
+  "arrangement": "a tall slab with satellites",
+  "blocks": [
+    {
+      "h": 280,
+      "role": "primary",
+      "rx": 16,
+      "token": "brand",
+      "w": 192,
+      "x": 528,
+      "y": -24,
+    },
+    {
+      "h": 128,
+      "role": "ink",
+      "rx": 16,
+      "token": "fg",
+      "w": 144,
+      "x": 744,
+      "y": 40,
+    },
+    {
+      "h": 72,
+      "role": "accent",
+      "rx": 16,
+      "token": "secondary",
+      "w": 88,
+      "x": 744,
+      "y": 192,
+    },
+    {
+      "h": 56,
+      "role": "tint",
+      "rx": 16,
+      "token": "subtle",
+      "w": 96,
+      "x": 904,
+      "y": -24,
+    },
+  ],
+  "name": {
+    "em": 0.62,
+    "fontSize": 64,
+    "lines": [
+      "A very long",
+      "design",
+      "system name",
+    ],
+  },
+  "pattern": {
+    "kind": "pills",
+    "step": 16,
+    "token": "fg",
+    "units": [
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 848,
+        "y": 192,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 880,
+        "y": 192,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 912,
+        "y": 192,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 864,
+        "y": 208,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 896,
+        "y": 208,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 928,
+        "y": 208,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 848,
+        "y": 224,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 880,
+        "y": 224,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 912,
+        "y": 224,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 864,
+        "y": 240,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 896,
+        "y": 240,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 928,
+        "y": 240,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 848,
+        "y": 256,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 880,
+        "y": 256,
+      },
+      {
+        "h": 8,
+        "rx": 4,
+        "w": 24,
+        "x": 912,
+        "y": 256,
+      },
+    ],
+    "why": "the largest radius is 16px, so the corners are round",
+  },
+  "radius": 16,
+  "unit": 2,
+}
+`;
+
+exports[`coverPlan, whole output > plans no tokens 1`] = `
+{
+  "arrangement": "a tall slab with satellites",
+  "blocks": [],
+  "name": {
+    "em": 0.62,
+    "fontSize": 101,
+    "lines": [
+      "Acme UI",
+    ],
+  },
+  "pattern": {
+    "kind": "dots",
+    "step": 16,
+    "token": "",
+    "units": [
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 256,
+      },
+    ],
+    "why": "the largest radius is 0px, so the corners are small",
+  },
+  "radius": 0,
+  "unit": 8,
+}
+`;
+
+exports[`coverPlan, whole output > plans small radius and one long word 1`] = `
+{
+  "arrangement": "a tall slab with satellites",
+  "blocks": [
+    {
+      "h": 275,
+      "role": "primary",
+      "rx": 2,
+      "token": "primary",
+      "w": 187.5,
+      "x": 537.5,
+      "y": -25,
+    },
+    {
+      "h": 125,
+      "role": "ink",
+      "rx": 2,
+      "token": "foreground",
+      "w": 150,
+      "x": 750,
+      "y": 37.5,
+    },
+  ],
+  "name": {
+    "em": 0.62,
+    "fontSize": 64,
+    "lines": [
+      "Supercalifragilistic",
+      "Name",
+    ],
+  },
+  "pattern": {
+    "kind": "dots",
+    "step": 16,
+    "token": "foreground",
+    "units": [
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 256,
+      },
+    ],
+    "why": "the largest radius is 2px, so the corners are small",
+  },
+  "radius": 2,
+  "unit": 12.5,
+}
+`;
+
+exports[`coverPlan, whole output > plans states only 1`] = `
+{
+  "arrangement": "a tall slab with satellites",
+  "blocks": [
+    {
+      "h": 280,
+      "role": "state",
+      "rx": 0,
+      "token": "error",
+      "w": 192,
+      "x": 528,
+      "y": -24,
+    },
+    {
+      "h": 128,
+      "role": "state",
+      "rx": 0,
+      "token": "success",
+      "w": 144,
+      "x": 744,
+      "y": 40,
+    },
+    {
+      "h": 72,
+      "role": "state",
+      "rx": 0,
+      "token": "warning",
+      "w": 88,
+      "x": 744,
+      "y": 192,
+    },
+  ],
+  "name": {
+    "em": 0.62,
+    "fontSize": 101,
+    "lines": [
+      "Acme UI",
+    ],
+  },
+  "pattern": {
+    "kind": "dots",
+    "step": 16,
+    "token": "error",
+    "units": [
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 256,
+      },
+    ],
+    "why": "the largest radius is 0px, so the corners are small",
+  },
+  "radius": 0,
+  "unit": 8,
+}
+`;
+
+exports[`coverPlan, whole output > plans the page colour in one theme 1`] = `
+{
+  "arrangement": "a tall slab with satellites",
+  "blocks": [
+    {
+      "h": 280,
+      "role": "primary",
+      "rx": 0,
+      "token": "primary",
+      "w": 192,
+      "x": 528,
+      "y": -24,
+    },
+    {
+      "h": 128,
+      "role": "ink",
+      "rx": 0,
+      "token": "foreground",
+      "w": 144,
+      "x": 744,
+      "y": 40,
+    },
+    {
+      "h": 72,
+      "role": "accent",
+      "rx": 0,
+      "token": "ring",
+      "w": 88,
+      "x": 744,
+      "y": 192,
+    },
+    {
+      "h": 56,
+      "role": "tint",
+      "rx": 0,
+      "token": "muted",
+      "w": 96,
+      "x": 904,
+      "y": -24,
+    },
+  ],
+  "name": {
+    "em": 0.62,
+    "fontSize": 101,
+    "lines": [
+      "Acme UI",
+    ],
+  },
+  "pattern": {
+    "kind": "dots",
+    "step": 16,
+    "token": "foreground",
+    "units": [
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 192,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 208,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 224,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 240,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 848,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 864,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 880,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 896,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 912,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 928,
+        "y": 256,
+      },
+      {
+        "h": 4,
+        "rx": 2,
+        "w": 4,
+        "x": 944,
+        "y": 256,
+      },
+    ],
+    "why": "the largest radius is 0px, so the corners are small",
+  },
+  "radius": 0,
+  "unit": 8,
+}
+`;
+
+exports[`coverPlan, whole output > writes a cover for each case 1`] = `
+"=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: Canvas; }
+svg { position: absolute; left: 0; top: 0; }
+
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: CanvasText; }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: CanvasText; }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: .
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in , at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 8px (there are no spacing tokens, so 8px). The corners are 0px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+<g class="cover-pattern">
+<rect class="c-" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">0 components and 0 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: Canvas; color: CanvasText; }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`coverPlan, whole output > writes a cover for each case 2`] = `
+"=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: Canvas; }
+svg { position: absolute; left: 0; top: 0; }
+.c-error { fill: var(--error); }
+.c-success { fill: var(--success); }
+.c-warning { fill: var(--warning); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: CanvasText; }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: CanvasText; }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: error (state, 192x280), success (state, 144x128), warning (state, 88x72).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in error, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 8px (there are no spacing tokens, so 8px). The corners are 0px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-error" x="528" y="-24" width="192" height="280" rx="0"/>
+<rect class="c-success" x="744" y="40" width="144" height="128" rx="0"/>
+<rect class="c-warning" x="744" y="192" width="88" height="72" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-error" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-error" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-error" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-error" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-error" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-error" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-error" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-error" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-error" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-error" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-error" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-error" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-error" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-error" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-error" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-error" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-error" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-error" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-error" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-error" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-error" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-error" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-error" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-error" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-error" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-error" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-error" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-error" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-error" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-error" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-error" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-error" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-error" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-error" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-error" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">0 components and 4 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`error\` | \`#f00\` | \`#f00\` | Used. |
+| \`success\` | \`#0f0\` | \`#0f0\` | Used. |
+| \`warning\` | \`#ff0\` | \`#ff0\` | Used. |
+| \`danger\` | \`#e00\` | \`#e00\` | Used. |
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: Canvas; color: CanvasText; }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`coverPlan, whole output > writes a cover for each case 3`] = `
+"=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--background); }
+svg { position: absolute; left: 0; top: 0; }
+.c-primary { fill: var(--primary); }
+.c-foreground { fill: var(--foreground); }
+.c-ring { fill: var(--ring); }
+.c-muted { fill: var(--muted); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--foreground); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--foreground); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: primary (primary, 192x280), foreground (ink, 144x128), ring (accent, 88x72), muted (tint, 96x56).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in foreground, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 8px (there are no spacing tokens, so 8px). The corners are 0px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-primary" x="528" y="-24" width="192" height="280" rx="0"/>
+<rect class="c-foreground" x="744" y="40" width="144" height="128" rx="0"/>
+<rect class="c-ring" x="744" y="192" width="88" height="72" rx="0"/>
+<rect class="c-muted" x="904" y="-24" width="96" height="56" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-foreground" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">0 components and 14 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`background\` | \`#fff\` | \`#000\` | Used. |
+| \`foreground\` | \`#000\` | \`#fff\` | Used. |
+| \`card\` | \`#fff\` | \`#222\` | Used. |
+| \`primary\` | \`#00f\` | \`#33f\` | Used. |
+| \`primary-foreground\` | \`#fff\` | \`#fff\` | Used. |
+| \`muted\` | \`#eee\` | \`#eee\` | Used. |
+| \`border\` | \`#ddd\` | \`#ddd\` | Used. |
+| \`ring\` | \`#a0a\` | \`#a0a\` | Used. |
+| \`chart-1\` | \`#123\` | \`#123\` | Used. |
+| \`chart-2\` | \`#456\` | \`#456\` | Used. |
+| \`chart-3\` | \`#789\` | \`#789\` | Used. |
+| \`x-alias\` | \`{primary}\` | \`{primary}\` | Used. |
+| \`loop-a\` | \`{loop-b}\` | \`{loop-b}\` | Used. |
+| \`loop-b\` | \`{loop-a}\` | \`{loop-a}\` | Used. |
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--background); color: var(--foreground); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`coverPlan, whole output > writes a cover for each case 4`] = `
+"=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A very long design system name</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--bg); }
+svg { position: absolute; left: 0; top: 0; }
+.c-brand { fill: var(--brand); }
+.c-fg { fill: var(--fg); }
+.c-secondary { fill: var(--secondary); }
+.c-subtle { fill: var(--subtle); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: brand (primary, 192x280), fg (ink, 144x128), secondary (accent, 88x72), subtle (tint, 96x56).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: rows of pills, 15 units in fg, at a step of 16px, because the largest radius is 16px, so the corners are round.
+Scales: the sides are multiples of 2px (the smallest spacing token). The corners are 16px (the largest radius token).
+Name: 64px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-brand" x="528" y="-24" width="192" height="280" rx="16"/>
+<rect class="c-fg" x="744" y="40" width="144" height="128" rx="16"/>
+<rect class="c-secondary" x="744" y="192" width="88" height="72" rx="16"/>
+<rect class="c-subtle" x="904" y="-24" width="96" height="56" rx="16"/>
+<g class="cover-pattern">
+<rect class="c-fg" x="848" y="192" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="880" y="192" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="912" y="192" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="864" y="208" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="896" y="208" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="928" y="208" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="848" y="224" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="880" y="224" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="912" y="224" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="864" y="240" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="896" y="240" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="928" y="240" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="848" y="256" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="880" y="256" width="24" height="8" rx="4"/>
+<rect class="c-fg" x="912" y="256" width="24" height="8" rx="4"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">A very long<br>design<br>system name</h1>
+<p class="cover-tagline">0 components and 9 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# A very long design system name
+
+A very long design system name is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`brand\` | \`#111\` | \`#111\` | Used. |
+| \`accent\` | \`{brand}\` | \`{brand}\` | Used. |
+| \`fg\` | \`#222\` | \`#222\` | Used. |
+| \`bg\` | \`#fff\` | \`#fff\` | Used. |
+| \`subtle\` | \`#333\` | \`#333\` | Used. |
+| \`danger\` | \`#e00\` | \`#e00\` | Used. |
+| \`secondary\` | \`#444\` | \`#444\` | Used. |
+| \`info\` | \`#555\` | \`#555\` | Used. |
+| \`link\` | \`#666\` | \`#666\` | Used. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`s2\` | \`2px\` | Used. |
+| \`s1\` | \`1px\` | Used. |
+| \`s3\` | \`40rem\` | Used. |
+| \`sx\` | \`huge\` | Used. |
+
+### Radius
+
+| Token | Value | Usage |
+|---|---|---|
+| \`r1\` | \`16px\` | Used. |
+| \`r2\` | \`-4px\` | Used. |
+| \`r3\` | \`1rem\` | Used. |
+| \`r4\` | \`x\` | Used. |
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A very long design system name: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--bg); color: var(--fg); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>A very long design system name</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "A very long design system name",
+  "namespace": "AVeryLongDesignSystemName",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`coverPlan, whole output > writes a cover for each case 5`] = `
+"=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: Canvas; }
+svg { position: absolute; left: 0; top: 0; }
+.c-primary { fill: var(--primary); }
+.c-foreground { fill: var(--foreground); }
+.c-secondary { fill: var(--secondary); }
+.c-link-0 { fill: var(--link-0); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--foreground); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--foreground); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: primary (primary, 192x280), foreground (ink, 144x128), secondary (accent, 88x72), link-0 (other, 96x56).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: rows of pills, 60 units in foreground, at a step of 8px, because the largest radius is 40px, so the corners are round.
+Scales: the sides are multiples of 8px (the smallest spacing token). The corners are 40px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-primary" x="528" y="-24" width="192" height="280" rx="40"/>
+<rect class="c-foreground" x="744" y="40" width="144" height="128" rx="40"/>
+<rect class="c-secondary" x="744" y="192" width="88" height="72" rx="36"/>
+<rect class="c-link-0" x="904" y="-24" width="96" height="56" rx="28"/>
+<g class="cover-pattern">
+<rect class="c-foreground" x="848" y="192" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="192" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="192" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="192" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="192" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="192" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="856" y="200" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="872" y="200" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="888" y="200" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="904" y="200" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="920" y="200" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="936" y="200" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="208" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="208" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="208" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="208" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="208" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="208" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="856" y="216" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="872" y="216" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="888" y="216" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="904" y="216" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="920" y="216" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="936" y="216" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="224" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="224" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="224" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="224" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="224" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="224" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="856" y="232" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="872" y="232" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="888" y="232" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="904" y="232" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="920" y="232" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="936" y="232" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="240" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="240" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="240" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="240" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="240" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="240" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="856" y="248" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="872" y="248" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="888" y="248" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="904" y="248" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="920" y="248" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="936" y="248" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="256" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="256" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="256" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="256" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="256" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="256" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="856" y="264" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="872" y="264" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="888" y="264" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="904" y="264" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="920" y="264" width="12" height="4" rx="2"/>
+<rect class="c-foreground" x="936" y="264" width="12" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">0 components and 15 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`link-0\` | \`{link-1}\` | \`{link-1}\` | Used. |
+| \`link-1\` | \`{link-2}\` | \`{link-2}\` | Used. |
+| \`link-2\` | \`{link-3}\` | \`{link-3}\` | Used. |
+| \`link-3\` | \`{link-4}\` | \`{link-4}\` | Used. |
+| \`link-4\` | \`{link-5}\` | \`{link-5}\` | Used. |
+| \`link-5\` | \`{link-6}\` | \`{link-6}\` | Used. |
+| \`link-6\` | \`{link-7}\` | \`{link-7}\` | Used. |
+| \`link-7\` | \`{link-8}\` | \`{link-8}\` | Used. |
+| \`link-8\` | \`{link-9}\` | \`{link-9}\` | Used. |
+| \`link-9\` | \`{link-10}\` | \`{link-10}\` | Used. |
+| \`link-10\` | \`{link-11}\` | \`{link-11}\` | Used. |
+| \`link-11\` | \`#123\` | \`#456\` | Used. |
+| \`primary\` | \`#00f\` | \`#00f\` | Used. |
+| \`foreground\` | \`#000\` | \`#000\` | Used. |
+| \`secondary\` | \`{link-0}\` | \`{link-0}\` | Used. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`s\` | \`8px\` | Used. |
+
+### Radius
+
+| Token | Value | Usage |
+|---|---|---|
+| \`r\` | \`40px\` | Used. |
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: Canvas; color: var(--foreground); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`coverPlan, whole output > writes a cover for each case 6`] = `
+"=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: var(--background); }
+svg { position: absolute; left: 0; top: 0; }
+.c-primary { fill: var(--primary); }
+.c-foreground { fill: var(--foreground); }
+.c-step-0 { fill: var(--step-0); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--foreground); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--foreground); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: primary (primary, 192x280), foreground (ink, 144x128), step-0 (other, 88x72).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in foreground, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 8px (there are no spacing tokens, so 8px). The corners are 0px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-primary" x="528" y="-24" width="192" height="280" rx="0"/>
+<rect class="c-foreground" x="744" y="40" width="144" height="128" rx="0"/>
+<rect class="c-step-0" x="744" y="192" width="88" height="72" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-foreground" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">0 components and 12 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`background\` | \`#fff\` | \`#fff\` | Used. |
+| \`foreground\` | \`#000\` | \`#000\` | Used. |
+| \`primary\` | \`#00f\` | \`#00f\` | Used. |
+| \`step-0\` | \`{step-1}\` | \`{step-1}\` | Used. |
+| \`step-1\` | \`{step-2}\` | \`{step-2}\` | Used. |
+| \`step-2\` | \`{step-3}\` | \`{step-3}\` | Used. |
+| \`step-3\` | \`{step-4}\` | \`{step-4}\` | Used. |
+| \`step-4\` | \`{step-5}\` | \`{step-5}\` | Used. |
+| \`step-5\` | \`{step-6}\` | \`{step-6}\` | Used. |
+| \`step-6\` | \`{step-7}\` | \`{step-7}\` | Used. |
+| \`step-7\` | \`{step-8}\` | \`{step-8}\` | Used. |
+| \`step-8\` | \`{background}\` | \`{background}\` | Used. |
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: var(--background); color: var(--foreground); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`coverPlan, whole output > writes a cover for each case 7`] = `
+"=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supercalifragilistic Name</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: Canvas; }
+svg { position: absolute; left: 0; top: 0; }
+.c-primary { fill: var(--primary); }
+.c-foreground { fill: var(--foreground); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: var(--foreground); }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--foreground); }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: primary (primary, 187.5x275), foreground (ink, 150x125).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in foreground, at a step of 16px, because the largest radius is 2px, so the corners are small.
+Scales: the sides are multiples of 12.5px (the smallest spacing token). The corners are 2px (the largest radius token).
+Name: 64px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-primary" x="537.5" y="-25" width="187.5" height="275" rx="2"/>
+<rect class="c-foreground" x="750" y="37.5" width="150" height="125" rx="2"/>
+<g class="cover-pattern">
+<rect class="c-foreground" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-foreground" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Supercalifragilistic<br>Name</h1>
+<p class="cover-tagline">0 components and 2 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Supercalifragilistic Name
+
+Supercalifragilistic Name is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`primary\` | \`#00f\` | \`#00f\` | Used. |
+| \`foreground\` | \`#000\` | \`#000\` | Used. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`s\` | \`100px\` | Used. |
+
+### Radius
+
+| Token | Value | Usage |
+|---|---|---|
+| \`r\` | \`2px\` | Used. |
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supercalifragilistic Name: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: Canvas; color: var(--foreground); }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Supercalifragilistic Name</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Supercalifragilistic Name",
+  "namespace": "SupercalifragilisticName",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`mapTokens, whole output > groups the text styles by family 1`] = `
+{
+  "notExported": [],
+  "tokens": {
+    "color": {
+      "themes": [
+        {
+          "id": "light",
+          "name": "Light",
+        },
+      ],
+      "tokens": [],
+    },
+    "meta": {
+      "exported": "T",
+      "source": "jig",
+    },
+    "name": "Acme",
+    "radius": {
+      "tokens": [],
+    },
+    "shadow": {
+      "tokens": [],
+    },
+    "spacing": {
+      "tokens": [],
+    },
+    "type": {
+      "families": {
+        "big": "x",
+        "h1": "Serif",
+        "mono": "Fira",
+        "sans": "Inter",
+      },
+      "fonts": [],
+      "groups": [
+        {
+          "family": "sans",
+          "name": "Text",
+          "styles": [
+            {
+              "fontSize": "16px",
+              "fontWeight": 400,
+              "lineHeight": "24px",
+              "name": "body",
+            },
+            {
+              "fontSize": "12px",
+              "lineHeight": "-1",
+              "name": "small",
+            },
+          ],
+        },
+        {
+          "family": "h1",
+          "name": "H1",
+          "styles": [
+            {
+              "fontSize": "32px",
+              "name": "h1",
+            },
+          ],
+        },
+        {
+          "family": "mono",
+          "name": "Mono",
+          "styles": [
+            {
+              "fontSize": "13px",
+              "fontWeight": 1000,
+              "lineHeight": "1.5",
+              "name": "code",
+            },
+          ],
+        },
+        {
+          "family": "big",
+          "name": "Big",
+          "styles": [
+            {
+              "fontSize": "1px",
+              "lineHeight": "1",
+              "name": "y",
+            },
+          ],
+        },
+      ],
+    },
+    "version": 1,
+  },
+}
+`;
+
+exports[`mapTokens, whole output > maps colours: aliases, themes with no value, bad values and equal values 1`] = `
+{
+  "notExported": [
+    "\`--a\` in the night theme: \`red\` is not a valid colour.",
+    "\`--e\`: \`blue\` is not a valid colour, and has no token family.",
+  ],
+  "tokens": {
+    "color": {
+      "themes": [
+        {
+          "id": "light",
+          "name": "Light",
+        },
+        {
+          "id": "dark",
+          "name": "Dark",
+        },
+        {
+          "id": "night",
+          "name": "Night",
+        },
+      ],
+      "tokens": [
+        {
+          "name": "a",
+          "usage": "Declared on :root.",
+          "value": "#abc",
+        },
+        {
+          "name": "b",
+          "usage": "Declared on :root.",
+          "value": "{a}",
+        },
+        {
+          "name": "c",
+          "usage": "Declared on :root.",
+          "value": {
+            "dark": "oklch(0 0 0)",
+            "light": "oklch(1 0 0)",
+          },
+        },
+        {
+          "name": "d",
+          "usage": "Used.",
+          "value": {
+            "light": "#fff",
+            "night": "#000000",
+          },
+        },
+        {
+          "name": "token",
+          "usage": "Declared on :root.",
+          "value": "#123",
+        },
+        {
+          "name": "token-2",
+          "usage": "Declared on :root.",
+          "value": "#123",
+        },
+        {
+          "name": "a-",
+          "usage": "Declared on :root.",
+          "value": "#123",
+        },
+      ],
+    },
+    "meta": {
+      "exported": "T",
+      "source": "jig",
+    },
+    "name": "Acme",
+    "radius": {
+      "tokens": [],
+    },
+    "shadow": {
+      "tokens": [],
+    },
+    "spacing": {
+      "tokens": [],
+    },
+    "type": {
+      "families": {},
+      "fonts": [],
+      "groups": [],
+    },
+    "version": 1,
+  },
+}
+`;
+
+exports[`mapTokens, whole output > maps the other families by the words of the name 1`] = `
+{
+  "notExported": [
+    "The font family "bad": \`a{b}\` is not a plain font stack.",
+    "The font family "long": \`xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\` is not a plain font stack.",
+    "\`--font-bad\`: \`a;b\` is not a plain font stack.",
+    "\`--font-size\`: \`12px\` is not a valid colour, and has no token family.",
+    "\`--font-weight-bold\`: \`700\` is not a valid colour, and has no token family.",
+    "\`--font-height\`: \`1\` is not a valid colour, and has no token family.",
+    "\`--font-leading\`: \`1\` is not a valid colour, and has no token family.",
+    "\`--font-tracking\`: \`1\` is not a valid colour, and has no token family.",
+    "\`--shadow-b\`: \`\` is not a valid value.",
+    "\`--shadow-d\`: \`url(x)\` is not a valid value.",
+    "\`--radius-d\`: \`calc(1px * 2)\` is not a valid value.",
+    "\`--radius-e\`: \`big\` is not a valid value.",
+    "\`--zindex\`: \`4\` is not a valid colour, and has no token family.",
+    "\`--novalue\`: \`\` is not a valid colour, and has no token family.",
+  ],
+  "tokens": {
+    "color": {
+      "themes": [
+        {
+          "id": "light",
+          "name": "Light",
+        },
+      ],
+      "tokens": [],
+    },
+    "meta": {
+      "exported": "T",
+      "source": "jig",
+    },
+    "name": "Acme",
+    "radius": {
+      "tokens": [
+        {
+          "name": "radius-a",
+          "usage": "Declared on :root.",
+          "value": "4px",
+        },
+        {
+          "name": "rounded-b",
+          "usage": "Declared on :root.",
+          "value": "0.5rem",
+        },
+        {
+          "name": "radius-c",
+          "usage": "Declared on :root.",
+          "value": "2px",
+        },
+      ],
+    },
+    "shadow": {
+      "tokens": [
+        {
+          "name": "shadow-a",
+          "usage": "Declared on :root.",
+          "value": "0 1px 2px #000",
+        },
+        {
+          "name": "shadow-c",
+          "usage": "Declared on :root.",
+          "value": "3px",
+        },
+      ],
+    },
+    "spacing": {
+      "tokens": [
+        {
+          "name": "space-1",
+          "usage": "Declared on :root.",
+          "value": "-2",
+        },
+        {
+          "name": "gap-x",
+          "usage": "Declared on :root.",
+          "value": "1.5em",
+        },
+        {
+          "name": "pad",
+          "usage": "Declared on :root.",
+          "value": "5%",
+        },
+        {
+          "name": "spacing",
+          "usage": "Declared on :root.",
+          "value": "1",
+        },
+        {
+          "name": "spacing-2",
+          "usage": "Declared on :root.",
+          "value": "2",
+        },
+      ],
+    },
+    "type": {
+      "families": {
+        "mono": "ui-monospace",
+        "sans": "Inter, sans-serif",
+      },
+      "fonts": [],
+      "groups": [],
+    },
+    "version": 1,
+  },
+}
+`;
+
+exports[`the README of the system > has an empty theme list and a theme that a token does not set 1`] = `
+"=== project/tokens.json
+{
+  "name": "Acme UI",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "2026-12-01T00:00:00.000Z"
+  },
+  "color": {
+    "themes": [],
+    "tokens": [
+      {
+        "name": "a",
+        "value": {
+          "dark": "#000"
+        },
+        "usage": "Used."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {},
+    "groups": []
+  },
+  "spacing": {
+    "tokens": []
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: Canvas; }
+svg { position: absolute; left: 0; top: 0; }
+.c-a { fill: var(--a); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: CanvasText; }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: CanvasText; }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: a (other, 192x280).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in a, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 8px (there are no spacing tokens, so 8px). The corners are 0px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-a" x="528" y="-24" width="192" height="280" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-a" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">0 components and 1 colour token, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour ()
+
+| Token |  | Usage |
+|---|---|
+| \`a\` |  | Used. |
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: Canvas; color: CanvasText; }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
+
+exports[`the README of the system > has no colour, no family and no component, and says all was exported 1`] = `
+"=== project/tokens.json
+{
+  "name": "Acme UI",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "2026-12-01T00:00:00.000Z"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      }
+    ],
+    "tokens": []
+  },
+  "type": {
+    "fonts": [],
+    "families": {},
+    "groups": []
+  },
+  "spacing": {
+    "tokens": []
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": []
+  }
+}
+
+=== project/components/bundle.css
+
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: Canvas; }
+svg { position: absolute; left: 0; top: 0; }
+
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: system-ui, sans-serif; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: CanvasText; }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: CanvasText; }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: .
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in , at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 8px (there are no spacing tokens, so 8px). The corners are 0px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+<g class="cover-pattern">
+<rect class="c-" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">0 components and 0 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 2 stories. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Type
+
+
+## Components
+
+
+## Not exported
+
+All tokens and stories were exported.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: Canvas; color: CanvasText; }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+
+</nav>
+<main class="jig-ks-main">
+
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 2 stories"
+  }
+}
+"
+`;
+
+exports[`the README of the system > lists colours by theme, other families, type styles, components and what was not exported 1`] = `
+"=== project/tokens.json
+{
+  "name": "Acme UI",
+  "version": 1,
+  "meta": {
+    "source": "jig",
+    "exported": "2026-12-01T00:00:00.000Z"
+  },
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light"
+      },
+      {
+        "id": "dark",
+        "name": "Dark"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "a",
+        "value": "#fff",
+        "usage": "Used."
+      },
+      {
+        "name": "b",
+        "value": {
+          "light": "#fff",
+          "dark": "#000"
+        },
+        "usage": "Used."
+      },
+      {
+        "name": "c",
+        "value": {
+          "dark": "#111"
+        },
+        "usage": "Used."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "Inter",
+      "mono": "Fira"
+    },
+    "groups": [
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body",
+            "fontSize": "16px",
+            "lineHeight": "24px",
+            "fontWeight": 400
+          },
+          {
+            "name": "bare",
+            "fontSize": "10px"
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": []
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "s|1",
+        "value": "4px",
+        "usage": "Used."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": []
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "sh",
+        "value": "0 0 1px #000",
+        "usage": "Used."
+      }
+    ]
+  }
+}
+
+=== project/components/bundle.css
+
+
+=== project/components/Button/README.md
+# Button
+
+A button.
+
+## Stories
+
+
+Static rendition of the Jig stories: .
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Button/preview.html
+<!-- @dsCard group="UI" height=40 subtitle="" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: Canvas; color: CanvasText; }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+</body>
+</html>
+
+=== project/components/Card/README.md
+# Card
+
+Card: 1 story.
+
+## Stories
+
+- Card
+
+Static rendition of the Jig stories: UI/Card.
+The preview is the rendered HTML of each story, with the classes of \`components/bundle.css\`.
+
+=== project/components/Card/preview.html
+<!-- @dsCard group="UI" height=61 subtitle="Card" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card</title>
+
+<style>
+body { margin: 0; padding: 8px 16px; background: Canvas; color: CanvasText; }
+.jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="jig-ds-caption">Card</p>
+<div class="jig-ds-story"><i></i></div>
+</body>
+</html>
+
+=== project/components/Cover/preview.html
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme UI</title>
+
+<style>
+body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: Canvas; }
+svg { position: absolute; left: 0; top: 0; }
+.c-a { fill: var(--a); }
+.c-b { fill: var(--b); }
+.c-c { fill: var(--c); }
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: Inter; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: 101px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: CanvasText; }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: CanvasText; }
+</style>
+</head>
+<body>
+<!-- Cover derivation (Jig).
+Blocks, largest first: a (other, 192x280), b (other, 144x128), c (other, 88x72).
+Arrangement: a tall slab with satellites, right of x = 480. The slab and the last block bleed off the edges.
+Pattern: a dot grid, 35 units in a, at a step of 16px, because the largest radius is 0px, so the corners are small.
+Scales: the sides are multiples of 4px (the smallest spacing token). The corners are 0px (the largest radius token).
+Name: 101px, so that its longest line fits in 440px. -->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect class="c-a" x="528" y="-24" width="192" height="280" rx="0"/>
+<rect class="c-b" x="744" y="40" width="144" height="128" rx="0"/>
+<rect class="c-c" x="744" y="192" width="88" height="72" rx="0"/>
+<g class="cover-pattern">
+<rect class="c-a" x="848" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="192" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="208" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="224" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="240" width="4" height="4" rx="2"/>
+<rect class="c-a" x="848" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="864" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="880" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="896" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="912" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="928" y="256" width="4" height="4" rx="2"/>
+<rect class="c-a" x="944" y="256" width="4" height="4" rx="2"/>
+</g>
+</svg>
+<div class="cover-text">
+<h1 class="cover-name">Acme UI</h1>
+<p class="cover-tagline">2 components and 3 colour tokens, exported by Jig.</p>
+</div>
+</body>
+</html>
+
+=== project/README.md
+# Acme UI
+
+Acme UI is a design system that Jig exported from 1 story. The tokens come from the CSS custom properties of the app, and each component preview is a static rendition of its Jig stories.
+
+## Use the tokens
+
+Use a token by its name. In CSS, the token \`primary\` is \`var(--primary)\`. Use the tokens, not literal values, so that each theme applies.
+
+### Colour (Light, Dark)
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| \`a\` | \`#fff\` | \`#fff\` | Used. |
+| \`b\` | \`#fff\` | \`#000\` | Used. |
+| \`c\` | \`\` | \`#111\` | Used. |
+
+### Spacing
+
+| Token | Value | Usage |
+|---|---|---|
+| \`s|1\` | \`4px\` | Used. |
+
+### Shadow
+
+| Token | Value | Usage |
+|---|---|---|
+| \`sh\` | \`0 0 1px #000\` | Used. |
+
+### Type
+
+- \`sans\`: Inter
+- \`mono\`: Fira
+- Text \`body\`: 16px, line height 24px, weight 400
+- Text \`bare\`: 10px
+
+## Components
+
+- **Button** (UI): A button.
+- **Card** (UI): Card: 1 story.
+
+## Not exported
+
+- One thing.
+- Two things.
+
+=== kitchen-sink.html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI: kitchen sink</title>
+
+<style>
+
+</style>
+<style>
+.jig-ks { display: grid; grid-template-columns: 240px 1fr; gap: 32px; min-height: 100vh; font-family: system-ui, sans-serif; }
+.jig-ks-toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto; padding: 24px 16px; box-sizing: border-box; border-right: 1px solid rgb(128 128 128 / 30%); font-size: 14px; }
+.jig-ks-toc h1 { margin: 0 0 12px; font-size: 18px; }
+.jig-ks-toc h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.jig-ks-toc ul { margin: 0; padding: 0; list-style: none; }
+.jig-ks-toc a { display: block; padding: 2px 0; color: inherit; }
+.jig-ks-main { padding: 24px 32px 64px 0; min-width: 0; }
+.jig-ks-group > h2 { margin: 32px 0 8px; font-size: 24px; }
+.jig-ks-component { margin: 24px 0; scroll-margin-top: 16px; }
+.jig-ks-component > h3 { margin: 0 0 4px; font-size: 18px; }
+.jig-ks-component > p { margin: 0 0 12px; }
+.jig-ks-story { contain: layout; transform: translateZ(0); margin: 0 0 16px; border: 1px solid rgb(128 128 128 / 30%); border-radius: 8px; overflow: auto; }
+.jig-ks-story > figcaption { padding: 6px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid rgb(128 128 128 / 30%); }
+@media (max-width: 720px) { .jig-ks { grid-template-columns: 1fr; } .jig-ks-toc { position: static; height: auto; border-right: 0; } .jig-ks-main { padding: 0 16px 48px; } }
+
+.jig-ks { background: Canvas; color: CanvasText; }
+</style>
+</head>
+<body style="margin: 0;">
+<div class="jig-ks">
+<nav class="jig-ks-toc" aria-label="Components">
+<h1>Acme UI</h1>
+
+<h2>UI</h2>
+<ul><li><a href="#ui-button">Button</a></li><li><a href="#ui-card">Card</a></li></ul>
+</nav>
+<main class="jig-ks-main">
+<section class="jig-ks-group"><h2>UI</h2>
+<section class="jig-ks-component" id="ui-button"><h3>Button</h3><p>A button.</p>
+</section>
+<section class="jig-ks-component" id="ui-card"><h3>Card</h3><p>Card: 1 story.</p>
+<figure class="jig-ks-story" data-jig-ks-story="UI/Card"><figcaption>Card</figcaption><div style="padding: 16px;"><i></i></div></figure></section></section>
+</main>
+</div>
+
+</body>
+</html>
+
+=== project/design-system.json
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "title": "Acme UI",
+  "namespace": "AcmeUI",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-01T00:00:00.000Z",
+    "via": "Jig",
+    "note": "exported from 1 stories"
+  }
+}
+"
+`;
