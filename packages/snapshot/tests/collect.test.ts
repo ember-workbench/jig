@@ -80,25 +80,27 @@ function makePage() {
 /** The computed values of the custom properties follow the theme on `<html>`. */
 function stubStyle() {
   const real = window.getComputedStyle.bind(window)
-  vi.spyOn(window, 'getComputedStyle').mockImplementation((element: Element, pseudo?: string) => {
-    const style = real(element, pseudo)
-    const theme = document.documentElement.dataset['theme'] ?? ''
-    const gate = scenario().gate?.[theme]
-    const open =
-      gate === undefined ||
-      (gate === 'class'
-        ? document.documentElement.classList.contains(theme)
-        : state.media.at(-1) === 'dark')
-    const values = (open ? scenario().themeValues[theme] : scenario().themeValues['light']) ?? {}
-    return new Proxy(style, {
-      get(target, key) {
-        if (key === 'getPropertyValue')
-          return (name: string) => values[name] ?? target.getPropertyValue(name)
-        const value = Reflect.get(target, key) as unknown
-        return typeof value === 'function' ? value.bind(target) : value
-      },
-    })
-  })
+  vi.spyOn(window, 'getComputedStyle').mockImplementation(
+    (element: Element, pseudo?: string | null) => {
+      const style = real(element, pseudo)
+      const theme = document.documentElement.dataset['theme'] ?? ''
+      const gate = scenario().gate?.[theme]
+      const open =
+        gate === undefined ||
+        (gate === 'class'
+          ? document.documentElement.classList.contains(theme)
+          : state.media.at(-1) === 'dark')
+      const values = (open ? scenario().themeValues[theme] : scenario().themeValues['light']) ?? {}
+      return new Proxy(style, {
+        get(target, key) {
+          if (key === 'getPropertyValue')
+            return (name: string) => values[name] ?? target.getPropertyValue(name)
+          const value = Reflect.get(target, key) as unknown
+          return typeof value === 'function' ? value.bind(target) : value
+        },
+      })
+    },
+  )
 }
 
 afterEach(() => {
