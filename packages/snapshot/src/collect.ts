@@ -13,6 +13,7 @@ import {
   type ComponentStory,
   type TextStyle,
   type TokenSource,
+  type TokensJson,
 } from './design-system.js'
 import { serve } from './server.js'
 
@@ -56,10 +57,53 @@ function readStory(): {
   html: string
   height: number
 } {
-  const root = document.querySelector<HTMLElement>('[data-jig-story]')
-  if (!root) return { html: '', height: 0 }
+  // The helpers are inside this function: the browser gets only the text of this function.
   const text = (element: Element | null | undefined) =>
     (element?.textContent ?? '').replace(/\s+/g, ' ').trim()
+  const rows = (section: Element, selector: string) =>
+    [...section.querySelectorAll(selector)].map(row =>
+      [...row.querySelectorAll('td')].map(cell => text(cell)),
+    )
+  const readSection = (section: Element): DocsSection => ({
+    name: section.getAttribute('data-jig-docs-story') ?? '',
+    prose: text(section.querySelector('[data-jig-docs-story-prose] p')),
+    // An older Jig has one table, the controls, without an attribute.
+    controls: rows(section, ':scope > table:not([data-jig-docs-actions]) tbody tr'),
+    actions: rows(section, ':scope > table[data-jig-docs-actions] tbody tr'),
+    actionsListed: section.hasAttribute('data-jig-docs-actions-listed'),
+  })
+  // The form values are properties: copy them to attributes, so that the HTML shows them.
+  const copyFormValues = (root: HTMLElement) => {
+    for (const input of root.querySelectorAll('input')) {
+      if (input.type === 'checkbox' || input.type === 'radio')
+        input.toggleAttribute('checked', input.checked)
+      else input.setAttribute('value', input.value)
+    }
+    for (const area of root.querySelectorAll('textarea')) area.textContent = area.value
+    for (const option of root.querySelectorAll('option'))
+      option.toggleAttribute('selected', option.selected)
+  }
+  const removeVolatile = (root: HTMLElement) => {
+    for (const image of root.querySelectorAll('img[src]'))
+      image.setAttribute('src', (image as HTMLImageElement).src)
+    // A `blob:` URL ends with the page.
+    for (const element of root.querySelectorAll('[src^="blob:"], [href^="blob:"]')) {
+      element.removeAttribute('src')
+      element.removeAttribute('href')
+    }
+    for (const element of root.querySelectorAll('[id^="ember"]')) {
+      if (/^ember\d+$/.test(element.id)) element.removeAttribute('id')
+    }
+    for (const element of root.querySelectorAll('[data-jig-highlight]'))
+      element.removeAttribute('data-jig-highlight')
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_COMMENT)
+    const comments: Node[] = []
+    while (walker.nextNode()) comments.push(walker.currentNode)
+    for (const comment of comments) comment.parentNode?.removeChild(comment)
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-jig-story]')
+  if (!root) return { html: '', height: 0 }
   const docs = root.querySelector('[data-jig-docs]')
   if (docs) {
     return {
@@ -67,46 +111,12 @@ function readStory(): {
       height: 0,
       docs: {
         prose: text(docs.querySelector('[data-jig-docs-prose] p')),
-        sections: [...docs.querySelectorAll('[data-jig-docs-story]')].map(section => ({
-          name: section.getAttribute('data-jig-docs-story') ?? '',
-          prose: text(section.querySelector('[data-jig-docs-story-prose] p')),
-          // An older Jig has one table, the controls, without an attribute.
-          controls: [
-            ...section.querySelectorAll(':scope > table:not([data-jig-docs-actions]) tbody tr'),
-          ].map(row => [...row.querySelectorAll('td')].map(cell => text(cell))),
-          actions: [
-            ...section.querySelectorAll(':scope > table[data-jig-docs-actions] tbody tr'),
-          ].map(row => [...row.querySelectorAll('td')].map(cell => text(cell))),
-          actionsListed: section.hasAttribute('data-jig-docs-actions-listed'),
-        })),
+        sections: [...docs.querySelectorAll('[data-jig-docs-story]')].map(readSection),
       },
     }
   }
-  // The form values are properties: copy them to attributes, so that the HTML shows them.
-  for (const input of root.querySelectorAll('input')) {
-    if (input.type === 'checkbox' || input.type === 'radio')
-      input.toggleAttribute('checked', input.checked)
-    else input.setAttribute('value', input.value)
-  }
-  for (const area of root.querySelectorAll('textarea')) area.textContent = area.value
-  for (const option of root.querySelectorAll('option'))
-    option.toggleAttribute('selected', option.selected)
-  for (const image of root.querySelectorAll('img[src]'))
-    image.setAttribute('src', (image as HTMLImageElement).src)
-  // A `blob:` URL ends with the page.
-  for (const element of root.querySelectorAll('[src^="blob:"], [href^="blob:"]')) {
-    element.removeAttribute('src')
-    element.removeAttribute('href')
-  }
-  for (const element of root.querySelectorAll('[id^="ember"]')) {
-    if (/^ember\d+$/.test(element.id)) element.removeAttribute('id')
-  }
-  for (const element of root.querySelectorAll('[data-jig-highlight]'))
-    element.removeAttribute('data-jig-highlight')
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_COMMENT)
-  const comments: Node[] = []
-  while (walker.nextNode()) comments.push(walker.currentNode)
-  for (const comment of comments) comment.parentNode?.removeChild(comment)
+  copyFormValues(root)
+  removeVolatile(root)
   return { html: root.innerHTML.trim(), height: Math.ceil(root.getBoundingClientRect().height) }
 }
 
@@ -115,28 +125,32 @@ function readVariables(): { name: string; declared: string; usage?: string }[] {
   const ROOT = /^\s*(?::root|html|:host)\s*$/
   const declared = new Map<string, string>()
   const uses = new Map<string, Set<string>>()
+  const noteUses = (property: string, value: string) => {
+    for (const match of value.matchAll(/var\(\s*(--[\w-]+)/g)) {
+      const set = uses.get(match[1]!) ?? new Set<string>()
+      set.add(property)
+      uses.set(match[1]!, set)
+    }
+  }
   // A media rule (for example a dark scheme) does not replace the text of the plain rule.
+  const readRule = (rule: CSSStyleRule, media: boolean) => {
+    const isRoot = rule.selectorText.split(',').some(part => ROOT.test(part))
+    for (const declaration of rule.style.cssText.split(';')) {
+      const at = declaration.indexOf(':')
+      if (at < 0) continue
+      const property = declaration.slice(0, at).trim()
+      const value = declaration
+        .slice(at + 1)
+        .replace(/!important/, '')
+        .trim()
+      if (isRoot && property.startsWith('--') && !(media && declared.has(property)))
+        declared.set(property, value)
+      noteUses(property, value)
+    }
+  }
   const walk = (rules: CSSRuleList, media: boolean) => {
     for (const rule of rules) {
-      if (rule instanceof CSSStyleRule) {
-        const isRoot = rule.selectorText.split(',').some(part => ROOT.test(part))
-        for (const declaration of rule.style.cssText.split(';')) {
-          const at = declaration.indexOf(':')
-          if (at < 0) continue
-          const property = declaration.slice(0, at).trim()
-          const value = declaration
-            .slice(at + 1)
-            .replace(/!important/, '')
-            .trim()
-          if (isRoot && property.startsWith('--') && !(media && declared.has(property)))
-            declared.set(property, value)
-          for (const match of value.matchAll(/var\(\s*(--[\w-]+)/g)) {
-            const set = uses.get(match[1]!) ?? new Set<string>()
-            set.add(property)
-            uses.set(match[1]!, set)
-          }
-        }
-      }
+      if (rule instanceof CSSStyleRule) readRule(rule, media)
       if ('cssRules' in rule)
         walk((rule as CSSGroupingRule).cssRules, media || rule instanceof CSSMediaRule)
     }
@@ -148,17 +162,19 @@ function readVariables(): { name: string; declared: string; usage?: string }[] {
       // A stylesheet from another origin: the browser does not give its rules.
     }
   }
-  return [...declared].map(([name, value]) => {
-    const properties = [...(uses.get(name) ?? [])]
+  const describe = (properties: string[]) => {
     const plain = properties.filter(property => !property.startsWith('--'))
-    const usage = plain.length
-      ? `Used for ${plain.slice(0, 4).join(', ')}${plain.length > 4 ? ' and more' : ''}.`
-      : properties.length
-        ? `Used by the tokens ${properties
-            .slice(0, 3)
-            .map(p => p.replace(/^--/, ''))
-            .join(', ')}.`
-        : undefined
+    if (plain.length)
+      return `Used for ${plain.slice(0, 4).join(', ')}${plain.length > 4 ? ' and more' : ''}.`
+    if (properties.length)
+      return `Used by the tokens ${properties
+        .slice(0, 3)
+        .map(p => p.replace(/^--/, ''))
+        .join(', ')}.`
+    return undefined
+  }
+  return [...declared].map(([name, value]) => {
+    const usage = describe([...(uses.get(name) ?? [])])
     return { name, declared: value, ...(usage ? { usage } : {}) }
   })
 }
@@ -236,28 +252,35 @@ function readCss(strip: string[]): { css: string; fonts: string[]; other: string
     css.replace(/url\((['"]?)([^'")]+)\1\)/g, (match, _quote: string, url: string) =>
       url.startsWith('data:') || url.startsWith('#') ? match : `url("${new URL(url, base).href}")`,
     )
+  // A rule of the theme, without the properties that tokens.css declares.
+  const styleText = (rule: CSSStyleRule, base: string): string => {
+    if (/\.jig-|\[data-jig/.test(rule.selectorText)) return ''
+    if (skip.size && rule.selectorText.split(',').every(part => THEME.test(part))) {
+      const kept = rule.style.cssText
+        .split(';')
+        .filter(declaration => !skip.has(declaration.slice(0, declaration.indexOf(':')).trim()))
+        .join(';')
+        .trim()
+      return kept ? `${rule.selectorText} { ${kept} }` : ''
+    }
+    return absolute(rule.cssText, base)
+  }
+  // The sheet of an `@import` that the text takes in. A Google Fonts import is only noted.
+  const importedSheet = (rule: CSSImportRule) => {
+    if (rule.href.includes('fonts.googleapis.com')) {
+      fonts.push(rule.href)
+      return undefined
+    }
+    return rule.styleSheet
+  }
   const serialize = (rule: CSSRule, base: string): string => {
-    if (rule instanceof CSSStyleRule) {
-      if (/\.jig-|\[data-jig/.test(rule.selectorText)) return ''
-      if (skip.size && rule.selectorText.split(',').every(part => THEME.test(part))) {
-        const kept = rule.style.cssText
-          .split(';')
-          .filter(declaration => !skip.has(declaration.slice(0, declaration.indexOf(':')).trim()))
-          .join(';')
-          .trim()
-        return kept ? `${rule.selectorText} { ${kept} }` : ''
-      }
-      return absolute(rule.cssText, base)
-    }
+    if (rule instanceof CSSStyleRule) return styleText(rule, base)
     if (rule instanceof CSSImportRule) {
-      if (rule.href.includes('fonts.googleapis.com')) fonts.push(rule.href)
-      else if (rule.styleSheet)
-        return [...rule.styleSheet.cssRules]
-          .map(child => serialize(child, rule.styleSheet!.href ?? base))
-          .join('\n')
-      return ''
+      const sheet = importedSheet(rule)
+      if (!sheet) return ''
+      return [...sheet.cssRules].map(child => serialize(child, sheet.href ?? base)).join('\n')
     }
-    if (rule instanceof CSSGroupingRule && !(rule instanceof CSSStyleRule)) {
+    if (rule instanceof CSSGroupingRule) {
       const head = rule.cssText.slice(0, rule.cssText.indexOf('{'))
       const body = [...rule.cssRules].map(child => serialize(child, base)).filter(Boolean)
       return body.length ? `${head}{\n${body.join('\n')}\n}` : ''
@@ -309,14 +332,15 @@ async function open(page: Page, url: string, story: string): Promise<void> {
   await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
 }
 
+interface ThemeSetting {
+  id: string
+  className: string | null
+  media: boolean
+  all: string[]
+}
+
 /** Sets a theme on the canvas page, the way the toolbar does, with an optional class. */
-async function applyTheme(
-  page: Page,
-  id: string,
-  className: string | null,
-  media: boolean,
-  all: string[],
-) {
+async function applyTheme(page: Page, { id, className, media, all }: ThemeSetting) {
   await page.emulateMedia({ colorScheme: media ? 'dark' : 'light' })
   await page.evaluate(
     ({ theme, name, themes }) => {
@@ -338,6 +362,275 @@ export function componentPath(story: string): string {
 
 const firstSentence = (text: string) => /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text
 
+/** What the steps of an export share. */
+interface Run {
+  page: Page
+  url: string
+  root: string
+  onStory: DesignSystemOptions['onStory']
+}
+
+interface Collected {
+  stories: ComponentStory[]
+  failed: string[]
+  folderProse: Map<string, string>
+  sections: Map<string, DocsSection>
+}
+
+/** Opens one story. A docs page gives prose and sections, a story gives its HTML. */
+async function collectStory(run: Run, story: string, into: Collected): Promise<void> {
+  const { page, url, root, onStory } = run
+  await open(page, url, story)
+  if ((await page.locator('html').getAttribute('data-jig-phase')) === 'failed') {
+    into.failed.push(story)
+    onStory?.(story, 'failed')
+    return
+  }
+  const result = await page.evaluate(readStory)
+  if (result.docs) {
+    if (story.endsWith('/Docs') && result.docs.prose)
+      into.folderProse.set(story.slice(0, -5), result.docs.prose)
+    for (const section of result.docs.sections) into.sections.set(section.name, section)
+    onStory?.(story, 'docs')
+    return
+  }
+  into.stories.push({ name: story, html: inline(result.html, url, root), height: result.height })
+  onStory?.(story, 'exported')
+}
+
+async function collectStories(run: Run, names: string[]): Promise<Collected> {
+  const into: Collected = {
+    stories: [],
+    failed: [],
+    folderProse: new Map(),
+    sections: new Map(),
+  }
+  for (const story of names) await collectStory(run, story, into)
+  return into
+}
+
+interface ThemeProbe {
+  first: string
+  themes: string[]
+  properties: string[]
+  base: Record<string, string>
+}
+
+/**
+ * Looks for the way the page switches to `theme`: no class, the theme as a class, or the theme
+ * as a class with the dark media query. The first way that changes a value wins.
+ */
+async function probeTheme(
+  page: Page,
+  theme: string,
+  probe: ThemeProbe,
+): Promise<
+  { values: Record<string, string>; switcher: { id: string; className?: string } } | undefined
+> {
+  const { first, themes, properties, base } = probe
+  const tries: [string | null, boolean][] = [
+    [null, false],
+    [theme, false],
+    [theme, theme === 'dark'],
+  ]
+  for (const [className, media] of tries) {
+    await applyTheme(page, { id: theme, className, media, all: themes })
+    const { values } = await page.evaluate(readValues, properties)
+    await applyTheme(page, { id: first, className: null, media: false, all: themes })
+    if (properties.some(property => values[property] !== base[property]))
+      return { values, switcher: { id: theme, ...(className ? { className } : {}) } }
+  }
+  return undefined
+}
+
+interface ThemeRead {
+  base: { values: Record<string, string>; px: Record<string, string> }
+  perTheme: Record<string, Record<string, string>>
+  switchable: { id: string; className?: string }[]
+}
+
+/** The computed values of the properties in each theme that the page can switch to. */
+async function readThemes(
+  page: Page,
+  properties: string[],
+  themeOptions: string[],
+): Promise<ThemeRead> {
+  const themes = themeOptions.length ? themeOptions : ['light', 'dark']
+  const [first = 'light', ...others] = themes
+  await applyTheme(page, { id: first, className: null, media: false, all: themes })
+  const base = await page.evaluate(readValues, properties)
+  const perTheme: Record<string, Record<string, string>> = { [first]: base.values }
+  const switchable: { id: string; className?: string }[] = [{ id: first }]
+  for (const theme of others) {
+    const found = await probeTheme(page, theme, { first, themes, properties, base: base.values })
+    if (!found) continue
+    perTheme[theme] = found.values
+    switchable.push(found.switcher)
+  }
+  return { base, perTheme, switchable }
+}
+
+/** The custom properties with their value in each theme. */
+function tokenSources(
+  declared: ReturnType<typeof readVariables>,
+  { base, perTheme }: ThemeRead,
+): TokenSource[] {
+  return declared.map(variable => ({
+    ...variable,
+    values: Object.fromEntries(
+      Object.entries(perTheme).map(([theme, values]) => [theme, values[variable.name] ?? '']),
+    ),
+    ...(base.px[variable.name] ? { px: base.px[variable.name] } : {}),
+  }))
+}
+
+/** The names of the tokens that the export has in its colour, spacing, radius and shadow lists. */
+function exportedTokenNames(tokens: TokensJson): Set<string> {
+  return new Set(
+    [tokens.color, tokens.spacing, tokens.radius, tokens.shadow].flatMap(family =>
+      family.tokens.map(token => token.name),
+    ),
+  )
+}
+
+/** A unique component name for a story folder. */
+function componentId(path: string, group: string, used: Set<string>): string {
+  let id = componentName(path)
+  if (used.has(id)) id = identifier(group) + id
+  for (let n = 2; used.has(id); n++) id = `${componentName(path)}${n}`
+  used.add(id)
+  return id
+}
+
+/** The stories as components: one for each story folder, in the order of the stories. */
+function groupComponents(stories: ComponentStory[]): Map<string, ComponentModel> {
+  const components = new Map<string, ComponentModel>()
+  const used = new Set<string>(['Cover'])
+  for (const story of stories) {
+    const path = componentPath(story.name)
+    let component = components.get(path)
+    if (!component) {
+      const parts = path.split('/')
+      const group = parts.length >= 2 ? parts.at(-2)! : 'Components'
+      const name = componentId(path, group, used)
+      component = { name, group, path, stories: [], controls: [], actions: [] }
+      components.set(path, component)
+    }
+    component.stories.push(story)
+  }
+  return components
+}
+
+function controlsOf(story: string, section: DocsSection | undefined): ComponentControl[] {
+  return (section?.controls ?? []).map(
+    ([control = '', type = '', defaultValue = '', description = '']): ComponentControl => {
+      const options = type.includes(' | ') ? type.split(' | ') : undefined
+      return {
+        story,
+        name: control,
+        type: options ? 'select' : type,
+        defaultValue,
+        description,
+        ...(options ? { options } : {}),
+      }
+    },
+  )
+}
+
+function actionsOf(story: string, section: DocsSection | undefined): ComponentAction[] {
+  return (section?.actions ?? []).map(([action = '', description = '']): ComponentAction => ({
+    story,
+    name: action,
+    description,
+  }))
+}
+
+/** Adds the summary, the controls and the actions that the docs pages give. */
+function describeComponents(components: Iterable<ComponentModel>, docs: Collected): void {
+  const { folderProse, sections } = docs
+  for (const component of components) {
+    const prose =
+      folderProse.get(component.path) ??
+      component.stories.map(story => sections.get(story.name)?.prose).find(Boolean)
+    if (prose) component.summary = firstSentence(prose)
+    component.controls = component.stories.flatMap(story =>
+      controlsOf(story.name, sections.get(story.name)),
+    )
+    component.actions = component.stories.flatMap(story =>
+      actionsOf(story.name, sections.get(story.name)),
+    )
+  }
+}
+
+/** What the export leaves out: the stories that failed, and the actions that no docs page lists. */
+function missingNotes({ stories, failed, sections }: Collected): string[] {
+  const notes = failed.map(story => `The story "${story}": it failed in the canvas.`)
+  const unlisted = stories.filter(story => !sections.get(story.name)?.actionsListed)
+  if (unlisted.length === stories.length && stories.length)
+    notes.push(
+      'The actions of the stories: the docs pages of this build do not list them. ' +
+        'Build the stories again with a newer Jig to export them.',
+    )
+  else
+    for (const story of unlisted)
+      notes.push(`The actions of the story "${story.name}": it has no docs page.`)
+  return notes
+}
+
+/** The name of the page and its stories, from the shell of the build. */
+async function readShell(page: Page): Promise<{ names: string[]; themeOptions: string[] }> {
+  await page.locator('[data-jig-shell]').waitFor()
+  const names = await page
+    .locator('[data-jig-story-link]')
+    .evaluateAll(links => links.map(link => link.getAttribute('data-jig-story-link') ?? ''))
+  const themeOptions = await page
+    .locator('[data-jig-tool="theme"] option')
+    .evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value).filter(Boolean),
+    )
+  return { names, themeOptions }
+}
+
+type CssRead = ReturnType<typeof readCss>
+
+interface Design {
+  tokens: TokensJson
+  notExported: string[]
+  switchable: ThemeRead['switchable']
+  exportedNames: Set<string>
+  /** The CSS with the tokens, and the CSS without the exported tokens. */
+  pageCss: CssRead
+  bundleCss: CssRead
+}
+
+/** The tokens and the CSS, from the canvas page of the first story. */
+async function readDesign(
+  { page, url }: Run,
+  setup: { name: string; themeOptions: string[]; firstStory: string | undefined },
+): Promise<Design> {
+  if (setup.firstStory) await open(page, url, setup.firstStory)
+  const declared = await page.evaluate(readVariables)
+  const properties = declared.map(variable => variable.name)
+  const themes = await readThemes(page, properties, setup.themeOptions)
+  const text = await page.evaluate(readText)
+  const { tokens, notExported } = mapTokens({
+    name: setup.name,
+    themes: themes.switchable.map(theme => theme.id),
+    variables: tokenSources(declared, themes),
+    families: text.families,
+    textStyles: text.styles,
+  })
+  const exportedNames = exportedTokenNames(tokens)
+  const strip = properties.filter(
+    property => exportedNames.has(tokenName(property)) && tokenName(property) === property.slice(2),
+  )
+  const pageCss = await page.evaluate(readCss, [])
+  const bundleCss = await page.evaluate(readCss, strip)
+  for (const href of pageCss.other)
+    notExported.push(`The stylesheet ${href}: it is from another origin.`)
+  return { tokens, notExported, switchable: themes.switchable, exportedNames, pageCss, bundleCss }
+}
+
 /**
  * Exports a Jig static build as a design system in Claude's format: it opens each story's
  * canvas alone in Chromium, and takes its HTML, the page's CSS and its custom properties.
@@ -356,169 +649,31 @@ export async function exportDesignSystem({
   try {
     const page = await browser.newPage({ viewport })
     await page.goto(url)
-    await page.locator('[data-jig-shell]').waitFor()
-    const names = await page
-      .locator('[data-jig-story-link]')
-      .evaluateAll(links => links.map(link => link.getAttribute('data-jig-story-link') ?? ''))
-    const themeOptions = await page
-      .locator('[data-jig-tool="theme"] option')
-      .evaluateAll(options =>
-        options.map(option => (option as HTMLOptionElement).value).filter(Boolean),
-      )
+    const run: Run = { page, url, root, onStory }
+    const { names, themeOptions } = await readShell(page)
     const name = title ?? ((await page.title()) || 'Design system')
 
-    const stories: ComponentStory[] = []
-    const failed: string[] = []
-    const folderProse = new Map<string, string>()
-    const sections = new Map<string, DocsSection>()
-    for (const story of names) {
-      await open(page, url, story)
-      if ((await page.locator('html').getAttribute('data-jig-phase')) === 'failed') {
-        failed.push(story)
-        onStory?.(story, 'failed')
-        continue
-      }
-      const result = await page.evaluate(readStory)
-      if (result.docs) {
-        if (story.endsWith('/Docs') && result.docs.prose)
-          folderProse.set(story.slice(0, -5), result.docs.prose)
-        for (const section of result.docs.sections) sections.set(section.name, section)
-        onStory?.(story, 'docs')
-        continue
-      }
-      stories.push({ name: story, html: inline(result.html, url, root), height: result.height })
-      onStory?.(story, 'exported')
-    }
-
-    // The tokens and the CSS, from the canvas page of the first story.
-    if (stories[0]) await open(page, url, stories[0].name)
-    const declared = await page.evaluate(readVariables)
-    const properties = declared.map(variable => variable.name)
-    const themes = themeOptions.length ? themeOptions : ['light', 'dark']
-    const [first = 'light', ...others] = themes
-    await applyTheme(page, first, null, false, themes)
-    const base = await page.evaluate(readValues, properties)
-    const perTheme: Record<string, Record<string, string>> = { [first]: base.values }
-    const switchable: { id: string; className?: string }[] = [{ id: first }]
-    for (const theme of others) {
-      const tries: [string | null, boolean][] = [
-        [null, false],
-        [theme, false],
-        [theme, theme === 'dark'],
-      ]
-      for (const [className, media] of tries) {
-        await applyTheme(page, theme, className, media, themes)
-        const { values } = await page.evaluate(readValues, properties)
-        await applyTheme(page, first, null, false, themes)
-        if (properties.some(property => values[property] !== base.values[property])) {
-          perTheme[theme] = values
-          switchable.push({ id: theme, ...(className ? { className } : {}) })
-          break
-        }
-      }
-    }
-    const text = await page.evaluate(readText)
-    const variables: TokenSource[] = declared.map(variable => ({
-      ...variable,
-      values: Object.fromEntries(
-        Object.entries(perTheme).map(([theme, values]) => [theme, values[variable.name] ?? '']),
-      ),
-      ...(base.px[variable.name] ? { px: base.px[variable.name] } : {}),
-    }))
-    const { tokens, notExported } = mapTokens({
-      name,
-      themes: switchable.map(theme => theme.id),
-      variables,
-      families: text.families,
-      textStyles: text.styles,
-    })
-    const exportedNames = new Set(
-      [tokens.color, tokens.spacing, tokens.radius, tokens.shadow].flatMap(family =>
-        family.tokens.map(token => token.name),
-      ),
-    )
-    const strip = properties.filter(
-      property =>
-        exportedNames.has(tokenName(property)) && tokenName(property) === property.slice(2),
-    )
-    const page1 = await page.evaluate(readCss, [])
-    const bundle = await page.evaluate(readCss, strip)
-    for (const href of page1.other)
-      notExported.push(`The stylesheet ${href}: it is from another origin.`)
-
-    const components = new Map<string, ComponentModel>()
-    const used = new Set<string>(['Cover'])
-    for (const story of stories) {
-      const path = componentPath(story.name)
-      let component = components.get(path)
-      if (!component) {
-        const parts = path.split('/')
-        const group = parts.length >= 2 ? parts.at(-2)! : 'Components'
-        let id = componentName(path)
-        if (used.has(id)) id = identifier(group) + id
-        for (let n = 2; used.has(id); n++) id = `${componentName(path)}${n}`
-        used.add(id)
-        component = { name: id, group, path, stories: [], controls: [], actions: [] }
-        components.set(path, component)
-      }
-      component.stories.push(story)
-    }
-    for (const component of components.values()) {
-      const prose =
-        folderProse.get(component.path) ??
-        component.stories.map(story => sections.get(story.name)?.prose).find(Boolean)
-      if (prose) component.summary = firstSentence(prose)
-      component.controls = component.stories.flatMap(story =>
-        (sections.get(story.name)?.controls ?? []).map(
-          ([control = '', type = '', defaultValue = '', description = '']): ComponentControl => {
-            const options = type.includes(' | ') ? type.split(' | ') : undefined
-            return {
-              story: story.name,
-              name: control,
-              type: options ? 'select' : type,
-              defaultValue,
-              description,
-              ...(options ? { options } : {}),
-            }
-          },
-        ),
-      )
-      component.actions = component.stories.flatMap(story =>
-        (sections.get(story.name)?.actions ?? []).map(
-          ([action = '', description = '']): ComponentAction => ({
-            story: story.name,
-            name: action,
-            description,
-          }),
-        ),
-      )
-    }
-
-    for (const story of failed) notExported.push(`The story "${story}": it failed in the canvas.`)
-    const unlisted = stories.filter(story => !sections.get(story.name)?.actionsListed)
-    if (unlisted.length === stories.length && stories.length)
-      notExported.push(
-        'The actions of the stories: the docs pages of this build do not list them. ' +
-          'Build the stories again with a newer Jig to export them.',
-      )
-    else
-      for (const story of unlisted)
-        notExported.push(`The actions of the story "${story.name}": it has no docs page.`)
+    const collected = await collectStories(run, names)
+    const { stories, failed } = collected
+    const design = await readDesign(run, { name, themeOptions, firstStory: stories[0]?.name })
+    const components = groupComponents(stories)
+    describeComponents(components.values(), collected)
+    const notExported = [...design.notExported, ...missingNotes(collected)]
     const files = writeDesignSystem(out, {
       title: name,
-      tokens,
+      tokens: design.tokens,
       notExported,
-      css: inline(bundle.css, url, root),
-      pageCss: inline(page1.css, url, root),
-      fonts: page1.fonts,
-      themes: switchable,
+      css: inline(design.bundleCss.css, url, root),
+      pageCss: inline(design.pageCss.css, url, root),
+      fonts: design.pageCss.fonts,
+      themes: design.switchable,
       storyCount: stories.length,
       components: [...components.values()],
     })
     return {
       files,
       components: components.size,
-      tokens: exportedNames.size,
+      tokens: design.exportedNames.size,
       exported: stories.map(story => story.name),
       failed,
       notExported,
