@@ -606,9 +606,9 @@ interface Design {
 /** The tokens and the CSS, from the canvas page of the first story. */
 async function readDesign(
   { page, url }: Run,
-  setup: { name: string; themeOptions: string[]; firstStory: string | undefined },
+  setup: { name: string; themeOptions: string[]; firstStory: ComponentStory | undefined },
 ): Promise<Design> {
-  if (setup.firstStory) await open(page, url, setup.firstStory)
+  if (setup.firstStory) await open(page, url, setup.firstStory.name)
   const declared = await page.evaluate(readVariables)
   const properties = declared.map(variable => variable.name)
   const themes = await readThemes(page, properties, setup.themeOptions)
@@ -655,7 +655,7 @@ export async function exportDesignSystem({
 
     const collected = await collectStories(run, names)
     const { stories, failed } = collected
-    const design = await readDesign(run, { name, themeOptions, firstStory: stories[0]?.name })
+    const design = await readDesign(run, { name, themeOptions, firstStory: stories[0] })
     const components = groupComponents(stories)
     describeComponents(components.values(), collected)
     const notExported = [...design.notExported, ...missingNotes(collected)]

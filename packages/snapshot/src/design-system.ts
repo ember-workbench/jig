@@ -916,9 +916,8 @@ const sinkThemeSwitch = (themes: DesignSystemModel['themes']) =>
     ? `<label>Theme <select data-jig-ks-theme>${themes.map(theme => `<option value="${escape(theme.id)}">${escape(title(theme.id))}</option>`).join('')}</select></label>`
     : ''
 
-function sinkScript(themes: DesignSystemModel['themes']): string {
+function sinkScript(themes: DesignSystemModel['themes'], classes: unknown[]): string {
   if (themes.length <= 1) return ''
-  const classes = themes.map(theme => theme.className).filter(Boolean)
   return `<script>
 const classes = ${JSON.stringify(Object.fromEntries(themes.map(theme => [theme.id, theme.className ?? ''])))};
 document.querySelector('[data-jig-ks-theme]').addEventListener('change', event => {
@@ -941,8 +940,10 @@ export function kitchenSink(model: DesignSystemModel): string {
   const main = sinkMain(groups)
   const first = model.themes[0]?.id ?? 'light'
   const colors = pageColors(model.tokens)
+  // The class names are read for each model, also when the page has one theme.
+  const classes = model.themes.map(theme => theme.className).filter(Boolean)
   const themeSwitch = sinkThemeSwitch(model.themes)
-  const script = sinkScript(model.themes)
+  const script = sinkScript(model.themes, classes)
   return `<!doctype html>
 <html lang="en" data-theme="${escape(first)}">
 <head>

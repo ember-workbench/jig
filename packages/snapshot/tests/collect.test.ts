@@ -338,6 +338,16 @@ describe('exportDesignSystem', () => {
     expect(dump(dir, report, report.files)).toMatchSnapshot()
   })
 
+  it('opens the first story again for the tokens, also when its name is empty', async () => {
+    setup({
+      names: [''],
+      bodies: { '': { body: '<div data-jig-story><b>a</b></div>' } },
+    })
+    const { exportDesignSystem } = await import('../src/collect')
+    await exportDesignSystem({ dist: '/nowhere', out: out() })
+    expect(state.calls.filter(call => call.endsWith('?jig-canvas&story='))).toHaveLength(2)
+  })
+
   it('exports a build with no stories and keeps the docs prose of a folder', async () => {
     setup({
       names: ['UI/Button/Docs'],
