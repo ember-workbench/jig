@@ -38,7 +38,7 @@ app's modules without its routes, plus the story. The two sides exchange only me
 `docs/site` is the landing page. `pnpm site:build` makes the guide (a Jig static build of
 `test-app`'s stories) in `docs/site/guide`. `pages.yml` deploys both to
 https://ember-workbench.dev/jig/. It also writes the skillsaw knowledge base (`docs/prd/` and
-`docs/index.html`, see CLAUDE.md, "Plans and decisions") as one bundle to `docs/` of the site, at
+`docs/index.html`, see AGENTS.md, "Plans and decisions") as one bundle to `docs/` of the site, at
 https://ember-workbench.dev/jig/docs/index.html. An old page address opens the page in its viewer.
 
 The search in the header of the landing page is the Scribe command palette. The bundle is a copy

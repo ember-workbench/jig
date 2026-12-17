@@ -8,6 +8,10 @@ Work proceeds one phase at a time, TDD throughout. Do not reopen a decision reco
 without asking; if a prototype shows one is wrong, say so and record the change in the plan
 (see "Plans and decisions").
 
+## Skillsaw
+
+When working in this repository, use the Skillsaw skills that apply to your task.
+
 ## Plans and decisions
 
 The plan is a skillsaw page: one HTML file, and the HTML is the source. It is on the site at
