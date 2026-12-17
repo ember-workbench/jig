@@ -57,6 +57,14 @@ describe('compare', () => {
     expect(readFileSync(baseline)).toEqual(png(8, 8, [255, 0, 0]))
   })
 
+  it('counts a small colour change as a difference only under a small threshold', () => {
+    const d = dir()
+    writeFileSync(join(d, 'a.png'), png(8, 8, [255, 0, 0]))
+    const near = png(8, 8, [250, 0, 0])
+    expect(compare(near, join(d, 'a.png')).status).toBe('same')
+    expect(compare(near, join(d, 'a.png'), { threshold: 0 }).status).toBe('changed')
+  })
+
   it('fails an image of another size', () => {
     const d = dir()
     writeFileSync(join(d, 'a.png'), png(8, 8, [255, 0, 0]))
