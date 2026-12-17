@@ -44,7 +44,7 @@ interface PackageJson {
 }
 
 /** Writes a file that is not there yet, and records it in the report. */
-function writeNew(root: string, report: InitReport, file: string, content: string): void {
+function writeNew(root: string, report: InitReport, [file, content]: [string, string]): void {
   const path = join(root, file)
   if (existsSync(path)) return
   mkdirSync(dirname(path), { recursive: true })
@@ -74,12 +74,8 @@ function addVitePlugin(root: string, viteConfig: string, report: InitReport): vo
 }
 
 /** Adds the two Jig packages and the two scripts to package.json, when they are not there. */
-function addPackageEntries(
-  pkgFile: string,
-  pkg: PackageJson,
-  deps: Record<string, string>,
-  report: InitReport,
-): void {
+function addPackageEntries(pkgFile: string, pkg: PackageJson, report: InitReport): void {
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies }
   const version = `^${ownVersion()}`
   const before = JSON.stringify(pkg)
   pkg.devDependencies = { ...pkg.devDependencies }
@@ -115,11 +111,7 @@ function addTsconfigInclude(root: string, report: InitReport): void {
 }
 
 /** Reads package.json and the name of the Vite config, and refuses an app that is not fit. */
-function readApp(root: string): {
-  pkg: PackageJson
-  deps: Record<string, string>
-  viteConfig: string
-} {
+function readApp(root: string): { pkg: PackageJson; viteConfig: string } {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as PackageJson
   const deps = { ...pkg.dependencies, ...pkg.devDependencies }
   if (!deps['ember-source'])
@@ -128,7 +120,7 @@ function readApp(root: string): {
   if (!viteConfig) {
     throw new Error(`${root} has no vite.config: Jig needs an Ember app on Embroider and Vite.`)
   }
-  return { pkg, deps, viteConfig }
+  return { pkg, viteConfig }
 }
 
 /**
@@ -137,13 +129,13 @@ function readApp(root: string): {
  */
 export function init(root: string): InitReport {
   const report: InitReport = { written: [], manual: [], install: installCommand(root) }
-  const { pkg, deps, viteConfig } = readApp(root)
+  const { pkg, viteConfig } = readApp(root)
 
-  writeNew(root, report, 'jig/index.html', page)
-  writeNew(root, report, 'jig/main.ts', main(pkg.name))
-  writeNew(root, report, 'app/stories/welcome.story.gts', welcome)
+  writeNew(root, report, ['jig/index.html', page])
+  writeNew(root, report, ['jig/main.ts', main(pkg.name)])
+  writeNew(root, report, ['app/stories/welcome.story.gts', welcome])
   addVitePlugin(root, viteConfig, report)
-  addPackageEntries(join(root, 'package.json'), pkg, deps, report)
+  addPackageEntries(join(root, 'package.json'), pkg, report)
   addTsconfigInclude(root, report)
   return report
 }
