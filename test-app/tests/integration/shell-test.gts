@@ -311,6 +311,39 @@ module('Integration | Shell', function (hooks) {
     assert.dom('[data-jig-sidebar] input').isNotFocused()
   })
 
+  test('destroy removes each listener that the shell added to the page', async function (assert) {
+    const listening = new Set<string>()
+    const spied = [window, document].map(target => {
+      const { addEventListener, removeEventListener } = target
+      const id = target === window ? 'window' : 'document'
+      target.addEventListener = (type: string, ...rest: [never]) => {
+        listening.add(`${id} ${type}`)
+        addEventListener.call(target, type, ...rest)
+      }
+      target.removeEventListener = (type: string, ...rest: [never]) => {
+        listening.delete(`${id} ${type}`)
+        removeEventListener.call(target, type, ...rest)
+      }
+      return () => {
+        Reflect.deleteProperty(target, 'addEventListener')
+        Reflect.deleteProperty(target, 'removeEventListener')
+      }
+    })
+    try {
+      const controller = new ShellController(
+        registry,
+        { App: Application, config, modules: {}, stories: {}, canvasUrl: 'about:blank' },
+        builtInPlugins(),
+      )
+      for (const name of ['window popstate', 'window hashchange', 'window message', 'document keydown'])
+        assert.true(listening.has(name), name)
+      controller.destroy()
+      assert.deepEqual([...listening], [])
+    } finally {
+      for (const restore of spied) restore()
+    }
+  })
+
   test('the / key moves the focus to the filter field', async function (assert) {
     await open()
     await shell.filterShortcut.should.equal('/')

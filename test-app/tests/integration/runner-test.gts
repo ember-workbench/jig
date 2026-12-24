@@ -255,6 +255,28 @@ module('Integration | StoryRunner', function (hooks) {
     assert.true(runner.machine.matches(Stage.Ready), 'B is still on the stage')
   })
 
+  test('the last story shows, also when the cleanup before an earlier one ends late', async function (assert) {
+    const cleanup = gate()
+    const setup = gate()
+    const { runner, end } = await stageOf(this.owner, {
+      First: { setup: () => () => cleanup.passed },
+      Skipped: {},
+      Last: { setup: () => setup.passed },
+    })
+    runner.show('First')
+    await end('First')
+    runner.show('Skipped')
+    // The cleanup of the first story is in progress now.
+    await new Promise(resolve => setTimeout(resolve, 20))
+    runner.show('Last')
+    await waitFor(runner.machine, m => m.matches(Stage.Mocking))
+    cleanup.open()
+    await new Promise(resolve => setTimeout(resolve, 20))
+    setup.open()
+    await end('Last')
+    assert.strictEqual(runner.current?.name, 'Last')
+  })
+
   test('a play function that is replaced stops at its next step, and reports nothing', async function (assert) {
     const log: string[] = []
     const { open, passed } = gate()
