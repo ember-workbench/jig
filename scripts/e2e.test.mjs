@@ -249,10 +249,10 @@ const ask = (messages, types, ms) =>
         const message = event.data?.message
         if (event.source === canvas && types.includes(message?.type)) replies.push(message)
       }
-      window.addEventListener('message', note)
+      globalThis.addEventListener('message', note)
       for (const message of messages) canvas.postMessage({ jig: 1, message }, '*')
-      await new Promise(resolve => setTimeout(resolve, ms))
-      window.removeEventListener('message', note)
+      await new Promise(resolve => globalThis.setTimeout(resolve, ms))
+      globalThis.removeEventListener('message', note)
       return replies
     },
     [messages, types, ms],
@@ -278,7 +278,7 @@ test('an uncaught error fails the story, but a ResizeObserver notice does not', 
   const frame = page.frames().find(item => item.url().includes('jig-canvas'))
   const fire = message =>
     frame.evaluate(
-      text => void window.dispatchEvent(new ErrorEvent('error', { message: text })),
+      text => void globalThis.dispatchEvent(new ErrorEvent('error', { message: text })),
       message,
     )
   await fire('ResizeObserver loop completed with undelivered notifications.')
@@ -319,10 +319,10 @@ test('the shell runs the play function again', async () => {
 test('a blocked request adds no listener to the canvas', async () => {
   page = await newPage()
   await page.addInitScript(() => {
-    const add = window.addEventListener
-    window.messageListeners = 0
-    window.addEventListener = function (type, ...rest) {
-      if (type === 'message') window.messageListeners++
+    const add = globalThis.addEventListener
+    globalThis.messageListeners = 0
+    globalThis.addEventListener = function (type, ...rest) {
+      if (type === 'message') globalThis.messageListeners++
       return add.call(this, type, ...rest)
     }
   })
@@ -332,7 +332,7 @@ test('a blocked request adds no listener to the canvas', async () => {
   const count = () =>
     frame.evaluate(async () => {
       await fetch('/api/x')
-      return window.messageListeners
+      return globalThis.messageListeners
     })
   const first = await count()
   assert.equal(await count(), first)

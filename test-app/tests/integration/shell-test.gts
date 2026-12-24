@@ -5,7 +5,7 @@ import { ember } from '@harnessed-ts/ember'
 import Application from 'test-app/app'
 import config from 'test-app/config/environment'
 import { buildRegistry, Shell } from '@jig-ts/core'
-import type { CanvasMessage, ShellMessage, StoryModule } from '@jig-ts/core'
+import type { CanvasMessage, ControlDefinitions, ShellMessage, StoryModule } from '@jig-ts/core'
 import { ShellController, type JigOptions, type JigPlugin } from '@jig-ts/ember'
 import { ShellView, builtInPlugins } from '@jig-ts/ember/shell'
 import { harnessed, JigHarness } from '@jig-ts/harnessed'
@@ -255,7 +255,7 @@ module('Integration | Shell', function (hooks) {
       panels: [{ id: 'mine', title: 'mine.title', component: <template>My panel</template> }],
       tools: [{ id: 'mine', component: <template><i class="my-tool"></i></template> }],
       messages: { 'mine.title': 'Mine', 'mine.other': 'Other' },
-      controls: story =>
+      controls: (story): ControlDefinitions =>
         story.name === 'UI/Link' ? { extra: { type: 'string', label: 'Extra', defaultValue: 'x' } } : {},
       shell: owner => message => {
         seen.push(`${owner.title} ${message.type} ${owner.machine.log.length}`)
