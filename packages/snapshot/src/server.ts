@@ -1,7 +1,16 @@
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { extname, join, normalize } from 'node:path'
+import {
+  extname,
+  isAbsolute,
+  join,
+  normalize,
+  relative,
+  resolve as resolvePath,
+  sep,
+} from 'node:path'
+import { urlPath } from './url-path.js'
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html',
@@ -13,20 +22,27 @@ const TYPES: Record<string, string> = {
   '.map': 'application/json',
 }
 
+/** Whether `file` is in the folder `root`. `/site-old` is not in `/site`. */
+function isInside(root: string, file: string): boolean {
+  const path = relative(root, file)
+  return path !== '..' && !path.startsWith(`..${sep}`) && !isAbsolute(path)
+}
+
 /**
  * Serves `dir` under `base` (for example `/sub/folder/`), with no rewrites: what a plain
  * static host does. Resolves with the server and the URL of the folder.
  */
 export function serve(dir: string, base = '/'): Promise<{ server: Server; url: string }> {
+  const root = resolvePath(dir)
   const server = createServer((req, res) => {
-    const path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname)
-    if (!path.startsWith(base)) {
+    const path = urlPath(req.url ?? '/')
+    if (!path?.startsWith(base)) {
       res.writeHead(404).end()
       return
     }
-    let file = join(dir, normalize(path.slice(base.length)))
+    let file = join(root, normalize(path.slice(base.length)))
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
-    if (!file.startsWith(dir) || !existsSync(file)) {
+    if (!isInside(root, file) || !existsSync(file)) {
       res.writeHead(404).end()
       return
     }
