@@ -3,6 +3,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import pixelmatch from 'pixelmatch'
 import type { Page } from 'playwright'
 import { PNG } from 'pngjs'
+import { withPage } from './browser.js'
 import { serve } from './server.js'
 
 export { serve }
@@ -122,9 +123,6 @@ export async function snapshot({
   onResult,
   ...compareOptions
 }: SnapshotOptions): Promise<SnapshotReport> {
-  const { chromium } = await import('playwright')
-  const { server, url } = await serve(resolve(dist))
-  const browser = await chromium.launch()
   const report: SnapshotReport = {
     added: [],
     same: [],
@@ -133,9 +131,7 @@ export async function snapshot({
     skipped: [],
     failed: [],
   }
-  try {
-    const page = await browser.newPage({ viewport })
-    await page.goto(url)
+  await withPage(resolve(dist), viewport, async (page, url) => {
     await page.locator('[data-jig-shell]').waitFor()
     const run: StoryRun = { page, url, dir, compareOptions }
     for (const story of await listStories(page, filter)) {
@@ -143,10 +139,7 @@ export async function snapshot({
       report[result.status].push(story)
       onResult?.(story, result)
     }
-  } finally {
-    await browser.close()
-    server.close()
-  }
+  })
   return report
 }
 

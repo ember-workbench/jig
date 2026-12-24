@@ -21,16 +21,20 @@ const state = vi.hoisted(() => ({
   closed: 0,
   calls: [] as string[],
   media: [] as string[],
+  noBrowser: false,
 }))
 
 vi.mock('playwright', () => ({
   chromium: {
-    launch: async () => ({
-      newPage: async () => makePage(),
-      close: async () => {
-        state.closed += 1
-      },
-    }),
+    launch: async () => {
+      if (state.noBrowser) throw new Error('no browser')
+      return {
+        newPage: async () => makePage(),
+        close: async () => {
+          state.closed += 1
+        },
+      }
+    },
   },
 }))
 vi.mock('../src/server.js', () => ({
@@ -111,6 +115,7 @@ afterEach(() => {
   document.documentElement.removeAttribute('class')
   state.calls = []
   state.media = []
+  state.noBrowser = false
   state.closed = 0
 })
 
@@ -361,6 +366,14 @@ describe('exportDesignSystem', () => {
     expect(readFileSync(join(dir, 'project/components/A/preview.html'), 'utf8')).toContain(
       html.replace('http://127.0.0.1:1/a%20b.PNG?v=1', 'data:image/png;base64,cG5n'),
     )
+  })
+
+  it('closes the server when the browser does not start', async () => {
+    setup()
+    state.noBrowser = true
+    const { exportDesignSystem } = await import('../src/collect')
+    await expect(exportDesignSystem({ dist: '/nowhere', out: out() })).rejects.toThrow('no browser')
+    expect(state.calls).toEqual(['server.close'])
   })
 
   it('exports a build with no stories and keeps the docs prose of a folder', async () => {

@@ -20,19 +20,23 @@ const state = vi.hoisted(() => ({
   serverClosed: 0,
   viewport: undefined as unknown,
   waits: [] as unknown[],
+  noBrowser: false,
 }))
 
 vi.mock('playwright', () => ({
   chromium: {
-    launch: async () => ({
-      newPage: async (options: unknown) => {
-        state.viewport = options
-        return makePage()
-      },
-      close: async () => {
-        state.closed += 1
-      },
-    }),
+    launch: async () => {
+      if (state.noBrowser) throw new Error('no browser')
+      return {
+        newPage: async (options: unknown) => {
+          state.viewport = options
+          return makePage()
+        },
+        close: async () => {
+          state.closed += 1
+        },
+      }
+    },
   },
 }))
 vi.mock('../src/server.js', () => ({
@@ -81,6 +85,7 @@ afterEach(() => {
   state.closed = 0
   state.serverClosed = 0
   state.waits = []
+  state.noBrowser = false
 })
 
 describe('snapshot', () => {
@@ -149,6 +154,12 @@ describe('snapshot', () => {
     expect(state.gone.filter(Boolean)).toEqual(['UI/Button/Primary'])
     expect(report.updated).toEqual(['UI/Button/Primary'])
     expect(report.added).toEqual([])
+  })
+
+  it('closes the server when the browser does not start', async () => {
+    state.noBrowser = true
+    await expect(snapshot({ dist: '/nowhere' })).rejects.toThrow('no browser')
+    expect(state.serverClosed).toBe(1)
   })
 
   it('writes to __screenshots__ by default, and closes the browser when a story throws', async () => {

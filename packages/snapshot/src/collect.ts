@@ -15,7 +15,7 @@ import {
   type TokenSource,
   type TokensJson,
 } from './design-system.js'
-import { serve } from './server.js'
+import { withPage } from './browser.js'
 import { urlPath } from './url-path.js'
 
 export interface DesignSystemOptions {
@@ -646,12 +646,7 @@ export async function exportDesignSystem({
   onStory,
 }: DesignSystemOptions): Promise<DesignSystemReport> {
   const root = resolve(dist)
-  const { chromium } = await import('playwright')
-  const { server, url } = await serve(root)
-  const browser = await chromium.launch()
-  try {
-    const page = await browser.newPage({ viewport })
-    await page.goto(url)
+  return withPage(root, viewport, async (page, url) => {
     const run: Run = { page, url, root, onStory }
     const { names, themeOptions } = await readShell(page)
     const name = title ?? ((await page.title()) || 'Design system')
@@ -681,8 +676,5 @@ export async function exportDesignSystem({
       failed,
       notExported,
     }
-  } finally {
-    await browser.close()
-    server.close()
-  }
+  })
 }
