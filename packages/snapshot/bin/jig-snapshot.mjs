@@ -27,13 +27,20 @@ Takes a screenshot of each story of a Jig static build, and compares it with its
   process.exit(values.help ? 0 : 2)
 }
 
+// `Number('')` is 0, and NaN is less than no number: each story would count as changed.
+const maxDiffRatio = values['max-diff'].trim() === '' ? NaN : Number(values['max-diff'])
+if (!(maxDiffRatio >= 0 && maxDiffRatio <= 1)) {
+  console.error(`--max-diff must be a number from 0 to 1, not "${values['max-diff']}".`)
+  process.exit(2)
+}
+
 const mark = { added: '+', same: '✓', updated: '↻', changed: '✗', skipped: '-', failed: '✗' }
 const report = await snapshot({
   dist: positionals[0],
   dir: values.dir,
   filter: values.filter,
   update: values.update,
-  maxDiffRatio: Number(values['max-diff']),
+  maxDiffRatio,
   onResult(story, result) {
     const detail =
       result.status === 'changed'
