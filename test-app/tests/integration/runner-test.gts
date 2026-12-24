@@ -229,6 +229,32 @@ module('Integration | StoryRunner', function (hooks) {
     assert.deepEqual(log, ['second', 'first'], 'and one time only')
   })
 
+  test('a story that is replaced during its setup leaves nothing behind', async function (assert) {
+    const log: string[] = []
+    const { open, passed } = gate()
+    const { runner, end } = await stageOf(this.owner, {
+      A: {
+        setup: [
+          async () => {
+            await passed
+            log.push('A is set up')
+            return () => log.push('A is cleaned up')
+          },
+          () => void log.push('A goes on'),
+        ],
+      },
+      B: { setup: () => void log.push('B is set up') },
+    })
+    runner.show('A')
+    await waitFor(runner.machine, m => m.matches(Stage.Mocking))
+    runner.show('B')
+    await end('B')
+    open()
+    await new Promise(resolve => setTimeout(resolve, 20))
+    assert.deepEqual(log, ['B is set up', 'A is set up', 'A is cleaned up'])
+    assert.true(runner.machine.matches(Stage.Ready), 'B is still on the stage')
+  })
+
   test('a harness state from a control puts the component in that state', async function (assert) {
     const { show, runner } = await stage(this.owner)
     await show('UI/Disclosure')

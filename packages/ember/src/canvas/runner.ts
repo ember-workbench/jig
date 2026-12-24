@@ -58,6 +58,8 @@ export class StoryRunner implements StageHooks {
   #args: Args = {}
   #cleanups: (() => void | Promise<void>)[] = []
   #steps = 0
+  /** Changes when the work on the stage is replaced: a setup or a play function sees that it is old. */
+  #turn = 0
   readonly #setup: StorySetup[]
   readonly #report: (message: CanvasMessage) => void
 
@@ -123,6 +125,7 @@ export class StoryRunner implements StageHooks {
 
   /** Removes the story, and runs the cleanup of its setup functions. */
   async clear(): Promise<void> {
+    this.#turn++
     this.current = null
     await settled()
     setActionSink(undefined)
@@ -148,7 +151,11 @@ export class StoryRunner implements StageHooks {
 
   load(name: string): Promise<void> {
     return holding(async () => {
-      await this.clear()
+      const cleared = this.clear()
+      const turn = this.#turn
+      await cleared
+      // Another story came during the cleanup: it is the next one.
+      if (turn !== this.#turn) return
       const story = this.registry.get(name)
       if (!story) throw new Error(`There is no story named "${name}".`)
       this.#next = story
@@ -183,8 +190,14 @@ export class StoryRunner implements StageHooks {
       ...this.#setup,
       ...(own === undefined ? [] : Array.isArray(own) ? own : [own]),
     ]
+    const turn = this.#turn
     for (const setup of setups) {
       const cleanup = await setup(this.context)
+      if (turn !== this.#turn) {
+        // Another story came while this setup ran: undo it, and do not run the others.
+        await cleanup?.()
+        return
+      }
       if (cleanup) this.#cleanups.push(cleanup)
     }
   }
