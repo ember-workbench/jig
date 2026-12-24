@@ -143,7 +143,7 @@ exports[`exportDesignSystem > exports a build with no stories and keeps the docs
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -588,7 +588,7 @@ exports[`exportDesignSystem > exports stories, docs, tokens and CSS, and closes 
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -1090,7 +1090,7 @@ exports[`exportDesignSystem > leaves out a theme that no try changes, and a medi
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -1595,7 +1595,7 @@ exports[`exportDesignSystem > lists the actions of a story that has no docs page
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -2114,7 +2114,7 @@ exports[`exportDesignSystem > names a story with no docs, a build with no action
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -2840,7 +2840,7 @@ exports[`exportDesignSystem > reads the CSS of sheets: imports, fonts and a shee
 @import url("https://fonts.googleapis.com/css?a");
 @import url("https://fonts.googleapis.com/css?b");
 :root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -2852,7 +2852,7 @@ exports[`exportDesignSystem > reads the CSS of sheets: imports, fonts and a shee
 .btn { margin: var(--pad); }
 }
 :root { --user: var(--space-solo) var(--pad-many); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://127.0.0.1:1/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -3399,7 +3399,7 @@ exports[`exportDesignSystem > tries a class and the media query for a theme, and
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -3904,7 +3904,7 @@ exports[`exportDesignSystem > uses the dark media query when no class changes a 
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }
@@ -4399,7 +4399,7 @@ exports[`exportDesignSystem > uses the title option, the viewport and one theme 
 
 === project/components/bundle.css
 :root { --user: var(--space-solo) var(--pad-many); --alias: var(--bg); --gap: calc(var(--pad)*2); }
-.bg { background: url("a.png"), url("data:text/plain,x"), url("#frag"); }
+.bg { background: url("http://localhost:3000/a.png"), url("data:text/plain,x"), url("#frag"); }
 .five { padding: var(--space-five); margin: var(--space-five); top: var(--space-five); left: var(--space-five); right: var(--space-five); }
 .four { padding: var(--space-four); margin: var(--space-four); top: var(--space-four); left: var(--space-four); }
 .p { padding: var(--pad-many); margin: var(--pad-many); top: var(--pad-many); left: var(--pad-many); right: var(--pad-many); }

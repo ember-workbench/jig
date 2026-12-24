@@ -242,11 +242,22 @@ function readText(): { families: Record<string, string>; styles: TextStyle[] } {
 
 /**
  * The CSS of the page as text, without Jig's own rules. `strip` names the custom properties to
- * leave out of the `:root` and theme rules: tokens.css declares them.
+ * leave out of the `:root` rules and the rules of `themes`: tokens.css declares them.
  */
-function readCss(strip: string[]): { css: string; fonts: string[]; other: string[] } {
+function readCss({ strip, themes }: { strip: string[]; themes: string[] }): {
+  css: string
+  fonts: string[]
+  other: string[]
+} {
   const skip = new Set(strip)
   const THEME = /^\s*(?::root|html|:host)?(?:\.[\w-]+|\[[\w-]+(?:=[^\]]*)?\])*\s*$/
+  // `.dark` is a theme rule. `.card` has the same form, but it is a component.
+  const isTheme = (selector: string) =>
+    THEME.test(selector) &&
+    (/^\s*(?::root|html|:host)|\[data-theme\b/.test(selector) ||
+      [...selector.matchAll(/\.([\w-]+)|="?([^"\]]+)/g)].some(match =>
+        themes.includes((match[1] ?? match[2])!),
+      ))
   const fonts: string[] = []
   const other: string[] = []
   const absolute = (css: string, base: string) =>
@@ -256,13 +267,13 @@ function readCss(strip: string[]): { css: string; fonts: string[]; other: string
   // A rule of the theme, without the properties that tokens.css declares.
   const styleText = (rule: CSSStyleRule, base: string): string => {
     if (/\.jig-|\[data-jig/.test(rule.selectorText)) return ''
-    if (skip.size && rule.selectorText.split(',').every(part => THEME.test(part))) {
+    if (skip.size && rule.selectorText.split(',').every(isTheme)) {
       const kept = rule.style.cssText
         .split(';')
         .filter(declaration => !skip.has(declaration.slice(0, declaration.indexOf(':')).trim()))
         .join(';')
         .trim()
-      return kept ? `${rule.selectorText} { ${kept} }` : ''
+      return kept ? absolute(`${rule.selectorText} { ${kept} }`, base) : ''
     }
     return absolute(rule.cssText, base)
   }
@@ -622,10 +633,11 @@ async function readDesign(
   const declared = await page.evaluate(readVariables)
   const properties = declared.map(variable => variable.name)
   const themes = await readThemes(page, properties, setup.themeOptions)
+  const themeIds = themes.switchable.map(theme => theme.id)
   const text = await page.evaluate(readText)
   const { tokens, notExported } = mapTokens({
     name: setup.name,
-    themes: themes.switchable.map(theme => theme.id),
+    themes: themeIds,
     variables: tokenSources(declared, themes),
     families: text.families,
     textStyles: text.styles,
@@ -634,8 +646,8 @@ async function readDesign(
   const strip = properties.filter(
     property => exportedNames.has(tokenName(property)) && tokenName(property) === property.slice(2),
   )
-  const pageCss = await page.evaluate(readCss, [])
-  const bundleCss = await page.evaluate(readCss, strip)
+  const pageCss = await page.evaluate(readCss, { strip: [], themes: themeIds })
+  const bundleCss = await page.evaluate(readCss, { strip, themes: themeIds })
   for (const href of pageCss.other)
     notExported.push(`The stylesheet ${href}: it is from another origin.`)
   return { tokens, notExported, switchable: themes.switchable, exportedNames, pageCss, bundleCss }
