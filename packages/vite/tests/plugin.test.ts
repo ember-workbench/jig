@@ -76,7 +76,7 @@ describe('dev server', () => {
       },
     }
     const next = vi.fn()
-    return middleware({ method, url, headers }, res, next).then(() => ({
+    return middleware({ method, originalUrl: url, url, headers }, res, next).then(() => ({
       res,
       next,
       transformIndexHtml,
@@ -87,7 +87,11 @@ describe('dev server', () => {
     const { res, transformIndexHtml } = await serve('/jig/?jig-canvas')
     expect(res.statusCode).toBe(200)
     expect(res.body).toBe('<HTML><BODY>JIG PAGE</BODY></HTML>')
-    expect(transformIndexHtml.mock.calls[0]![0]).toBe('/index.html')
+    expect(transformIndexHtml.mock.calls[0]).toEqual([
+      '/index.html',
+      '<html><body>jig page</body></html>',
+      '/jig/?jig-canvas',
+    ])
   })
 
   it('redirects /jig to /jig/ and keeps the query', async () => {
@@ -155,8 +159,9 @@ describe('static build', () => {
   it('does nothing to a normal build', () => {
     const plugin = jig().find(p => p.name === 'jig:build')!
     expect(hook(plugin, 'config')({}, { command: 'build' })).toBeUndefined()
-    hook(plugin, 'configResolved')({ root: appRoot() })
-    expect(hook(plugin, 'load')(join(process.cwd(), 'index.html'))).toBeNull()
+    const root = appRoot()
+    hook(plugin, 'configResolved')({ root })
+    expect(hook(plugin, 'load')(join(root, 'index.html'))).toBeNull()
   })
 
   it('has its own Embroider folder, and keeps the source maps that the app asks for', () => {
