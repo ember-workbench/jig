@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -346,6 +346,21 @@ describe('exportDesignSystem', () => {
     const { exportDesignSystem } = await import('../src/collect')
     await exportDesignSystem({ dist: '/nowhere', out: out() })
     expect(state.calls.filter(call => call.endsWith('?jig-canvas&story='))).toHaveLength(2)
+  })
+
+  it('puts the images of the build into the HTML, and keeps a link that it cannot read', async () => {
+    const image = (path: string) => `<img src="http://127.0.0.1:1/${path}">`
+    const dist = mkdtempSync(join(tmpdir(), 'jig-dist-'))
+    writeFileSync(join(dist, 'a b.PNG'), 'png')
+    writeFileSync(join(dist, 'data.bin'), 'bin')
+    const html = `${image('a%20b.PNG?v=1')}${image('none.png')}${image('data.bin')}${image('50%.png')}`
+    setup({ names: ['UI/A'], bodies: { 'UI/A': { body: `<div data-jig-story>${html}</div>` } } })
+    const { exportDesignSystem } = await import('../src/collect')
+    const dir = out()
+    await exportDesignSystem({ dist, out: dir })
+    expect(readFileSync(join(dir, 'project/components/A/preview.html'), 'utf8')).toContain(
+      html.replace('http://127.0.0.1:1/a%20b.PNG?v=1', 'data:image/png;base64,cG5n'),
+    )
   })
 
   it('exports a build with no stories and keeps the docs prose of a folder', async () => {

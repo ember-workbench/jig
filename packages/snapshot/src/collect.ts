@@ -16,6 +16,7 @@ import {
   type TokensJson,
 } from './design-system.js'
 import { serve } from './server.js'
+import { urlPath } from './url-path.js'
 
 export interface DesignSystemOptions {
   /** The folder of a Jig static build: `dist-jig`. */
@@ -320,10 +321,12 @@ const MIME: Record<string, string> = {
 function inline(text: string, url: string, dist: string): string {
   const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return text.replace(new RegExp(`${escaped}[^"')\\s]*`, 'g'), link => {
-    const path = join(dist, decodeURIComponent(new URL(link).pathname))
-    const type = MIME[extname(path).toLowerCase()]
-    if (!type || !existsSync(path)) return link
-    return `data:${type};base64,${readFileSync(path).toString('base64')}`
+    const path = urlPath(link)
+    if (path === undefined) return link
+    const file = join(dist, path)
+    const type = MIME[extname(file).toLowerCase()]
+    if (!type || !existsSync(file)) return link
+    return `data:${type};base64,${readFileSync(file).toString('base64')}`
   })
 }
 
