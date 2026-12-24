@@ -255,6 +255,31 @@ module('Integration | StoryRunner', function (hooks) {
     assert.true(runner.machine.matches(Stage.Ready), 'B is still on the stage')
   })
 
+  test('a play function that is replaced stops at its next step, and reports nothing', async function (assert) {
+    const log: string[] = []
+    const { open, passed } = gate()
+    const { runner, reports, end } = await stageOf(this.owner, {
+      A: {
+        play: async ({ step }: PlayContext) => {
+          await step('one', () => passed)
+          log.push('after one')
+          await step('two', () => void log.push('two'))
+        },
+      },
+      B: {},
+    })
+    runner.show('A')
+    await waitFor(runner.machine, m => m.matches(Stage.Playing))
+    runner.show('B')
+    await end('B')
+    reports.length = 0
+    open()
+    await new Promise(resolve => setTimeout(resolve, 50))
+    assert.deepEqual(reports, [])
+    assert.deepEqual(log, [])
+    assert.true(runner.machine.matches(Stage.Ready), 'B is still on the stage')
+  })
+
   test('a harness state from a control puts the component in that state', async function (assert) {
     const { show, runner } = await stage(this.owner)
     await show('UI/Disclosure')

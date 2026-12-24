@@ -13,7 +13,7 @@ import type {
 } from '@jig-ts/core'
 import { setActionSink } from '../actions.ts'
 import { holding, settled } from '../settled.ts'
-import type { JigPlugin } from '../plugin.ts'
+import type { JigPlugin, PlayContext } from '../plugin.ts'
 
 const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
@@ -208,7 +208,9 @@ export class StoryRunner implements StageHooks {
 
   async #play(): Promise<void> {
     const story = this.current!
-    const base = { ...this.context, step: this.step }
+    const turn = ++this.#turn
+    const step: PlayContext['step'] = (label, work) => this.#step(turn, label, work)
+    const base = { ...this.context, step }
     let context: object = base
     for (const plugin of this.plugins) {
       context = { ...context, ...(await plugin.playContext?.(base, story, this)) }
@@ -221,18 +223,29 @@ export class StoryRunner implements StageHooks {
    * One named part of a play function. The Interactions panel shows it while it runs, and
    * shows if it passed. A step that throws stops the play function.
    */
-  step = async <T>(label: string, work: () => T | Promise<T>): Promise<T> => {
+  step = <T>(label: string, work: () => T | Promise<T>): Promise<T> =>
+    this.#step(this.#turn, label, work)
+
+  /** A step of the play function of `turn`. When the story is replaced, the function stops here. */
+  async #step<T>(turn: number, label: string, work: () => T | Promise<T>): Promise<T> {
+    const checkTurn = () => {
+      if (turn !== this.#turn) throw new Error('Another run replaced this play function.')
+    }
+    checkTurn()
     const id = ++this.#steps
     this.#report({ type: 'step', step: { id, label, status: 'pending' } })
     if (this.pace) await new Promise(resolve => setTimeout(resolve, this.pace))
+    checkTurn()
     try {
       const result = await work()
       await settled()
+      checkTurn()
       this.#report({ type: 'step', step: { id, label, status: 'passed' } })
       return result
     } catch (error) {
       const reason = reasonOf(error)
-      this.#report({ type: 'step', step: { id, label, status: 'failed', error: reason } })
+      if (turn === this.#turn)
+        this.#report({ type: 'step', step: { id, label, status: 'failed', error: reason } })
       throw error
     }
   }
