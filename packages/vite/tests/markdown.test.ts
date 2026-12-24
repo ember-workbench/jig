@@ -149,6 +149,21 @@ describe('a *.docs.md page as a template', () => {
     compiles(code)
   })
 
+  it('takes an import over many lines to the top of the module', () => {
+    const many = "import {\n  DemoButton,\n  other as DemoBadge,\n} from 'test-app/components/demo'"
+    const md = [
+      '---\ntitle: A\n---\n',
+      `\`\`\`gts imports\n${many}\nimport 'side-effect'\nimport One from 'one'; // why\n\`\`\`\n`,
+      `\`\`\`gts live\nimport type {\n  Two,\n} from "two"\n<DemoButton />\n\`\`\`\n`,
+    ].join('\n')
+    const code = docsModule(md, 'a.docs.md')
+    expect(code.split('const __jigCode0')[0]).toBe(
+      `${many}\nimport 'side-effect'\nimport One from 'one'; // why\nimport type {\n  Two,\n} from "two"\n`,
+    )
+    expect(templates(code)).toContain('data-jig-docs-live><DemoButton /></div>')
+    compiles(code)
+  })
+
   it('names the file when it has no title', () => {
     expect(() => docsModule('# Hi', '/app/x.docs.md')).toThrow(/x\.docs\.md.*title/)
   })

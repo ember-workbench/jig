@@ -10,7 +10,8 @@ const GLIMMER_LINE = new RegExp(`^ {0,3}(?:(?:${GLIMMER.source})[ \\t]*)+(?:\\n|
 const FENCE_LINE = /^ {0,3}(`{3,}|~{3,})/
 /** The language of a fence: the first word of its info string. */
 const FENCE_LANGUAGE = /^ {0,3}(?:`{3,}|~{3,})[ \t]*([^\s`~]+)/gm
-const IMPORT_LINE = /^import\s[^\n]*$/gm
+/** An import: one line, or an import whose names are on lines of their own. */
+const IMPORT_LINE = /^import\s(?:[^'"\n]*\{[^'"}]*\}\s*from\s*['"])?[^\n]*$/gm
 
 interface Front {
   data: Record<string, unknown>
