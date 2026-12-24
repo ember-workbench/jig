@@ -362,3 +362,59 @@ describe('coverPlan, whole output', () => {
     }
   })
 })
+
+describe('the preview of a component', () => {
+  const component = (heights: number[], html = '<i></i>') => ({
+    name: 'Card',
+    group: 'A "B"',
+    path: 'UI/Card',
+    stories: heights.map((height, i) => ({ name: `UI/Card/Story ${i}`, html, height })),
+    controls: [],
+    actions: [],
+  })
+  const read = (m: DesignSystemModel, file: string) => {
+    const dir = mkdtempSync(join(tmpdir(), 'jig-golden-'))
+    writeDesignSystem(dir, m)
+    return readFileSync(join(dir, file), 'utf8')
+  }
+  const marker = (heights: number[]) =>
+    read(model({ components: [component(heights)] }), 'project/components/Card/preview.html').split(
+      '\n',
+    )[0]!
+
+  it('starts with the group, the height within its limits, and a short subtitle', () => {
+    expect(marker([10.4])).toBe(
+      '<!-- @dsCard group="A &quot;B&quot;" height=66 subtitle="Story 0" -->',
+    )
+    expect(marker([])).toContain('height=40 subtitle=""')
+    expect(marker([5000])).toContain('height=4000 ')
+    const long = /subtitle="(.*)"/.exec(marker(Array.from({ length: 30 }, () => 1)))![1]!
+    expect(long).toHaveLength(120)
+    expect(long.startsWith('Story 0, Story 1, ')).toBe(true)
+  })
+
+  it('leaves out a story that has no room, and says so in the README', () => {
+    const full = component([1, 1], 'x'.repeat(200 * 1024))
+    const m = model({ components: [full] })
+    const text = read(m, 'project/components/Card/preview.html')
+    expect(text.match(/jig-ds-story/g)).toHaveLength(1)
+    expect(text.split('\n')[0]).toContain('height=57 subtitle="Story 0"')
+    expect(read(m, 'project/README.md')).toContain(
+      '- The story "UI/Card/Story 1": the preview of Card has no room for it.',
+    )
+    expect(m.notExported).toEqual([])
+  })
+
+  it('shows the tagline of the cover in the muted text colour, else in the text colour', () => {
+    const tagline = (tokens: Token[]) =>
+      /\.cover-tagline .* color: (.*); \}/.exec(
+        read(
+          withTokens({ color: { themes: [{ id: 'light', name: 'Light' }], tokens } }),
+          'project/components/Cover/preview.html',
+        ),
+      )![1]
+    expect(tagline([color('fg', '#000'), color('muted-fg', '#777')])).toBe('var(--muted-fg)')
+    expect(tagline([color('fg', '#000')])).toBe('var(--fg)')
+    expect(tagline([])).toBe('CanvasText')
+  })
+})
