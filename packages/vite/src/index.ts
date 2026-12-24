@@ -116,7 +116,10 @@ export function jig({
         const bare = path.slice(0, -1)
 
         server.middlewares.use(async (req, res, next) => {
-          const url = new URL(req.originalUrl ?? req.url ?? '/', 'http://jig.invalid')
+          const address = req.originalUrl ?? req.url ?? '/'
+          // An error here is outside each handler: it would stop the dev server.
+          if (!URL.canParse(address, 'http://jig.invalid')) return next()
+          const url = new URL(address, 'http://jig.invalid')
           const dest = req.headers['sec-fetch-dest']
           const wantsPage =
             (req.method === 'GET' || req.method === 'HEAD') &&

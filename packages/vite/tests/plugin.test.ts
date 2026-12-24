@@ -114,6 +114,10 @@ describe('dev server', () => {
     expect((await serve('/jig/', {})).next).toHaveBeenCalledOnce()
   })
 
+  it('leaves an address that is not a URL alone', async () => {
+    expect((await serve('//')).next).toHaveBeenCalledOnce()
+  })
+
   it('gives an error to the next handler when there is no jig page', async () => {
     const { res, next } = await serve('/jig/', undefined, 'GET', '/no/such/app')
     expect(next).toHaveBeenCalledWith(expect.objectContaining({ code: 'ENOENT' }))
