@@ -2,10 +2,8 @@ import { tid } from './test-id.ts'
 import type { TOC } from '@ember/component/template-only'
 import { on } from '@ember/modifier'
 import { send } from '@switchyard-ts/ember'
+import { clock } from './clock.ts'
 import type { ShellController } from './controller.ts'
-
-// Not `time`: a helper with the name of an element would replace the element.
-const clock = (ms: number) => new Date(ms).toLocaleTimeString(undefined, { hour12: false })
 
 /** The log of the story's action calls. */
 const ActionsPanel: TOC<{ Args: { jig: ShellController } }> = <template>

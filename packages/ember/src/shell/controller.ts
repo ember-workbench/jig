@@ -63,6 +63,23 @@ function readHash(): { story: string | null; args: string | null } {
   }
 }
 
+/** What the options give, or the default. */
+function settingsOf(options: JigOptions) {
+  return {
+    title: options.title ?? 'Jig',
+    canvasUrl: options.canvasUrl ?? `${window.location.pathname}?${CANVAS_QUERY}`,
+    viewports: options.viewports ?? defaultViewports,
+    backgrounds: options.backgrounds ?? defaultBackgrounds,
+    themes: options.themes ?? defaultThemes,
+  }
+}
+
+const hasModifier = (event: KeyboardEvent) =>
+  event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+
+/** The step of an arrow key through the stories. Another key has none. */
+const stepOf = (key: string) => (key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0)
+
 /**
  * The shell outside its components: the machine, the link to the canvas, the page URL and
  * what the browser remembers between visits.
@@ -88,11 +105,12 @@ export class ShellController {
 
   constructor(registry: Registry, options: JigOptions, builtIn: JigPlugin[]) {
     this.registry = registry
-    this.title = options.title ?? 'Jig'
-    this.canvasUrl = options.canvasUrl ?? `${window.location.pathname}?${CANVAS_QUERY}`
-    this.viewports = options.viewports ?? defaultViewports
-    this.backgrounds = options.backgrounds ?? defaultBackgrounds
-    this.themes = options.themes ?? defaultThemes
+    const settings = settingsOf(options)
+    this.title = settings.title
+    this.canvasUrl = settings.canvasUrl
+    this.viewports = settings.viewports
+    this.backgrounds = settings.backgrounds
+    this.themes = settings.themes
     this.plugins = [...builtIn, ...(options.plugins ?? [])]
     this.panels = this.plugins.flatMap(plugin => plugin.panels ?? [])
     this.tools = this.plugins.flatMap(plugin => plugin.tools ?? [])
@@ -105,8 +123,21 @@ export class ShellController {
       self: window,
       peer: () => this.#frame?.contentWindow ?? null,
     })
-    this.machine = new Shell({
-      stories: storyInfos(registry, story =>
+    this.machine = this.#newMachine()
+    if (stored('panels-collapsed', false)) this.machine.togglePanels()
+
+    this.#handlers = this.plugins.map(plugin => plugin.shell?.(this))
+    this.#channel.on(message => this.#receive(message))
+    this.#teardown.push(this.machine.subscribe(() => this.#remember()))
+
+    this.#listen()
+    this.#fromUrl()
+    if (this.machine.selected === null && options.start) this.machine.select(options.start)
+  }
+
+  #newMachine(): Shell {
+    return new Shell({
+      stories: storyInfos(this.registry, story =>
         Object.assign({}, ...this.plugins.map(plugin => plugin.controls?.(story) ?? {})),
       ),
       post: message => this.#channel.post(message),
@@ -114,31 +145,20 @@ export class ShellController {
       panel: stored('panel', this.panels[0]?.id ?? 'controls'),
       a11y: this.panels.some(panel => panel.id === 'a11y'),
     }).start()
-    if (stored('panels-collapsed', false)) this.machine.togglePanels()
+  }
 
-    this.#handlers = this.plugins.map(plugin => plugin.shell?.(this))
-    this.#channel.on(message => this.#receive(message))
-    this.#teardown.push(this.machine.subscribe(() => this.#remember()))
-
-    const fromUrl = () => {
-      const { story, args } = readHash()
-      if (story !== null && (story !== this.machine.selected || args !== this.#encodedArgs())) {
-        const controls = this.machine.stories.find(info => info.name === story)?.controls ?? {}
-        this.machine.select(story, decodeArgs(controls, args))
-      }
-    }
-    window.addEventListener('popstate', fromUrl)
-    window.addEventListener('hashchange', fromUrl)
+  /** Follows the page URL and the keyboard, until `destroy`. */
+  #listen(): void {
+    window.addEventListener('popstate', this.#fromUrl)
+    window.addEventListener('hashchange', this.#fromUrl)
     document.addEventListener('keydown', this.#arrowKeys)
     document.addEventListener('keydown', this.#slashKey)
     this.#teardown.push(() => {
-      window.removeEventListener('popstate', fromUrl)
-      window.removeEventListener('hashchange', fromUrl)
+      window.removeEventListener('popstate', this.#fromUrl)
+      window.removeEventListener('hashchange', this.#fromUrl)
       document.removeEventListener('keydown', this.#arrowKeys)
       document.removeEventListener('keydown', this.#slashKey)
     })
-    fromUrl()
-    if (this.machine.selected === null && options.start) this.machine.select(options.start)
   }
 
   /** The machine, read in a way that a template tracks. */
@@ -208,6 +228,12 @@ export class ShellController {
   }
 
   #receive(message: CanvasMessage): void {
+    this.#toMachine(message)
+    for (const handle of this.#handlers) handle?.(message)
+  }
+
+  /** The life of the story: its phases, its actions and the steps of its play function. */
+  #toMachine(message: CanvasMessage): void {
     const m = this.machine
     switch (message.type) {
       case 'ready':
@@ -225,6 +251,15 @@ export class ShellController {
       case 'step':
         m.step(message.step)
         break
+      default:
+        this.#reportToMachine(message)
+    }
+  }
+
+  /** What the canvas found about the story. */
+  #reportToMachine(message: CanvasMessage): void {
+    const m = this.machine
+    switch (message.type) {
       case 'a11y:done':
         m.a11yDone(message.violations)
         break
@@ -241,7 +276,6 @@ export class ShellController {
         m.requested(message.request)
         break
     }
-    for (const handle of this.#handlers) handle?.(message)
   }
 
   #encodedArgs(): string | null {
@@ -263,10 +297,19 @@ export class ShellController {
     window.history[method](null, '', hash)
   }
 
+  /** Selects the story and the args of the page URL, if they are not the current ones. */
+  #fromUrl = (): void => {
+    const { story, args } = readHash()
+    if (story !== null && (story !== this.machine.selected || args !== this.#encodedArgs())) {
+      const controls = this.machine.stories.find(info => info.name === story)?.controls ?? {}
+      this.machine.select(story, decodeArgs(controls, args))
+    }
+  }
+
   /** Up and down select stories, while the focus is on the page or in the sidebar. */
   #arrowKeys = (event: KeyboardEvent): void => {
-    const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
-    if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const step = stepOf(event.key)
+    if (!step || hasModifier(event)) return
     const target = event.target as Element | null
     if (target !== document.body && !target?.closest('[data-jig-sidebar]')) return
     if (target instanceof HTMLInputElement) return
