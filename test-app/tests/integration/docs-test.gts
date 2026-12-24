@@ -26,6 +26,12 @@ module('Integration | docs pages', function (hooks) {
     assert.false(names.includes('Docs'), 'not for stories at the top level')
   })
 
+  test('a file that is not a story does not hide its error', function (assert) {
+    const registry = () =>
+      buildRegistry(withDocs({ './bad.story.gts': {}, ...stories }) as Record<string, StoryModule>)
+    assert.throws(registry, /bad\.story\.gts is not a story/)
+  })
+
   test('autodocs off keeps only the folders with a docs file', function (assert) {
     const names = buildRegistry(
       withDocs(stories, docs, { autodocs: false }) as Record<string, StoryModule>,

@@ -249,7 +249,7 @@ export function withDocs(
   for (const group of groups) {
     const entries = storiesIn(names, group).map(name => ({
       name,
-      module: modules.find(module => module.story.name === name)!,
+      module: modules.find(module => module?.story?.name === name)!,
     }))
     pages[`jig:docs/${group}`] = {
       story: { name: `${group}/Docs`, parameters: { docs: true, test: { skip: true } } },
