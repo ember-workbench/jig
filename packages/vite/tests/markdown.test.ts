@@ -261,6 +261,61 @@ describe('a *.story.md story', () => {
     expect(templates(code)).toContain('<DemoBadge')
   })
 
+  it('leaves out each part that the file does not give', () => {
+    const small = '---\nname: A\n---\n```gts\n<b/>\n```\n'
+    expect(storyModule(small, 'a.story.md')).toBe(
+      [
+        "import { createStoryActions, createStoryProps } from '@jig-ts/ember'",
+        'export const story = {\n  name: "A",\n  props: createStoryProps({}),\n}',
+        'export const template = <template><b/></template>',
+        `export const __jigSource = ${JSON.stringify(small)}`,
+        `export const __jigSourceHtml = ${JSON.stringify(small.replace('<b/>', '&lt;b/&gt;'))}`,
+      ].join('\n'),
+    )
+  })
+
+  it('keeps the order of the parts, and imports Story for its docs', () => {
+    const full = [
+      '---\nname: " A "\nactions: [a, 2]\ncontrols: { x: 1 }\nparameters: { y: 2 }\n---',
+      '```gts imports\nimport X from "x"\n```',
+      '```gts\nimport Z from "z"\n<Z/>\n```',
+      '<Story @name="B" />\n',
+    ].join('\n\n')
+    expect(storyModule(full, 'a.story.md').split('\nexport const __jigSource')[0]).toBe(
+      [
+        "import { createStoryActions, createStoryProps } from '@jig-ts/ember'",
+        'import Z from "z"',
+        "import { Story } from '@jig-ts/ember'",
+        'import X from "x"',
+        'export const story = {\n  name: "A",\n  props: createStoryProps({"x":1}),',
+        '  actions: createStoryActions({"a": () => undefined, "2": () => undefined}),',
+        '  parameters: {"y":2},\n}',
+        'export const template = <template><Z/></template>',
+        'export const docs = <template><Story @name="B" /></template>',
+      ].join('\n'),
+    )
+  })
+
+  it('takes the first gts or hbs fence that is not for imports and not live', () => {
+    const template = (...fences: string[]) => {
+      const body = fences.map(info => `\`\`\`${info}\n<i>${info}</i>\n\`\`\`\n`).join('\n')
+      const code = storyModule(`---\nname: A\n---\n${body}`, 'a.story.md')
+      return /^export const template = <template><i>(.*)<\/i>/m.exec(code)?.[1]
+    }
+    expect(template('ts', 'hbs', 'gts')).toBe('hbs')
+    expect(template('gts imports', 'gts live', 'gts')).toBe('gts')
+    expect(template('gts', 'css story')).toBe('css story')
+    expect(() => template('ts', 'gts live')).toThrow(/a\.story\.md/)
+  })
+
+  it('takes only a text as the name, and only a list as the actions', () => {
+    const fence = '```gts\n<b/>\n```\n'
+    expect(() => storyModule(`---\nname: 4\n---\n${fence}`, 'a.story.md')).toThrow(/needs a name/)
+    expect(() => storyModule(`---\njust text\n---\n${fence}`, 'a.story.md')).toThrow(/needs a name/)
+    const code = storyModule(`---\nname: A\nactions: onClick\n---\n${fence}`, 'a.story.md')
+    expect(code).not.toContain('actions: createStoryActions(')
+  })
+
   it('names the file when it has no name or no template', () => {
     expect(() => storyModule('---\ncontrols: {}\n---\n', '/app/x.story.md')).toThrow(
       /x\.story\.md.*name/,

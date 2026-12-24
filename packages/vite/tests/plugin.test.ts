@@ -155,6 +155,34 @@ describe('static build', () => {
   it('does nothing to a normal build', () => {
     const plugin = jig().find(p => p.name === 'jig:build')!
     expect(hook(plugin, 'config')({}, { command: 'build' })).toBeUndefined()
+    hook(plugin, 'configResolved')({ root: appRoot() })
+    expect(hook(plugin, 'load')(join(process.cwd(), 'index.html'))).toBeNull()
+  })
+
+  it('has its own Embroider folder, and keeps the source maps that the app asks for', () => {
+    const before = process.env['EMBROIDER_WORKING_DIRECTORY']
+    delete process.env['EMBROIDER_WORKING_DIRECTORY']
+    jig()
+    expect(process.env['EMBROIDER_WORKING_DIRECTORY']).toBeUndefined()
+    process.env['JIG_BUILD'] = '1'
+    const plugin = jig().find(p => p.name === 'jig:build')!
+    expect(process.env['EMBROIDER_WORKING_DIRECTORY']).toBe('node_modules/.embroider-jig')
+    if (before === undefined) delete process.env['EMBROIDER_WORKING_DIRECTORY']
+    else process.env['EMBROIDER_WORKING_DIRECTORY'] = before
+    const config = hook(plugin, 'config')
+    const build = { outDir: 'dist-jig', emptyOutDir: true }
+    expect(config({})).toEqual({ base: './', build: { ...build, sourcemap: false } })
+    expect(config({ build: { sourcemap: true } })).toEqual({ base: './', build })
+  })
+
+  it('gives five plugins, in this order', () => {
+    expect(jig().map(({ name, enforce, apply }) => [name, enforce, apply])).toEqual([
+      ['jig:source', 'pre', undefined],
+      ['jig:app-entry', 'pre', undefined],
+      ['jig:docs', 'pre', undefined],
+      ['jig:serve', undefined, 'serve'],
+      ['jig:build', 'pre', 'build'],
+    ])
   })
 
   it('builds the jig page in place of index.html, with relative asset paths', () => {
