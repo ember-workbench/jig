@@ -7,7 +7,10 @@ const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/
 const GLIMMER = /\{\{\{[\s\S]*?\}\}\}|\{\{[\s\S]*?\}\}|<\/?[A-Z:][^>]*>/
 const GLIMMER_AT_START = new RegExp(`^(?:${GLIMMER.source})`)
 const GLIMMER_LINE = new RegExp(`^ {0,3}(?:(?:${GLIMMER.source})[ \\t]*)+(?:\\n|$)`)
-const FENCE_LINE = /^ {0,3}(`{3,}|~{3,})/
+/** The start of a fence. Three backticks with a backtick after them are inline code. */
+const FENCE_OPEN = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/
+/** The end of a fence: it has no language. */
+const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})\s*$/
 /** The language of a fence: the first word of its info string. */
 const FENCE_LANGUAGE = /^ {0,3}(?:`{3,}|~{3,})[ \t]*([^\s`~]+)/gm
 /** An import: one line, or an import whose names are on lines of their own. */
@@ -34,11 +37,11 @@ function isolateGlimmerLines(body: string): string {
   return body
     .split('\n')
     .map(line => {
-      const open = FENCE_LINE.exec(line)?.[1]
       if (fence) {
-        if (open && open[0] === fence[0] && open.length >= fence.length) fence = undefined
+        if (FENCE_CLOSE.exec(line)?.[1]?.startsWith(fence)) fence = undefined
         return line
       }
+      const open = FENCE_OPEN.exec(line)?.[1]
       if (open) {
         fence = open
         return line

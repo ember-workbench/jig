@@ -164,6 +164,16 @@ describe('a *.docs.md page as a template', () => {
     compiles(code)
   })
 
+  it('changes no line inside a fence', () => {
+    const page = (body: string) => docsModule(`---\ntitle: A\n---\n\n${body}\n`, 'a.docs.md')
+    // A line with a language does not close a fence.
+    expect(shownCode(page('```md\n```gts\n<Foo />\nx\n```'))).toBe('```gts\n&lt;Foo /&gt;\nx')
+    expect(shownCode(page('~~~\n```\n<Foo />\nx\n~~~'))).toBe('```\n&lt;Foo /&gt;\nx')
+    expect(shownCode(page('````\n```\n<Foo />\nx\n````'))).toBe('```\n&lt;Foo /&gt;\nx')
+    // Inline code with three backticks does not open one.
+    expect(templates(page('```a``` b\n\n<Foo />\nmore'))).toContain('<Foo /><p>more</p>')
+  })
+
   it('names the file when it has no title', () => {
     expect(() => docsModule('# Hi', '/app/x.docs.md')).toThrow(/x\.docs\.md.*title/)
   })
