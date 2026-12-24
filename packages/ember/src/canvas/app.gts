@@ -58,6 +58,12 @@ function markPage(message: CanvasMessage, registry: Registry): void {
   }
 }
 
+/**
+ * The browser sends an `error` event when a ResizeObserver has more work for the next frame.
+ * Nothing is broken, so the story does not fail.
+ */
+const isNotice = (event: ErrorEvent) => /^ResizeObserver loop /.test(event.message)
+
 /** Makes the runner, and links it to the shell (or, without a shell, to the page URL). */
 function connect(owner: object, registry: Registry, options: JigOptions): StoryRunner {
   // A canvas URL that names a story runs alone, in a frame or not: `<jig-showcase>` frames it.
@@ -115,7 +121,9 @@ function connect(owner: object, registry: Registry, options: JigOptions): StoryR
   // An error that Ember does not handle: the story is broken, and the shell must show it.
   const crash = (reason: unknown) =>
     runner.machine.crash(reason instanceof Error ? reason.message : String(reason))
-  window.addEventListener('error', event => crash(event.error ?? event.message))
+  window.addEventListener('error', event => {
+    if (!isNotice(event)) crash(event.error ?? event.message)
+  })
   window.addEventListener('unhandledrejection', event => crash(event.reason))
 
   if (framed) channel.post({ type: 'ready' })

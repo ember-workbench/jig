@@ -272,6 +272,24 @@ test('two accessibility checks at the same time give one result: the last one', 
   await page.close()
 })
 
+test('an uncaught error fails the story, but a ResizeObserver notice does not', async () => {
+  await open('#/story/UI/Button')
+  await phase().getByText('Ready').waitFor()
+  const frame = page.frames().find(item => item.url().includes('jig-canvas'))
+  const fire = message =>
+    frame.evaluate(
+      text => void window.dispatchEvent(new ErrorEvent('error', { message: text })),
+      message,
+    )
+  await fire('ResizeObserver loop completed with undelivered notifications.')
+  await fire('ResizeObserver loop limit exceeded')
+  await page.waitForTimeout(200)
+  assert.equal(await phase().textContent(), 'Ready')
+  await fire('ResizeObserver is not defined')
+  await phase().getByText('Failed').waitFor()
+  await page.close()
+})
+
 test('the Source panel shows the story file', async () => {
   await open('#/story/UI/Button')
   await page.getByRole('tab', { name: 'Source' }).click()
