@@ -146,6 +146,31 @@ module('Integration | docs pages', function (hooks) {
     )
   })
 
+  test('withDocs keeps the stories, and gives each page its parameters', function (assert) {
+    const guide = {
+      a: { title: 'Guide/Testing', order: 0, default: '<p>Tests</p>' },
+      b: { title: 'Guide/Install', default: '<p>Install</p>' },
+      c: { title: 'UI', order: 3, default: '<p>UI</p>' },
+    }
+    const parameters = (pages: Record<string, unknown>) =>
+      Object.entries(pages)
+        .filter(([key]) => !(key in stories))
+        .map(([key, page]) => [key, (page as StoryModule).story.name, (page as StoryModule).story.parameters])
+    const pages = withDocs(stories, guide, { autodocs: false })
+    assert.deepEqual(Object.keys(pages).slice(0, Object.keys(stories).length), Object.keys(stories))
+    assert.deepEqual(parameters(pages), [
+      ['jig:docs/UI', 'UI/Docs', { docs: true, test: { skip: true } }],
+      ['jig:docs/Guide/Testing', 'Guide/Testing', { docs: true, test: { skip: true }, order: 0 }],
+      ['jig:docs/Guide/Install', 'Guide/Install', { docs: true, test: { skip: true } }],
+    ])
+    assert.deepEqual(
+      parameters(withDocs(stories)).map(([key]) => key).sort(),
+      parameters(withDocs(stories, {}, {})).map(([key]) => key).sort(),
+    )
+    assert.true(parameters(withDocs(stories)).some(([key]) => key === 'jig:docs/UI/Counter'))
+    assert.deepEqual(withDocs({}), {})
+  })
+
   async function show(owner: object, name: string) {
     const registry = buildRegistry(withDocs(stories, docs) as Record<string, StoryModule>)
     const runner = new StoryRunner({ owner, registry })

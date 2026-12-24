@@ -6,7 +6,7 @@ import Application from 'test-app/app'
 import config from 'test-app/config/environment'
 import { buildRegistry, Shell } from '@jig-ts/core'
 import type { CanvasMessage, ShellMessage, StoryModule } from '@jig-ts/core'
-import { ShellController, type JigOptions } from '@jig-ts/ember'
+import { ShellController, type JigOptions, type JigPlugin } from '@jig-ts/ember'
 import { ShellView, builtInPlugins } from '@jig-ts/ember/shell'
 import { harnessed, JigHarness } from '@jig-ts/harnessed'
 
@@ -203,6 +203,112 @@ module('Integration | Shell', function (hooks) {
     assert.strictEqual(jig.machine.selected, registry.names[1])
     await shell.pressKey('ArrowUp')
     assert.strictEqual(jig.machine.selected, registry.names[0])
+  })
+
+  test('the arrow keys do nothing with a modifier, in a field, or outside the sidebar', async function (assert) {
+    await open()
+    // No harness presses a key with a modifier, so the DOM does.
+    const press = (target: Element, key: string, more: KeyboardEventInit = {}) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more })
+      target.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'])
+      assert.false(press(document.body, 'ArrowDown', { [modifier]: true }), modifier)
+    assert.false(press(document.body, 'ArrowLeft'), 'another key')
+    assert.false(press(find('[data-jig-sidebar] input')!, 'ArrowDown'), 'the filter field')
+    assert.false(press(find('.jig-tabs')!, 'ArrowDown'), 'the panels')
+    assert.strictEqual(jig.machine.selected, null)
+    assert.true(press(find('[data-jig-story-link]')!, 'ArrowDown'), 'a story link')
+    assert.strictEqual(jig.machine.selected, registry.names[0])
+  })
+
+  test('the shell has defaults for each option', async function (assert) {
+    await open({ canvasUrl: undefined, title: undefined })
+    assert.strictEqual(jig.title, 'Jig')
+    assert.strictEqual(jig.canvasUrl, `${location.pathname}?jig-canvas`)
+    assert.deepEqual(jig.themes, ['light', 'dark'])
+    assert.deepEqual(jig.viewports.map(viewport => viewport.id), ['phone', 'tablet', 'desktop'])
+    assert.deepEqual(jig.backgrounds.map(background => background.id), ['light', 'gray', 'dark'])
+    assert.strictEqual(jig.machine.panel, 'controls')
+    assert.strictEqual(jig.machine.selected, null)
+    jig.destroy()
+    await open({ themes: ['sepia'], backgrounds: [] })
+    assert.deepEqual(jig.themes, ['sepia'])
+    assert.deepEqual(jig.backgrounds, [])
+  })
+
+  test('the shell remembers the open panel and the closed panels', async function (assert) {
+    await open()
+    await shell.openPanel('Actions')
+    await shell.togglePanels()
+    jig.destroy()
+    await open()
+    assert.strictEqual(jig.machine.panel, 'actions')
+    await shell.panelsShown.should.be.false()
+  })
+
+  test('a plugin adds a panel, a tool, text and controls, and gets each message after the machine', async function (assert) {
+    const seen: string[] = []
+    const plugin: JigPlugin = {
+      name: 'mine',
+      panels: [{ id: 'mine', title: 'mine.title', component: <template>My panel</template> }],
+      tools: [{ id: 'mine', component: <template><i class="my-tool"></i></template> }],
+      messages: { 'mine.title': 'Mine', 'mine.other': 'Other' },
+      controls: story =>
+        story.name === 'UI/Link' ? { extra: { type: 'string', label: 'Extra', defaultValue: 'x' } } : {},
+      shell: owner => message => {
+        seen.push(`${owner.title} ${message.type} ${owner.machine.log.length}`)
+      },
+    }
+    await open({ plugins: [{ name: 'empty' }, plugin], messages: { 'mine.other': 'From the app' } })
+    assert.strictEqual(jig.plugins.at(-1), plugin)
+    assert.dom('.my-tool').exists()
+    await shell.openPanel('Mine')
+    await shell.panelText.should.equal('My panel')
+    assert.strictEqual(jig.t('mine.other'), 'From the app')
+    await select('UI/Link')
+    assert.deepEqual(jig.machine.args, { extra: 'x' })
+    await fromCanvas({ type: 'action', entry: { name: 'a', message: 'a', time: 0 } })
+    assert.deepEqual(seen, ['Test Jig ready 0', 'Test Jig action 1'])
+  })
+
+  test('each message of the canvas reaches the machine', async function (assert) {
+    await open()
+    await select('UI/Counter/Adds twice')
+    const story = 'UI/Counter/Adds twice'
+    const { machine } = jig
+    const request = { method: 'GET', url: '/a', status: 200, time: 1 }
+    await fromCanvas({ type: 'phase', story, phase: 'ready' })
+    await fromCanvas({ type: 'step', step: { id: 1, label: 's', status: 'pending' } })
+    await fromCanvas({ type: 'request', request })
+    await fromCanvas({ type: 'blocked', method: 'PUT', url: '/b' })
+    await fromCanvas({ type: 'a11y:failed', message: 'no axe' })
+    await fromCanvas({
+      type: 'machines',
+      machines: [{ name: 'm', configuration: [], events: [], svg: '<svg></svg>' }],
+    })
+    assert.strictEqual(machine.steps.length, 1)
+    assert.deepEqual(machine.requests[0], request)
+    assert.deepEqual(machine.blocked, [{ method: 'PUT', url: '/b' }])
+    assert.strictEqual(machine.a11yError, 'no axe')
+    assert.strictEqual(machine.machines[0]?.name, 'm')
+    await fromCanvas({ type: 'failed', story: 'UI/Button', message: 'too late' })
+    assert.strictEqual(machine.error, null)
+    await fromCanvas({ type: 'failed', story, message: 'broken' })
+    assert.strictEqual(machine.error, 'broken')
+  })
+
+  test('a shell that is destroyed follows no link and no key', async function (assert) {
+    await open()
+    jig.destroy()
+    history.replaceState(null, '', '#/story/UI/Button')
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    for (const key of ['ArrowDown', '/'])
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+    assert.strictEqual(jig.machine.selected, null)
+    assert.dom('[data-jig-sidebar] input').isNotFocused()
   })
 
   test('the / key moves the focus to the filter field', async function (assert) {

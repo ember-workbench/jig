@@ -290,6 +290,32 @@ test('an uncaught error fails the story, but a ResizeObserver notice does not', 
   await page.close()
 })
 
+test('the canvas alone: a story that does not exist fails, and args that are not JSON give the defaults', async () => {
+  page = await newPage()
+  const phaseIs = value => page.locator(`html[data-jig-phase="${value}"]`).waitFor()
+  await page.goto(`${url}?jig-canvas&story=No/Such`)
+  await phaseIs('failed')
+  await page.getByText('There is no story named "No/Such".').waitFor()
+  await page.goto(`${url}?jig-canvas&story=UI/Button&args=nonsense`)
+  await phaseIs('ready')
+  await page.getByRole('button', { name: 'Save' }).waitFor()
+  await page.goto(`${url}?jig-canvas`)
+  await page.locator('body.ember-application').waitFor({ state: 'attached' })
+  assert.equal(await page.locator('html').getAttribute('data-jig-phase'), null)
+  await page.close()
+})
+
+test('the shell runs the play function again', async () => {
+  await open('#/story/Examples/Failing play')
+  await phase().getByText('Failed').waitFor()
+  await page.getByRole('tab', { name: /Interactions/ }).click()
+  const failed = page.locator('[data-jig-step="failed"]')
+  await failed.getByText('expected 5, saw 1').waitFor()
+  await page.getByRole('button', { name: 'Run again' }).click()
+  await failed.getByText('expected 5, saw 2').waitFor()
+  await page.close()
+})
+
 test('a blocked request adds no listener to the canvas', async () => {
   page = await newPage()
   await page.addInitScript(() => {
