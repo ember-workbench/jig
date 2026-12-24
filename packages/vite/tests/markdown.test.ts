@@ -179,6 +179,19 @@ describe('a *.docs.md page as a template', () => {
     expect(templates(page('```a``` b\n\n<Foo />\nmore'))).toContain('<Foo /><p>more</p>')
   })
 
+  it('has an order only when the front matter gives a whole number', () => {
+    const order = (line: string) =>
+      /^export const order = .*$/m.exec(
+        docsModule(`---\ntitle: A\n${line}\n---\n`, 'a.docs.md'),
+      )?.[0]
+    expect(order('order: 0')).toBe('export const order = 0')
+    expect(order('order: "3"')).toBe('export const order = 3')
+    expect(order('order: 1.5')).toBeUndefined()
+    expect(order('order: last')).toBeUndefined()
+    expect(order('')).toBeUndefined()
+    expect(order('order:')).toBeUndefined()
+  })
+
   it('names the file when it has no title', () => {
     expect(() => docsModule('# Hi', '/app/x.docs.md')).toThrow(/x\.docs\.md.*title/)
   })

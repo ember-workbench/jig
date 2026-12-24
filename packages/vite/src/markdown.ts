@@ -151,7 +151,8 @@ export function docsModule(markdown: string, file: string, highlight: Highlight 
     throw new Error(`${file} needs a title in its front matter: ---\ntitle: UI/Button\n---`)
   const compiler = new Compiler(highlight)
   const html = compiler.html(compiler.lex(body))
-  const order = Number(data['order'])
+  // An empty `order:` is null, and Number(null) is 0.
+  const order = Number(data['order'] ?? NaN)
   return [
     compiler.head(storyImport(html)),
     `export const title = ${JSON.stringify(title)}`,
