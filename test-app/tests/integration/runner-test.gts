@@ -7,6 +7,7 @@ import { waitFor } from '@switchyard-ts/core'
 import { buildRegistry, Stage } from '@jig-ts/core'
 import type { CanvasMessage, StoryModule } from '@jig-ts/core'
 import { StoryRunner, StoryView } from '@jig-ts/ember'
+import type { PlayContext } from '@jig-ts/ember'
 import { harnessed } from '@jig-ts/harnessed'
 import { CounterHarness } from 'test-app/components/counter.harness'
 import { DemoButtonHarness } from 'test-app/components/demo-button.harness'
@@ -175,6 +176,57 @@ module('Integration | StoryRunner', function (hooks) {
     const failed = reports.find(r => r.type === 'step' && r.step.status === 'failed')
     assert.strictEqual(failed?.type === 'step' && failed.step.error, 'expected 5, saw 1')
     await new StoryErrorHarness(ember()).text.should.equal('expected 5, saw 1')
+  })
+
+  /** A runner with stories of its own, that this file writes. */
+  async function stageOf(owner: object, stories: Record<string, object>) {
+    const reports: CanvasMessage[] = []
+    const own = buildRegistry(
+      Object.fromEntries(
+        Object.entries(stories).map(([name, story]) => [
+          name,
+          { story: { name, ...story }, template: <template>{{name}}</template> } as StoryModule,
+        ]),
+      ),
+    )
+    const runner = new StoryRunner({ owner, registry: own, report: m => reports.push(m) })
+    await render(<template><StoryView @runner={{runner}} /></template>)
+    const end = (name: string) =>
+      waitFor(
+        runner.machine,
+        m =>
+          m.story === name &&
+          ((m.matches(Stage.Ready) && !m.shouldPlay) || m.matches(Stage.Played) || m.matches(Stage.Failed)),
+      )
+    return { runner, reports, end }
+  }
+
+  /** A promise that a test resolves. */
+  function gate() {
+    let open = () => {}
+    const passed = new Promise<void>(resolve => (open = resolve))
+    return { open, passed }
+  }
+
+  test('each cleanup runs, also when one before it throws', async function (assert) {
+    const log: string[] = []
+    const { runner, end } = await stageOf(this.owner, {
+      A: {
+        setup: [
+          () => () => log.push('first'),
+          () => () => {
+            log.push('second')
+            throw new Error('the cleanup failed')
+          },
+        ],
+      },
+    })
+    runner.show('A')
+    await end('A')
+    await assert.rejects(runner.clear(), /the cleanup failed/)
+    assert.deepEqual(log, ['second', 'first'], 'the last setup is cleaned up first')
+    await runner.clear()
+    assert.deepEqual(log, ['second', 'first'], 'and one time only')
   })
 
   test('a harness state from a control puts the component in that state', async function (assert) {

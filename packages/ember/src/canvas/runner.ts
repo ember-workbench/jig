@@ -128,7 +128,16 @@ export class StoryRunner implements StageHooks {
     setActionSink(undefined)
     const cleanups = this.#cleanups.reverse()
     this.#cleanups = []
-    for (const cleanup of cleanups) await cleanup()
+    // Each one runs, so that no mock stays for the next story. The first error is the reason.
+    const errors: unknown[] = []
+    for (const cleanup of cleanups) {
+      try {
+        await cleanup()
+      } catch (error) {
+        errors.push(error)
+      }
+    }
+    if (errors.length) throw errors[0]
   }
 
   report(message: CanvasMessage): void {
