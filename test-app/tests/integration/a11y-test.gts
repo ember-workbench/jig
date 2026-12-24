@@ -46,6 +46,13 @@ module('Integration | checkA11y', function (hooks) {
     assert.true(document.querySelector(kept!.targets[0]!)?.classList.contains('upstream'))
   })
 
+  test('two checks at the same time both give their result', async function (assert) {
+    await render(<template><button type="button"></button></template>)
+    const root = getRootElement() as HTMLElement
+    const results = await Promise.all([checkA11y(root), checkA11y(root)])
+    for (const violations of results) assert.true(violations.some(v => v.id === 'button-name'))
+  })
+
   test('an element with no problems gives an empty list', async function (assert) {
     await render(<template><div data-testid="ok"><button type="button">Save</button></div></template>)
     const violations = await checkA11y(getRootElement() as HTMLElement)

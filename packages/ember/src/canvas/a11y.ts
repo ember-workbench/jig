@@ -6,6 +6,22 @@ import type { A11yViolation, KnownA11yIssue } from '@jig-ts/core'
  */
 const PAGE_RULES = ['region', 'landmark-one-main', 'page-has-heading-one', 'bypass']
 
+/** The end of the last check. axe runs one check at a time, and refuses a second one. */
+let last: Promise<unknown> = Promise.resolve()
+
+/** Runs axe on an element, after the check that is in progress. */
+function runAxe(element: HTMLElement) {
+  const next = last.then(async () => {
+    const { default: axe } = await import('axe-core')
+    return axe.run(element, {
+      rules: Object.fromEntries(PAGE_RULES.map(id => [id, { enabled: false }])),
+      resultTypes: ['violations'],
+    })
+  })
+  last = next.catch(() => {})
+  return next
+}
+
 /**
  * Checks an element with axe-core. axe loads on the first call, in the canvas only. A target
  * that matches a `known` issue of the same rule comes back apart, with `known` set to the
@@ -15,11 +31,7 @@ export async function checkA11y(
   element: HTMLElement,
   known: KnownA11yIssue[] = [],
 ): Promise<A11yViolation[]> {
-  const { default: axe } = await import('axe-core')
-  const results = await axe.run(element, {
-    rules: Object.fromEntries(PAGE_RULES.map(id => [id, { enabled: false }])),
-    resultTypes: ['violations'],
-  })
+  const results = await runAxe(element)
   return results.violations.flatMap(violation => {
     const base = {
       id: violation.id,

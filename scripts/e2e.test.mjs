@@ -239,6 +239,39 @@ test('the A11y panel lists real axe-core problems, and marks one in the canvas',
   await page.close()
 })
 
+/** Sends messages to the canvas as the shell does, and gives the replies of `types`. */
+const ask = (messages, types, ms) =>
+  page.evaluate(
+    async ([messages, types, ms]) => {
+      const canvas = document.querySelector('iframe.jig-frame').contentWindow
+      const replies = []
+      const note = event => {
+        const message = event.data?.message
+        if (event.source === canvas && types.includes(message?.type)) replies.push(message)
+      }
+      window.addEventListener('message', note)
+      for (const message of messages) canvas.postMessage({ jig: 1, message }, '*')
+      await new Promise(resolve => setTimeout(resolve, ms))
+      window.removeEventListener('message', note)
+      return replies
+    },
+    [messages, types, ms],
+  )
+
+test('two accessibility checks at the same time give one result: the last one', async () => {
+  await open('#/story/Examples/Accessibility problem')
+  await phase().getByText('Ready').waitFor()
+  await page.locator('#jig-tab-a11y .jig-badge').waitFor()
+  const check = { type: 'a11y' }
+  const replies = await ask([check, check, check], ['a11y:done', 'a11y:failed'], 1500)
+  assert.deepEqual(
+    replies.map(reply => reply.type),
+    ['a11y:done'],
+  )
+  assert.ok(replies[0].violations.length)
+  await page.close()
+})
+
 test('the Source panel shows the story file', async () => {
   await open('#/story/UI/Button')
   await page.getByRole('tab', { name: 'Source' }).click()

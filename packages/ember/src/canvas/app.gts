@@ -82,6 +82,7 @@ function connect(owner: object, registry: Registry, options: JigOptions): StoryR
     mocks: options.mocks ?? [],
   })
   const handlers = plugins.map(plugin => plugin.canvas?.(runner))
+  let checks = 0
 
   channel.on(message => {
     if (message.type === 'select' || message.type === 'globals') {
@@ -93,13 +94,18 @@ function connect(owner: object, registry: Registry, options: JigOptions): StoryR
     else if (message.type === 'play') runner.machine.replay()
     else if (message.type === 'highlight') highlight(document, message.selector)
     else if (message.type === 'a11y') {
+      const check = ++checks
+      // The result of an older check can be about another story: only the last one counts.
+      const report = (result: CanvasMessage) => {
+        if (check === checks) runner.report(result)
+      }
       const element = runner.element
-      if (!element) runner.report({ type: 'a11y:failed', message: 'There is no story.' })
+      if (!element) report({ type: 'a11y:failed', message: 'There is no story.' })
       else {
         checkA11y(element, runner.current?.module.story.parameters?.a11y?.known).then(
-          violations => runner.report({ type: 'a11y:done', violations }),
+          violations => report({ type: 'a11y:done', violations }),
           (error: unknown) =>
-            runner.report({ type: 'a11y:failed', message: error instanceof Error ? error.message : String(error) }),
+            report({ type: 'a11y:failed', message: error instanceof Error ? error.message : String(error) }),
         )
       }
     }
