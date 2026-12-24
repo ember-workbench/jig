@@ -155,7 +155,8 @@ export function jig({
           printUrls()
           const address = server.httpServer?.address()
           if (address && typeof address !== 'string') {
-            server.config.logger.info(`  ➜  Jig:     http://localhost:${address.port}${path}`)
+            const scheme = server.config.server.https ? 'https' : 'http'
+            server.config.logger.info(`  ➜  Jig:     ${scheme}://localhost:${address.port}${path}`)
           }
         }
       },

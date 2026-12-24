@@ -144,6 +144,7 @@ describe('dev server', () => {
 
   it('prints the URL of the jig page after the URLs of the server', () => {
     expect(printed({ port: 5173 })).toEqual(['  ➜  Jig:     http://localhost:5173/jig/'])
+    expect(printed({ port: 5173 }, {})).toEqual(['  ➜  Jig:     https://localhost:5173/jig/'])
     expect(printed('/tmp/vite.sock')).toEqual([])
     expect(printed(null)).toEqual([])
     expect(printed(undefined)).toEqual([])
