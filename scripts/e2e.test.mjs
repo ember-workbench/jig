@@ -290,6 +290,30 @@ test('an uncaught error fails the story, but a ResizeObserver notice does not', 
   await page.close()
 })
 
+test('a blocked request adds no listener to the canvas', async () => {
+  page = await newPage()
+  await page.addInitScript(() => {
+    const add = window.addEventListener
+    window.messageListeners = 0
+    window.addEventListener = function (type, ...rest) {
+      if (type === 'message') window.messageListeners++
+      return add.call(this, type, ...rest)
+    }
+  })
+  await page.goto(`${url}#/story/UI/Button`)
+  await phase().getByText('Ready').waitFor()
+  const frame = page.frames().find(item => item.url().includes('jig-canvas'))
+  const count = () =>
+    frame.evaluate(async () => {
+      await fetch('/api/x')
+      return window.messageListeners
+    })
+  const first = await count()
+  assert.equal(await count(), first)
+  await page.locator('.jig-alert--warn').getByText('(2)').waitFor()
+  await page.close()
+})
+
 test('the Source panel shows the story file', async () => {
   await open('#/story/UI/Button')
   await page.getByRole('tab', { name: 'Source' }).click()

@@ -145,17 +145,13 @@ function connect(owner: object, registry: Registry, options: JigOptions): StoryR
 export function startCanvas(options: JigOptions, registry: Registry): Application {
   const prefix = options.config.modulePrefix
   if (options.block?.length) {
+    // One channel for all requests: each channel adds a listener to the page.
+    const channel = createChannel<ShellMessage, CanvasMessage>({ self: window, peer: () => window.parent })
     installNetworkGuard({
       block: options.block,
       onBlocked: (method, url) => {
         console.warn(`[jig] Blocked ${method} ${url}: mock it in the story's setup.`)
-        if (window.parent !== window) {
-          createChannel<ShellMessage, CanvasMessage>({ self: window, peer: () => window.parent }).post({
-            type: 'blocked',
-            method,
-            url,
-          })
-        }
+        if (window.parent !== window) channel.post({ type: 'blocked', method, url })
       },
     })
   }
