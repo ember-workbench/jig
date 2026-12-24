@@ -342,6 +342,9 @@ interface ThemeSetting {
   all: string[]
 }
 
+/** Whether `classList` takes the theme. The canvas sets `data-theme`, which takes any text. */
+const isClassName = (theme: string) => theme !== '' && !/\s/.test(theme)
+
 /** Sets a theme on the canvas page, the way the toolbar does, with an optional class. */
 async function applyTheme(page: Page, { id, className, media, all }: ThemeSetting) {
   await page.emulateMedia({ colorScheme: media ? 'dark' : 'light' })
@@ -353,7 +356,7 @@ async function applyTheme(page: Page, { id, className, media, all }: ThemeSettin
       root.classList.remove(...themes)
       if (name) root.classList.add(name)
     },
-    { theme: id, name: className, themes: all },
+    { theme: id, name: className, themes: all.filter(isClassName) },
   )
 }
 
@@ -433,8 +436,12 @@ async function probeTheme(
   const { first, themes, properties, base } = probe
   const tries: [string | null, boolean][] = [
     [null, false],
-    [theme, false],
-    [theme, theme === 'dark'],
+    ...(isClassName(theme)
+      ? ([
+          [theme, false],
+          [theme, theme === 'dark'],
+        ] as [string, boolean][])
+      : []),
   ]
   for (const [className, media] of tries) {
     await applyTheme(page, { id: theme, className, media, all: themes })

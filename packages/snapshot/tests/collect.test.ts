@@ -282,6 +282,20 @@ describe('exportDesignSystem', () => {
     expect(dump(dir, report, report.files)).toMatchSnapshot()
   })
 
+  it('takes a theme whose name cannot be a class', async () => {
+    setup({
+      options: ['light', 'high contrast'],
+      themeValues: { light: { '--bg': '#fff' }, 'high contrast': { '--bg': '#000' } },
+    })
+    const { exportDesignSystem } = await import('../src/collect')
+    const dir = out()
+    await exportDesignSystem({ dist: '/nowhere', out: dir })
+    const tokens = JSON.parse(readFileSync(join(dir, 'project/tokens.json'), 'utf8')) as {
+      color: { themes: { id: string }[] }
+    }
+    expect(tokens.color.themes.map(theme => theme.id)).toEqual(['light', 'high contrast'])
+  })
+
   it('leaves out a theme that no try changes, and a media try only for dark', async () => {
     setup({
       options: ['', 'light', 'night'],
