@@ -25,3 +25,13 @@ export async function withPage<T>(
     server.close()
   }
 }
+
+/** The canvas sets these on `<html>` when the story is complete. */
+const DONE =
+  'html[data-jig-phase="ready"], html[data-jig-phase="played"], html[data-jig-phase="failed"]'
+
+/** Opens the canvas of one story alone, and waits until the story is complete. */
+export async function openStory(page: Page, url: string, story: string): Promise<void> {
+  await page.goto(`${url}?jig-canvas&story=${encodeURIComponent(story)}`)
+  await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
+}

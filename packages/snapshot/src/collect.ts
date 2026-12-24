@@ -15,7 +15,7 @@ import {
   type TokenSource,
   type TokensJson,
 } from './design-system.js'
-import { withPage } from './browser.js'
+import { openStory, withPage } from './browser.js'
 import { urlPath } from './url-path.js'
 
 export interface DesignSystemOptions {
@@ -38,9 +38,6 @@ export interface DesignSystemReport {
   failed: string[]
   notExported: string[]
 }
-
-const DONE =
-  'html[data-jig-phase="ready"], html[data-jig-phase="played"], html[data-jig-phase="failed"]'
 
 interface DocsSection {
   name: string
@@ -341,11 +338,6 @@ function inline(text: string, url: string, dist: string): string {
   })
 }
 
-async function open(page: Page, url: string, story: string): Promise<void> {
-  await page.goto(`${url}?jig-canvas&story=${encodeURIComponent(story)}`)
-  await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
-}
-
 interface ThemeSetting {
   id: string
   className: string | null
@@ -397,7 +389,7 @@ interface Collected {
 /** Opens one story. A docs page gives prose and sections, a story gives its HTML. */
 async function collectStory(run: Run, story: string, into: Collected): Promise<void> {
   const { page, url, root, onStory } = run
-  await open(page, url, story)
+  await openStory(page, url, story)
   if ((await page.locator('html').getAttribute('data-jig-phase')) === 'failed') {
     into.failed.push(story)
     onStory?.(story, 'failed')
@@ -629,7 +621,7 @@ async function readDesign(
   { page, url }: Run,
   setup: { name: string; themeOptions: string[]; firstStory: ComponentStory | undefined },
 ): Promise<Design> {
-  if (setup.firstStory) await open(page, url, setup.firstStory.name)
+  if (setup.firstStory) await openStory(page, url, setup.firstStory.name)
   const declared = await page.evaluate(readVariables)
   const properties = declared.map(variable => variable.name)
   const themes = await readThemes(page, properties, setup.themeOptions)

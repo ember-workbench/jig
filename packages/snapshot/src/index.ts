@@ -3,7 +3,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import pixelmatch from 'pixelmatch'
 import type { Page } from 'playwright'
 import { PNG } from 'pngjs'
-import { withPage } from './browser.js'
+import { openStory, withPage } from './browser.js'
 import { serve } from './server.js'
 
 export { serve }
@@ -107,10 +107,6 @@ export interface SnapshotReport {
   failed: string[]
 }
 
-/** The canvas sets these on `<html>` when the story is complete. */
-const DONE =
-  'html[data-jig-phase="ready"], html[data-jig-phase="played"], html[data-jig-phase="failed"]'
-
 /**
  * Takes a screenshot of each story of a Jig static build in Chromium, and compares it with
  * its baseline. The story list comes from the build's own sidebar.
@@ -166,8 +162,7 @@ async function snapshotStory(
   { page, url, dir, compareOptions }: StoryRun,
   story: string,
 ): Promise<StoryResult> {
-  await page.goto(`${url}?jig-canvas&story=${encodeURIComponent(story)}`)
-  await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
+  await openStory(page, url, story)
   const root = page.locator('html')
   if ((await root.getAttribute('data-jig-snapshot')) === 'skip') return { status: 'skipped' }
   if ((await root.getAttribute('data-jig-phase')) === 'failed') {
