@@ -83,11 +83,10 @@ class Compiler {
     }
     const code = (text: string) => `{{${constant(text)}}}`
     const html = (text: string, lang: string) => `{{{${constant(highlight(text, lang))}}}}`
-    const glimmer = (level: 'block' | 'inline', rule: RegExp) => ({
+    const glimmer = (level: 'block' | 'inline', rule: RegExp, start: RegExp) => ({
       name: `glimmer-${level}`,
       level,
-      // A backtick stops the text too: code spans come first, and keep their mustaches.
-      start: (src: string) => src.search(/`|\{\{|<\/?[A-Z:]/),
+      start: (src: string) => src.search(start),
       tokenizer: (src: string) => {
         const raw = rule.exec(src)?.[0]
         return raw ? { type: `glimmer-${level}`, raw, text: raw } : undefined
@@ -95,7 +94,12 @@ class Compiler {
       renderer: (token: Tokens.Generic) => (token['text'] as string).trimEnd(),
     })
     this.marked = new Marked({
-      extensions: [glimmer('block', GLIMMER_LINE), glimmer('inline', GLIMMER_AT_START)],
+      extensions: [
+        // A block starts at the start of a line. Any other place would cut a paragraph in two.
+        glimmer('block', GLIMMER_LINE, /(?<=\n) {0,3}(?:\{\{|<\/?[A-Z:])/),
+        // A backtick stops the text too: code spans come first, and keep their mustaches.
+        glimmer('inline', GLIMMER_AT_START, /`|\{\{|<\/?[A-Z:]/),
+      ],
       renderer: {
         codespan: ({ text }) => `<code>${code(text)}</code>`,
         code: token => {

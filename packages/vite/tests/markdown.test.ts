@@ -101,6 +101,21 @@ describe('a *.docs.md page as a template', () => {
     compiles(code)
   })
 
+  it('keeps a mustache, a tag or inline code in the text of its paragraph', () => {
+    const page = (body: string) => docsModule(`---\ntitle: A\n---\n\n${body}\n`, 'a.docs.md')
+    expect(templates(page('Hello {{name}}\nand more'))).toBe('<p>Hello {{name}}\nand more</p>')
+    expect(templates(page('Hello <Name />'))).toBe('<p>Hello <Name /></p>')
+    const code = page('Use `x` - or ```y``` here.\n{{z}} too.')
+    expect(templates(code)).toBe(
+      '<p>Use <code>{{__jigCode0}}</code> - or <code>{{__jigCode1}}</code> here.\n{{z}} too.</p>',
+    )
+    expect(code).toContain('const __jigCode0 = "x"\nconst __jigCode1 = "y"')
+    // A line of its own is still a block, in a quote too.
+    expect(templates(page('> text\n> <Foo />\n> more'))).toBe(
+      '<blockquote>\n<p>text</p>\n<Foo /><p>more</p>\n</blockquote>',
+    )
+  })
+
   it('renders a live fence and shows its source under it', () => {
     const md = [
       '---',
