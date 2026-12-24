@@ -46,7 +46,7 @@ export async function runStory(
     return { name, ok: false, error: `The story did not finish in ${timeout} ms.` }
   }
   return machine.matches(Stage.Failed)
-    ? { name, ok: false, error: machine.error ?? 'The story failed.' }
+    ? { name, ok: false, error: machine.error || 'The story failed.' }
     : { name, ok: true }
 }
 

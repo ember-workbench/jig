@@ -209,6 +209,17 @@ describe('runStory', () => {
       registry: { names: ['A'], get: () => ({ name: 'A', file: 'a', module }), all: () => [] },
     }) as never
 
+  it('gives a reason for a story that fails with an empty message', async () => {
+    const play = () => {
+      throw new Error()
+    }
+    expect(await runStory(runner(story('A', { play })), 'A')).toEqual({
+      name: 'A',
+      ok: false,
+      error: 'The story failed.',
+    })
+  })
+
   it('waits for the end of the play function', async () => {
     let done = false
     const play = async () => {
