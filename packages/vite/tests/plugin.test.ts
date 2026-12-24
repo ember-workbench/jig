@@ -46,8 +46,12 @@ describe('story source', () => {
 })
 
 describe('dev server', () => {
-  function serve(url: string, headers: Record<string, string> = { 'sec-fetch-dest': 'document' }) {
-    const root = appRoot()
+  function serve(
+    url: string,
+    headers: Record<string, string> = { 'sec-fetch-dest': 'document' },
+    method = 'GET',
+    root = appRoot(),
+  ) {
     const plugin = jig().find(p => p.name === 'jig:serve')!
     let middleware!: (req: object, res: object, next: () => void) => Promise<void>
     const transformIndexHtml = vi.fn(async (_url: string, html: string) => html.toUpperCase())
@@ -72,7 +76,7 @@ describe('dev server', () => {
       },
     }
     const next = vi.fn()
-    return middleware({ method: 'GET', url, headers }, res, next).then(() => ({
+    return middleware({ method, url, headers }, res, next).then(() => ({
       res,
       next,
       transformIndexHtml,
@@ -95,6 +99,50 @@ describe('dev server', () => {
   it('leaves other pages and asset requests alone', async () => {
     expect((await serve('/')).next).toHaveBeenCalled()
     expect((await serve('/jig/app.js', { 'sec-fetch-dest': 'script' })).next).toHaveBeenCalled()
+    expect((await serve('/jig/', { 'sec-fetch-dest': 'script' })).next).toHaveBeenCalledOnce()
+    expect((await serve('/jig/', undefined, 'POST')).next).toHaveBeenCalledOnce()
+  })
+
+  it('serves the page to an iframe, to HEAD, and to a client that accepts HTML', async () => {
+    expect((await serve('/jig/', { 'sec-fetch-dest': 'iframe' })).res.statusCode).toBe(200)
+    expect((await serve('/jig/', undefined, 'HEAD')).res.statusCode).toBe(200)
+    const { res, next } = await serve('/jig/', { accept: 'text/html,*/*' })
+    expect(res.statusCode).toBe(200)
+    expect(res.headers).toEqual({ 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' })
+    expect(next).not.toHaveBeenCalled()
+    expect((await serve('/jig/', { accept: '*/*' })).next).toHaveBeenCalledOnce()
+    expect((await serve('/jig/', {})).next).toHaveBeenCalledOnce()
+  })
+
+  it('gives an error to the next handler when there is no jig page', async () => {
+    const { res, next } = await serve('/jig/', undefined, 'GET', '/no/such/app')
+    expect(next).toHaveBeenCalledWith(expect.objectContaining({ code: 'ENOENT' }))
+    expect(res.statusCode).toBe(0)
+  })
+
+  function printed(address: unknown, https?: object) {
+    const info = vi.fn()
+    const printUrls = vi.fn()
+    const server = {
+      config: { root: '/app', server: { https }, logger: { info } },
+      middlewares: { use: vi.fn() },
+      httpServer: address === undefined ? null : { address: () => address },
+      printUrls,
+    }
+    hook(
+      jig().find(p => p.name === 'jig:serve')!,
+      'configureServer',
+    )(server)
+    server.printUrls()
+    expect(printUrls).toHaveBeenCalledOnce()
+    return info.mock.calls.flat()
+  }
+
+  it('prints the URL of the jig page after the URLs of the server', () => {
+    expect(printed({ port: 5173 })).toEqual(['  ➜  Jig:     http://localhost:5173/jig/'])
+    expect(printed('/tmp/vite.sock')).toEqual([])
+    expect(printed(null)).toEqual([])
+    expect(printed(undefined)).toEqual([])
   })
 })
 
