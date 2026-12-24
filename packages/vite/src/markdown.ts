@@ -1,4 +1,4 @@
-import { Marked, type Tokens } from 'marked'
+import { Marked, type Token, type Tokens } from 'marked'
 import { parse as parseYaml } from 'yaml'
 import { plain, type Highlight } from './highlight.js'
 
@@ -140,13 +140,16 @@ class Compiler {
 const storyImport = (html: string) =>
   /<Story[\s/>]/.test(html) ? ["import { Story } from '@jig-ts/ember'"] : []
 
+/** A text of the front matter. Any other value, or none, is ''. */
+const textField = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
+
 /**
  * A `*.docs.md` page as a gts module: `title`, `order`, and the page as its default export.
  * `highlight` gives the HTML of the code of each fence. Without it, the code is plain text.
  */
 export function docsModule(markdown: string, file: string, highlight: Highlight = plain): string {
   const { data, body } = frontMatter(markdown)
-  const title = typeof data['title'] === 'string' ? data['title'].trim() : ''
+  const title = textField(data['title'])
   if (!title)
     throw new Error(`${file} needs a title in its front matter: ---\ntitle: UI/Button\n---`)
   const compiler = new Compiler(highlight)
@@ -161,6 +164,30 @@ export function docsModule(markdown: string, file: string, highlight: Highlight 
   ].join('\n')
 }
 
+/** Whether a fence can be the template of a story that marks none. */
+function isTemplateFence(token: Tokens.Code): boolean {
+  const { lang, flags } = fenceInfo(token)
+  return (lang === 'gts' || lang === 'hbs') && !flags.has('imports') && !flags.has('live')
+}
+
+/** The fence with the template: the one marked `story`, else the first `gts` or `hbs` fence. */
+function storyFence(tokens: Token[]): Tokens.Code | undefined {
+  const fences = tokens.filter((t): t is Tokens.Code => t.type === 'code')
+  return fences.find(t => fenceInfo(t).flags.has('story')) ?? fences.find(isTemplateFence)
+}
+
+/** The fields of the `story` object of a module, as code. */
+function storyFields(name: string, data: Front['data']): string[] {
+  const actions = Array.isArray(data['actions']) ? (data['actions'] as unknown[]).map(String) : []
+  const stubs = actions.map(a => `${JSON.stringify(a)}: () => undefined`).join(', ')
+  return [
+    `name: ${JSON.stringify(name)}`,
+    `props: createStoryProps(${JSON.stringify(data['controls'] ?? {})})`,
+    ...(actions.length ? [`actions: createStoryActions({${stubs}})`] : []),
+    ...(data['parameters'] ? [`parameters: ${JSON.stringify(data['parameters'])}`] : []),
+  ]
+}
+
 /**
  * A `*.story.md` story as a gts module, the same as a `*.story.gts` file. The front matter has
  * `name`, `controls`, `actions` and `parameters`. The fence marked `story`, else the first
@@ -169,41 +196,23 @@ export function docsModule(markdown: string, file: string, highlight: Highlight 
  */
 export function storyModule(markdown: string, file: string, highlight: Highlight = plain): string {
   const { data, body } = frontMatter(markdown)
-  const name = typeof data['name'] === 'string' ? data['name'].trim() : ''
+  const name = textField(data['name'])
   if (!name) throw new Error(`${file} needs a name in its front matter: ---\nname: UI/Badge\n---`)
   const compiler = new Compiler(highlight)
   const tokens = compiler.lex(body)
-  const fences = tokens.filter((t): t is Tokens.Code => t.type === 'code')
-  const fence =
-    fences.find(t => fenceInfo(t).flags.has('story')) ??
-    fences.find(t => {
-      const { lang, flags } = fenceInfo(t)
-      return (lang === 'gts' || lang === 'hbs') && !flags.has('imports') && !flags.has('live')
-    })
+  const fence = storyFence(tokens)
   if (!fence) throw new Error(`${file} needs a \`\`\`gts fence with the story's template.`)
   const { imports, template } = splitFence(fence.text)
   tokens.splice(tokens.indexOf(fence), 1)
   const html = compiler.html(tokens)
 
-  const controls = data['controls'] ?? {}
-  const actions = Array.isArray(data['actions']) ? (data['actions'] as unknown[]).map(String) : []
-  const story = [
-    `name: ${JSON.stringify(name)}`,
-    `props: createStoryProps(${JSON.stringify(controls)})`,
-    ...(actions.length
-      ? [
-          `actions: createStoryActions({${actions.map(a => `${JSON.stringify(a)}: () => undefined`).join(', ')}})`,
-        ]
-      : []),
-    ...(data['parameters'] ? [`parameters: ${JSON.stringify(data['parameters'])}`] : []),
-  ]
   return [
     compiler.head([
       "import { createStoryActions, createStoryProps } from '@jig-ts/ember'",
       ...imports,
       ...storyImport(html),
     ]),
-    `export const story = {\n  ${story.join(',\n  ')},\n}`,
+    `export const story = {\n  ${storyFields(name, data).join(',\n  ')},\n}`,
     `export const template = <template>${template}</template>`,
     ...(html ? [`export const docs = <template>${html}</template>`] : []),
     `export const __jigSource = ${JSON.stringify(markdown)}`,
