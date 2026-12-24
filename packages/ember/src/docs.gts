@@ -233,6 +233,31 @@ function docsTemplate(group: string, prose: unknown, stories: DocsEntry[]) {
   return <template><DocsPage @group={{group}} @prose={{prose}} @stories={{stories}} /></template>
 }
 
+/** The page of a folder with stories: its prose, then each story. */
+function folderPage(group: string, prose: unknown, modules: StoryModule[], names: string[]): StoryModule {
+  const entries = storiesIn(names, group).map(name => ({
+    name,
+    module: modules.find(module => module?.story?.name === name)!,
+  }))
+  return {
+    story: { name: `${group}/Docs`, parameters: { docs: true, test: { skip: true } } },
+    template: docsTemplate(group, prose, entries),
+  }
+}
+
+/** The page of a docs file for a folder with no stories: a guide page. */
+const guidePage = (file: DocsModule): StoryModule => ({
+  story: {
+    name: file.title,
+    parameters: {
+      docs: true,
+      test: { skip: true },
+      ...(file.order === undefined ? {} : { order: file.order }),
+    },
+  },
+  template: docsTemplate(file.title, file.default, []),
+})
+
 export interface DocsOptions {
   /** A docs page for every folder with stories. Off, only folders with a `*.docs.md` get one. */
   autodocs?: boolean
@@ -261,28 +286,10 @@ export function withDocs(
 
   const pages: Record<string, unknown> = {}
   for (const group of groups) {
-    const entries = storiesIn(names, group).map(name => ({
-      name,
-      module: modules.find(module => module?.story?.name === name)!,
-    }))
-    pages[`jig:docs/${group}`] = {
-      story: { name: `${group}/Docs`, parameters: { docs: true, test: { skip: true } } },
-      template: docsTemplate(group, prose.get(group), entries),
-    } satisfies StoryModule
+    pages[`jig:docs/${group}`] = folderPage(group, prose.get(group), modules, names)
   }
-  // A docs file for a folder with no stories is a page of its own: a guide page.
   for (const file of files.filter(m => !withStories.has(m.title))) {
-    pages[`jig:docs/${file.title}`] = {
-      story: {
-        name: file.title,
-        parameters: {
-          docs: true,
-          test: { skip: true },
-          ...(file.order === undefined ? {} : { order: file.order }),
-        },
-      },
-      template: docsTemplate(file.title, file.default, []),
-    } satisfies StoryModule
+    pages[`jig:docs/${file.title}`] = guidePage(file)
   }
   return { ...stories, ...pages }
 }
