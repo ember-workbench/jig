@@ -154,6 +154,19 @@ function colorValues(
   return value
 }
 
+/** The alias of a colour that is `var()` of another colour: `{primary}`. */
+function aliasValue(source: TokenSource, tokenNames: Map<string, string>): string | undefined {
+  const alias = ALIAS.exec(source.declared)?.[1]
+  return alias && tokenNames.has(alias) ? `{${tokenNames.get(alias)}}` : undefined
+}
+
+/** A token with a value for the first theme only has that value, and no list of themes. */
+function flattenValue(token: Token, first: string): void {
+  if (typeof token.value !== 'string' && Object.keys(token.value).length === 1) {
+    token.value = token.value[first]!
+  }
+}
+
 /** The colour tokens, and the ids of the themes that change a value. */
 function mapColors(
   colors: Map<string, TokenSource>,
@@ -166,19 +179,11 @@ function mapColors(
   const { changed } = context
   const color: Token[] = []
   for (const [property, source] of colors) {
-    const alias = ALIAS.exec(source.declared)?.[1]
     const name = tokenNames.get(property)!
-    if (alias && tokenNames.has(alias)) {
-      color.push({ name, value: `{${tokenNames.get(alias)}}`, usage: used(source) })
-      continue
-    }
-    color.push({ name, value: colorValues(property, source, context), usage: used(source) })
+    const value = aliasValue(source, tokenNames) ?? colorValues(property, source, context)
+    color.push({ name, value, usage: used(source) })
   }
-  for (const token of color) {
-    if (typeof token.value !== 'string' && Object.keys(token.value).length === 1) {
-      token.value = token.value[first]!
-    }
-  }
+  for (const token of color) flattenValue(token, first)
   return { color, themes: [first, ...others.filter(theme => changed.has(theme))] }
 }
 
@@ -239,26 +244,42 @@ function mapOther(source: TokenSource, context: MapContext): void {
     )
 }
 
+type TextGroup = TokensJson['type']['groups'][number]
+
+/** A text style with the line height and the weight that the format takes. */
+function groupStyle(style: TextStyle): TextGroup['styles'][number] {
+  const weight = Number(style.fontWeight)
+  return {
+    name: style.name,
+    fontSize: style.fontSize,
+    ...(LENGTH.test(style.lineHeight) ? { lineHeight: style.lineHeight } : {}),
+    ...(weight >= 1 && weight <= 1000 ? { fontWeight: weight } : {}),
+  }
+}
+
 /** The text styles, grouped by the family that the format knows. */
-function mapGroups(
-  input: TokenInput,
-  families: Record<string, string>,
-): TokensJson['type']['groups'] {
-  const groups: TokensJson['type']['groups'] = []
+function mapGroups(input: TokenInput, families: Record<string, string>): TextGroup[] {
+  const groups: TextGroup[] = []
   for (const style of input.textStyles) {
     if (!families[style.family]) continue
     const name = style.family === 'sans' ? 'Text' : title(style.family)
     let group = groups.find(item => item.family === style.family)
     if (!group) groups.push((group = { name, family: style.family, styles: [] }))
-    const weight = Number(style.fontWeight)
-    group.styles.push({
-      name: style.name,
-      fontSize: style.fontSize,
-      ...(LENGTH.test(style.lineHeight) ? { lineHeight: style.lineHeight } : {}),
-      ...(weight >= 1 && weight <= 1000 ? { fontWeight: weight } : {}),
-    })
+    group.styles.push(groupStyle(style))
   }
   return groups
+}
+
+function newContext(first: string, others: string[]): MapContext {
+  return {
+    first,
+    others,
+    notExported: [],
+    unique: uniqueNamer(),
+    lists: { spacing: [], radius: [], shadow: [] },
+    families: {},
+    changed: new Set<string>(),
+  }
 }
 
 /**
@@ -266,19 +287,8 @@ function mapGroups(
  * format. What has no valid value or no family goes to `notExported`, with the reason.
  */
 export function mapTokens(input: TokenInput): { tokens: TokensJson; notExported: string[] } {
-  const notExported: string[] = []
   const [first = 'light', ...others] = input.themes
-  const lists: LengthFamilies = { spacing: [], radius: [], shadow: [] }
-  const context: MapContext = {
-    first,
-    others,
-    notExported,
-    unique: uniqueNamer(),
-    lists,
-    families: {},
-    changed: new Set<string>(),
-  }
-
+  const context = newContext(first, others)
   const colors = new Map<string, TokenSource>()
   for (const source of input.variables) {
     if (isColor(source.values[first] ?? '')) colors.set(source.name, source)
@@ -289,9 +299,8 @@ export function mapTokens(input: TokenInput): { tokens: TokensJson; notExported:
   for (const source of input.variables) {
     if (!colors.has(source.name)) mapOther(source, context)
   }
-  const { families } = context
+  const { families, lists, notExported } = context
   const groups = mapGroups(input, families)
-
   return {
     tokens: {
       name: input.name,
@@ -402,19 +411,14 @@ function pageColors(tokens: TokensJson): { background: string; foreground: strin
   }
 }
 
-function preview(
-  component: ComponentModel,
-  model: DesignSystemModel,
-  notExported: string[],
-): string {
-  const { fonts } = model
+function previewHead(component: ComponentModel, model: DesignSystemModel): string {
   const { background, foreground } = pageColors(model.tokens)
-  const head = `<!doctype html>
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>${escape(component.name)}</title>
-${fontLinks(fonts)}
+${fontLinks(model.fonts)}
 <style>
 body { margin: 0; padding: 8px 16px; background: ${background}; color: ${foreground}; }
 .jig-ds-caption { margin: 16px 0 8px; font: 600 12px/16px system-ui, sans-serif; }
@@ -422,6 +426,20 @@ body { margin: 0; padding: 8px 16px; background: ${background}; color: ${foregro
 </head>
 <body>
 `
+}
+
+/** The first line of a preview: the format reads the group, the height and the subtitle. */
+function previewMarker(group: string, height: number, subtitle: string): string {
+  const px = Math.min(4000, Math.max(40, Math.round(height)))
+  return `<!-- @dsCard group="${escape(group)}" height=${px} subtitle="${escape(subtitle)}" -->`
+}
+
+function preview(
+  component: ComponentModel,
+  model: DesignSystemModel,
+  notExported: string[],
+): string {
+  const head = previewHead(component, model)
   const parts: string[] = []
   let size = head.length
   let height = 16
@@ -441,43 +459,58 @@ body { margin: 0; padding: 8px 16px; background: ${background}; color: ${foregro
     parts.push(part)
     shown.push(caption(component, story.name))
   }
-  const subtitle = shown.join(', ').slice(0, 120)
-  const marker = `<!-- @dsCard group="${escape(component.group)}" height=${Math.min(4000, Math.max(40, Math.round(height)))} subtitle="${escape(subtitle)}" -->`
+  const marker = previewMarker(component.group, height, shown.join(', ').slice(0, 120))
   return `${marker}\n${head}${parts.join('')}</body>\n</html>\n`
 }
 
-function componentReadme(component: ComponentModel): string {
-  const lines = [`# ${component.name}`, '', summaryOf(component), '', '## Stories', '']
-  for (const story of component.stories) lines.push(`- ${caption(component, story.name)}`)
-  if (component.controls.length) {
-    lines.push(
-      '',
-      '## Controls',
-      '',
-      '| Story | Control | Type | Default | Options | Description |',
-      '|---|---|---|---|---|---|',
-    )
-    for (const control of component.controls) {
-      lines.push(
+/** The controls table of a component README. */
+function controlLines(component: ComponentModel): string[] {
+  if (!component.controls.length) return []
+  return [
+    '',
+    '## Controls',
+    '',
+    '| Story | Control | Type | Default | Options | Description |',
+    '|---|---|---|---|---|---|',
+    ...component.controls.map(
+      control =>
         `| ${cell(caption(component, control.story))} | \`${cell(control.name)}\` | \`${cell(control.type)}\` | \`${cell(control.defaultValue)}\` | ${cell((control.options ?? []).join(', '))} | ${cell(control.description)} |`,
-      )
-    }
-  }
-  if (component.actions.length) {
-    lines.push('', '## Actions', '', '| Story | Action | Description |', '|---|---|---|')
-    for (const action of component.actions) {
-      lines.push(
+    ),
+  ]
+}
+
+/** The actions table of a component README. */
+function actionLines(component: ComponentModel): string[] {
+  if (!component.actions.length) return []
+  return [
+    '',
+    '## Actions',
+    '',
+    '| Story | Action | Description |',
+    '|---|---|---|',
+    ...component.actions.map(
+      action =>
         `| ${cell(caption(component, action.story))} | \`${cell(action.name)}\` | ${cell(action.description)} |`,
-      )
-    }
-  }
-  lines.push(
+    ),
+  ]
+}
+
+function componentReadme(component: ComponentModel): string {
+  return [
+    `# ${component.name}`,
+    '',
+    summaryOf(component),
+    '',
+    '## Stories',
+    '',
+    ...component.stories.map(story => `- ${caption(component, story.name)}`),
+    ...controlLines(component),
+    ...actionLines(component),
     '',
     `Static rendition of the Jig stories: ${component.stories.map(story => story.name).join(', ')}.`,
     'The preview is the rendered HTML of each story, with the classes of `components/bundle.css`.',
     '',
-  )
-  return lines.join('\n')
+  ].join('\n')
 }
 
 const valueText = (value: Token['value'], theme: string, first: string) =>
@@ -822,8 +855,8 @@ function coverDerivation(model: DesignSystemModel, plan: CoverPlan): string {
     .replace(/--/g, '-')
 }
 
-function cover(model: DesignSystemModel): string {
-  const plan = coverPlan(model)
+/** The CSS of the cover: the colour of each block, and the text. */
+function coverCss(model: DesignSystemModel, plan: CoverPlan): string {
   const { background, foreground } = pageColors(model.tokens)
   const names = model.tokens.color.tokens.map(token => token.name)
   const muted = shortest(names, /^(?:[\w.]+-)?muted-(?:foreground|fg)$/)
@@ -831,9 +864,27 @@ function cover(model: DesignSystemModel): string {
     Boolean,
   )
   const classes = used.map(token => `.${fillClass(token)} { fill: var(--${token}); }`).join('\n')
-  const { pattern } = plan
   const { families } = model.tokens.type
-  const derivation = coverDerivation(model, plan)
+  return `body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: ${background}; }
+svg { position: absolute; left: 0; top: 0; }
+${classes}
+.cover-pattern { opacity: 0.5; }
+.cover-text { font-family: ${families.display ?? families.sans ?? 'system-ui, sans-serif'}; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+.cover-name { margin: 0; font-size: ${plan.name.fontSize}px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: ${foreground}; }
+.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${muted ? `var(--${muted})` : foreground}; }`
+}
+
+/** The drawing of the cover: the blocks and the pattern. */
+const coverArt = ({ blocks, pattern }: CoverPlan) =>
+  `<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+${blocks.map(block => shape(block, block.token)).join('\n')}
+<g class="cover-pattern">
+${pattern.units.map(unit => shape(unit, pattern.token)).join('\n')}
+</g>
+</svg>`
+
+function cover(model: DesignSystemModel): string {
+  const plan = coverPlan(model)
   return `<!-- @dsCard height=288 -->
 <!doctype html>
 <html lang="en">
@@ -842,23 +893,12 @@ function cover(model: DesignSystemModel): string {
 <title>${escape(model.title)}</title>
 ${fontLinks(model.fonts)}
 <style>
-body { margin: 0; width: 960px; height: 288px; position: relative; overflow: hidden; background: ${background}; }
-svg { position: absolute; left: 0; top: 0; }
-${classes}
-.cover-pattern { opacity: 0.5; }
-.cover-text { font-family: ${families.display ?? families.sans ?? 'system-ui, sans-serif'}; position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
-.cover-name { margin: 0; font-size: ${plan.name.fontSize}px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: ${foreground}; }
-.cover-tagline { margin: 12px 0 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${muted ? `var(--${muted})` : foreground}; }
+${coverCss(model, plan)}
 </style>
 </head>
 <body>
-<!-- ${derivation} -->
-<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-${plan.blocks.map(block => shape(block, block.token)).join('\n')}
-<g class="cover-pattern">
-${pattern.units.map(unit => shape(unit, pattern.token)).join('\n')}
-</g>
-</svg>
+<!-- ${coverDerivation(model, plan)} -->
+${coverArt(plan)}
 <div class="cover-text">
 <h1 class="cover-name">${plan.name.lines.map(escape).join('<br>')}</h1>
 <p class="cover-tagline">${escape(`${plural(model.components.length, 'component')} and ${plural(model.tokens.color.tokens.length, 'colour token')}, exported by Jig.`)}</p>
@@ -930,20 +970,10 @@ document.querySelector('[data-jig-ks-theme]').addEventListener('change', event =
 </script>`
 }
 
-/** One HTML page that shows every exported story, with a table of contents. */
-export function kitchenSink(model: DesignSystemModel): string {
-  const groups = new Map<string, ComponentModel[]>()
-  for (const component of model.components) {
-    groups.set(component.group, [...(groups.get(component.group) ?? []), component])
-  }
-  const toc = sinkToc(groups)
-  const main = sinkMain(groups)
+/** The start of the kitchen sink, to the end of `<head>`. */
+function sinkHead(model: DesignSystemModel): string {
   const first = model.themes[0]?.id ?? 'light'
   const colors = pageColors(model.tokens)
-  // The class names are read for each model, also when the page has one theme.
-  const classes = model.themes.map(theme => theme.className).filter(Boolean)
-  const themeSwitch = sinkThemeSwitch(model.themes)
-  const script = sinkScript(model.themes, classes)
   return `<!doctype html>
 <html lang="en" data-theme="${escape(first)}">
 <head>
@@ -957,23 +987,50 @@ ${model.pageCss}
 <style>${KITCHEN_CSS}
 .jig-ks { background: ${colors.background}; color: ${colors.foreground}; }
 </style>
-</head>
+</head>`
+}
+
+/** One HTML page that shows every exported story, with a table of contents. */
+export function kitchenSink(model: DesignSystemModel): string {
+  const groups = new Map<string, ComponentModel[]>()
+  for (const component of model.components) {
+    groups.set(component.group, [...(groups.get(component.group) ?? []), component])
+  }
+  // The class names are read for each model, also when the page has one theme.
+  const classes = model.themes.map(theme => theme.className).filter(Boolean)
+  return `${sinkHead(model)}
 <body style="margin: 0;">
 <div class="jig-ks">
 <nav class="jig-ks-toc" aria-label="Components">
 <h1>${escape(model.title)}</h1>
-${themeSwitch}
-${toc}
+${sinkThemeSwitch(model.themes)}
+${sinkToc(groups)}
 </nav>
 <main class="jig-ks-main">
-${main}
+${sinkMain(groups)}
 </main>
 </div>
-${script}
+${sinkScript(model.themes, classes)}
 </body>
 </html>
 `
 }
+
+/** `design-system.json`: the index of the format. */
+const indexOf = (model: DesignSystemModel, at: string) => ({
+  v: 3,
+  layout: 'files',
+  createdOnFiles: { v: 1, at },
+  title: model.title,
+  namespace: identifier(model.title),
+  libraries: [],
+  sections: {},
+  groups: [],
+  assetGroups: {},
+  blobs: {},
+  docs: { readme: 'project/README.md', sections: [] },
+  lastChange: { by: 'Claude', at, via: 'Jig', note: `exported from ${model.storyCount} stories` },
+})
 
 /**
  * Writes the design system to `<out>/project/` and the kitchen sink to
@@ -1007,20 +1064,6 @@ export function writeDesignSystem(
   write('project/components/Cover/preview.html', cover(full))
   write('project/README.md', readme(full))
   write('kitchen-sink.html', kitchenSink(full))
-  const index = {
-    v: 3,
-    layout: 'files',
-    createdOnFiles: { v: 1, at },
-    title: model.title,
-    namespace: identifier(model.title),
-    libraries: [],
-    sections: {},
-    groups: [],
-    assetGroups: {},
-    blobs: {},
-    docs: { readme: 'project/README.md', sections: [] },
-    lastChange: { by: 'Claude', at, via: 'Jig', note: `exported from ${model.storyCount} stories` },
-  }
-  write('project/design-system.json', `${JSON.stringify(index, null, 2)}\n`)
+  write('project/design-system.json', `${JSON.stringify(indexOf(model, at), null, 2)}\n`)
   return written
 }
