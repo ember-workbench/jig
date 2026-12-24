@@ -44,12 +44,21 @@ const store = (key: string, value: unknown): void => {
   }
 }
 
+/** A part of the URL as text. A part that is not encoded correctly, such as `100%`, stays as it is. */
+function decoded(text: string): string {
+  try {
+    return decodeURIComponent(text)
+  } catch {
+    return text
+  }
+}
+
 /** What the page URL says: `#/story/<name>?args=<json>`. */
 function readHash(): { story: string | null; args: string | null } {
   const [path = '', query = ''] = window.location.hash.slice(1).split('?')
   const match = /^\/story\/(.+)$/.exec(path)
   return {
-    story: match ? decodeURIComponent(match[1]!) : null,
+    story: match ? decoded(match[1]!) : null,
     args: new URLSearchParams(query).get('args'),
   }
 }

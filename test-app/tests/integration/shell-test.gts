@@ -228,6 +228,14 @@ module('Integration | Shell', function (hooks) {
     await shell.controls.shownValue('Step').should.equal('4')
   })
 
+  test('a link with a name that is not encoded correctly shows the error of a missing story', async function (assert) {
+    history.replaceState(null, '', '#/story/100%')
+    await open()
+    await shell.phase.should.equal('Failed')
+    await shell.storyError.should.include('There is no story named "100%"')
+    assert.strictEqual(location.hash, '#/story/100%25', 'the shell writes the correct address')
+  })
+
   test('it lists the requests that the canvas blocked', async function (assert) {
     await open()
     await select('Examples/Blocked request')
