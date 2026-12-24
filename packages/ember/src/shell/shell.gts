@@ -183,6 +183,7 @@ export default class ShellView extends Component<Signature> {
             {{on "pointerdown" this.startDrag}}
             {{on "pointermove" this.drag}}
             {{on "pointerup" this.endDrag}}
+            {{on "pointercancel" this.endDrag}}
             {{on "keydown" this.handleKeys}}
           ></div>
         {{/unless}}

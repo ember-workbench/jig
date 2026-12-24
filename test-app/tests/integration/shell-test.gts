@@ -236,6 +236,33 @@ module('Integration | Shell', function (hooks) {
     assert.strictEqual(location.hash, '#/story/100%25', 'the shell writes the correct address')
   })
 
+  test('the handle resizes the panels, and stops when the browser takes the pointer', async function (assert) {
+    await open()
+    // No harness drags the handle, so the DOM does.
+    const handle = find('.jig-handle') as HTMLElement
+    handle.setPointerCapture = () => {}
+    const pointer = async (type: string, clientY: number) => {
+      handle.dispatchEvent(new PointerEvent(type, { clientY, pointerId: 1, bubbles: true }))
+      await settled()
+    }
+    const height = () => Number(handle.getAttribute('aria-valuenow'))
+    await pointer('pointermove', window.innerHeight - 200)
+    assert.strictEqual(height(), 280, 'no drag without a press')
+    await pointer('pointerdown', window.innerHeight - 280)
+    await pointer('pointermove', window.innerHeight - 300)
+    assert.strictEqual(height(), 300)
+    assert.dom('[data-jig-shell]').hasClass('jig-shell--dragging')
+    await pointer('pointerup', window.innerHeight - 300)
+    assert.dom('[data-jig-shell]').doesNotHaveClass('jig-shell--dragging')
+    assert.strictEqual(jig.recall('panels-height', 0), 300)
+
+    await pointer('pointerdown', window.innerHeight - 300)
+    await pointer('pointercancel', 0)
+    await pointer('pointermove', window.innerHeight - 200)
+    assert.strictEqual(height(), 300, 'the pointer moves without a press')
+    assert.dom('[data-jig-shell]').doesNotHaveClass('jig-shell--dragging')
+  })
+
   test('it lists the requests that the canvas blocked', async function (assert) {
     await open()
     await select('Examples/Blocked request')
