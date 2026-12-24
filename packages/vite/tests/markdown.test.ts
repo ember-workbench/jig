@@ -75,6 +75,11 @@ describe('a *.docs.md page as a template', () => {
   it('finds the languages of the fences', () => {
     const md = '```gts live\nx\n```\n\n~~~css\ny\n~~~\n\n```\nz\n```\n\n  ```sh\nw\n  ```\n'
     expect(fenceLanguages(md)).toEqual(['gts', 'css', 'sh'])
+    expect(fenceLanguages('- a\n\n    ```css\n    b\n    ```\n\n> ~~~ts\n> c\n> ~~~\n')).toEqual([
+      'css',
+      'ts',
+    ])
+    expect(fenceLanguages('1. ```sh\n   x\n   ```\n- ```js\n  y\n  ```\n')).toEqual(['sh', 'js'])
   })
 
   it('keeps component tags and Handlebars in the prose', () => {

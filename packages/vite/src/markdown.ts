@@ -11,8 +11,8 @@ const GLIMMER_LINE = new RegExp(`^ {0,3}(?:(?:${GLIMMER.source})[ \\t]*)+(?:\\n|
 const FENCE_OPEN = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/
 /** The end of a fence: it has no language. */
 const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})\s*$/
-/** The language of a fence: the first word of its info string. */
-const FENCE_LANGUAGE = /^ {0,3}(?:`{3,}|~{3,})[ \t]*([^\s`~]+)/gm
+/** The language of a fence, in a list or a quote too: the first word of its info string. */
+const FENCE_LANGUAGE = /^(?:[ \t>]|[-*+][ \t]|\d+[.)][ \t])*(?:`{3,}|~{3,})[ \t]*([^\s`~]+)/gm
 /** An import: one line, or an import whose names are on lines of their own. */
 const IMPORT_LINE = /^import\s(?:[^'"\n]*\{[^'"}]*\}\s*from\s*['"])?[^\n]*$/gm
 
