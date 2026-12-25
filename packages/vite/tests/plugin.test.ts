@@ -46,8 +46,12 @@ describe('story source', () => {
 })
 
 describe('dev server', () => {
-  function serve(url: string, headers: Record<string, string> = { 'sec-fetch-dest': 'document' }) {
-    const root = appRoot()
+  function serve(
+    url: string,
+    headers: Record<string, string> = { 'sec-fetch-dest': 'document' },
+    method = 'GET',
+    root = appRoot(),
+  ) {
     const plugin = jig().find(p => p.name === 'jig:serve')!
     let middleware!: (req: object, res: object, next: () => void) => Promise<void>
     const transformIndexHtml = vi.fn(async (_url: string, html: string) => html.toUpperCase())
@@ -72,7 +76,7 @@ describe('dev server', () => {
       },
     }
     const next = vi.fn()
-    return middleware({ method: 'GET', url, headers }, res, next).then(() => ({
+    return middleware({ method, originalUrl: url, url, headers }, res, next).then(() => ({
       res,
       next,
       transformIndexHtml,
@@ -83,7 +87,11 @@ describe('dev server', () => {
     const { res, transformIndexHtml } = await serve('/jig/?jig-canvas')
     expect(res.statusCode).toBe(200)
     expect(res.body).toBe('<HTML><BODY>JIG PAGE</BODY></HTML>')
-    expect(transformIndexHtml.mock.calls[0]![0]).toBe('/index.html')
+    expect(transformIndexHtml.mock.calls[0]).toEqual([
+      '/index.html',
+      '<html><body>jig page</body></html>',
+      '/jig/?jig-canvas',
+    ])
   })
 
   it('redirects /jig to /jig/ and keeps the query', async () => {
@@ -95,6 +103,55 @@ describe('dev server', () => {
   it('leaves other pages and asset requests alone', async () => {
     expect((await serve('/')).next).toHaveBeenCalled()
     expect((await serve('/jig/app.js', { 'sec-fetch-dest': 'script' })).next).toHaveBeenCalled()
+    expect((await serve('/jig/', { 'sec-fetch-dest': 'script' })).next).toHaveBeenCalledOnce()
+    expect((await serve('/jig/', undefined, 'POST')).next).toHaveBeenCalledOnce()
+  })
+
+  it('serves the page to an iframe, to HEAD, and to a client that accepts HTML', async () => {
+    expect((await serve('/jig/', { 'sec-fetch-dest': 'iframe' })).res.statusCode).toBe(200)
+    expect((await serve('/jig/', undefined, 'HEAD')).res.statusCode).toBe(200)
+    const { res, next } = await serve('/jig/', { accept: 'text/html,*/*' })
+    expect(res.statusCode).toBe(200)
+    expect(res.headers).toEqual({ 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' })
+    expect(next).not.toHaveBeenCalled()
+    expect((await serve('/jig/', { accept: '*/*' })).next).toHaveBeenCalledOnce()
+    expect((await serve('/jig/', {})).next).toHaveBeenCalledOnce()
+  })
+
+  it('leaves an address that is not a URL alone', async () => {
+    expect((await serve('//')).next).toHaveBeenCalledOnce()
+  })
+
+  it('gives an error to the next handler when there is no jig page', async () => {
+    const { res, next } = await serve('/jig/', undefined, 'GET', '/no/such/app')
+    expect(next).toHaveBeenCalledWith(expect.objectContaining({ code: 'ENOENT' }))
+    expect(res.statusCode).toBe(0)
+  })
+
+  function printed(address: unknown, https?: object) {
+    const info = vi.fn()
+    const printUrls = vi.fn()
+    const server = {
+      config: { root: '/app', server: { https }, logger: { info } },
+      middlewares: { use: vi.fn() },
+      httpServer: address === undefined ? null : { address: () => address },
+      printUrls,
+    }
+    hook(
+      jig().find(p => p.name === 'jig:serve')!,
+      'configureServer',
+    )(server)
+    server.printUrls()
+    expect(printUrls).toHaveBeenCalledOnce()
+    return info.mock.calls.flat()
+  }
+
+  it('prints the URL of the jig page after the URLs of the server', () => {
+    expect(printed({ port: 5173 })).toEqual(['  ➜  Jig:     http://localhost:5173/jig/'])
+    expect(printed({ port: 5173 }, {})).toEqual(['  ➜  Jig:     https://localhost:5173/jig/'])
+    expect(printed('/tmp/vite.sock')).toEqual([])
+    expect(printed(null)).toEqual([])
+    expect(printed(undefined)).toEqual([])
   })
 })
 
@@ -102,6 +159,35 @@ describe('static build', () => {
   it('does nothing to a normal build', () => {
     const plugin = jig().find(p => p.name === 'jig:build')!
     expect(hook(plugin, 'config')({}, { command: 'build' })).toBeUndefined()
+    const root = appRoot()
+    hook(plugin, 'configResolved')({ root })
+    expect(hook(plugin, 'load')(join(root, 'index.html'))).toBeNull()
+  })
+
+  it('has its own Embroider folder, and keeps the source maps that the app asks for', () => {
+    const before = process.env['EMBROIDER_WORKING_DIRECTORY']
+    delete process.env['EMBROIDER_WORKING_DIRECTORY']
+    jig()
+    expect(process.env['EMBROIDER_WORKING_DIRECTORY']).toBeUndefined()
+    process.env['JIG_BUILD'] = '1'
+    const plugin = jig().find(p => p.name === 'jig:build')!
+    expect(process.env['EMBROIDER_WORKING_DIRECTORY']).toBe('node_modules/.embroider-jig')
+    if (before === undefined) delete process.env['EMBROIDER_WORKING_DIRECTORY']
+    else process.env['EMBROIDER_WORKING_DIRECTORY'] = before
+    const config = hook(plugin, 'config')
+    const build = { outDir: 'dist-jig', emptyOutDir: true }
+    expect(config({})).toEqual({ base: './', build: { ...build, sourcemap: false } })
+    expect(config({ build: { sourcemap: true } })).toEqual({ base: './', build })
+  })
+
+  it('gives five plugins, in this order', () => {
+    expect(jig().map(({ name, enforce, apply }) => [name, enforce, apply])).toEqual([
+      ['jig:source', 'pre', undefined],
+      ['jig:app-entry', 'pre', undefined],
+      ['jig:docs', 'pre', undefined],
+      ['jig:serve', undefined, 'serve'],
+      ['jig:build', 'pre', 'build'],
+    ])
   })
 
   it('builds the jig page in place of index.html, with relative asset paths', () => {
