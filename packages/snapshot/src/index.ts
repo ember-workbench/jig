@@ -3,6 +3,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import pixelmatch from 'pixelmatch'
 import type { Page } from 'playwright'
 import { PNG } from 'pngjs'
+import { openStory, withPage } from './browser.js'
 import { serve } from './server.js'
 
 export { serve }
@@ -106,10 +107,6 @@ export interface SnapshotReport {
   failed: string[]
 }
 
-/** The canvas sets these on `<html>` when the story is complete. */
-const DONE =
-  'html[data-jig-phase="ready"], html[data-jig-phase="played"], html[data-jig-phase="failed"]'
-
 /**
  * Takes a screenshot of each story of a Jig static build in Chromium, and compares it with
  * its baseline. The story list comes from the build's own sidebar.
@@ -122,9 +119,6 @@ export async function snapshot({
   onResult,
   ...compareOptions
 }: SnapshotOptions): Promise<SnapshotReport> {
-  const { chromium } = await import('playwright')
-  const { server, url } = await serve(resolve(dist))
-  const browser = await chromium.launch()
   const report: SnapshotReport = {
     added: [],
     same: [],
@@ -133,9 +127,7 @@ export async function snapshot({
     skipped: [],
     failed: [],
   }
-  try {
-    const page = await browser.newPage({ viewport })
-    await page.goto(url)
+  await withPage(resolve(dist), viewport, async (page, url) => {
     await page.locator('[data-jig-shell]').waitFor()
     const run: StoryRun = { page, url, dir, compareOptions }
     for (const story of await listStories(page, filter)) {
@@ -143,10 +135,7 @@ export async function snapshot({
       report[result.status].push(story)
       onResult?.(story, result)
     }
-  } finally {
-    await browser.close()
-    server.close()
-  }
+  })
   return report
 }
 
@@ -173,8 +162,7 @@ async function snapshotStory(
   { page, url, dir, compareOptions }: StoryRun,
   story: string,
 ): Promise<StoryResult> {
-  await page.goto(`${url}?jig-canvas&story=${encodeURIComponent(story)}`)
-  await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
+  await openStory(page, url, story)
   const root = page.locator('html')
   if ((await root.getAttribute('data-jig-snapshot')) === 'skip') return { status: 'skipped' }
   if ((await root.getAttribute('data-jig-phase')) === 'failed') {

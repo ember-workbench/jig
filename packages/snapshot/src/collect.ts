@@ -15,7 +15,8 @@ import {
   type TokenSource,
   type TokensJson,
 } from './design-system.js'
-import { serve } from './server.js'
+import { openStory, withPage } from './browser.js'
+import { urlPath } from './url-path.js'
 
 export interface DesignSystemOptions {
   /** The folder of a Jig static build: `dist-jig`. */
@@ -37,9 +38,6 @@ export interface DesignSystemReport {
   failed: string[]
   notExported: string[]
 }
-
-const DONE =
-  'html[data-jig-phase="ready"], html[data-jig-phase="played"], html[data-jig-phase="failed"]'
 
 interface DocsSection {
   name: string
@@ -241,11 +239,22 @@ function readText(): { families: Record<string, string>; styles: TextStyle[] } {
 
 /**
  * The CSS of the page as text, without Jig's own rules. `strip` names the custom properties to
- * leave out of the `:root` and theme rules: tokens.css declares them.
+ * leave out of the `:root` rules and the rules of `themes`: tokens.css declares them.
  */
-function readCss(strip: string[]): { css: string; fonts: string[]; other: string[] } {
+function readCss({ strip, themes }: { strip: string[]; themes: string[] }): {
+  css: string
+  fonts: string[]
+  other: string[]
+} {
   const skip = new Set(strip)
   const THEME = /^\s*(?::root|html|:host)?(?:\.[\w-]+|\[[\w-]+(?:=[^\]]*)?\])*\s*$/
+  // `.dark` is a theme rule. `.card` has the same form, but it is a component.
+  const isTheme = (selector: string) =>
+    THEME.test(selector) &&
+    (/^\s*(?::root|html|:host)|\[data-theme\b/.test(selector) ||
+      [...selector.matchAll(/\.([\w-]+)|="?([^"\]]+)/g)].some(match =>
+        themes.includes((match[1] ?? match[2])!),
+      ))
   const fonts: string[] = []
   const other: string[] = []
   const absolute = (css: string, base: string) =>
@@ -255,13 +264,13 @@ function readCss(strip: string[]): { css: string; fonts: string[]; other: string
   // A rule of the theme, without the properties that tokens.css declares.
   const styleText = (rule: CSSStyleRule, base: string): string => {
     if (/\.jig-|\[data-jig/.test(rule.selectorText)) return ''
-    if (skip.size && rule.selectorText.split(',').every(part => THEME.test(part))) {
+    if (skip.size && rule.selectorText.split(',').every(isTheme)) {
       const kept = rule.style.cssText
         .split(';')
         .filter(declaration => !skip.has(declaration.slice(0, declaration.indexOf(':')).trim()))
         .join(';')
         .trim()
-      return kept ? `${rule.selectorText} { ${kept} }` : ''
+      return kept ? absolute(`${rule.selectorText} { ${kept} }`, base) : ''
     }
     return absolute(rule.cssText, base)
   }
@@ -320,16 +329,13 @@ const MIME: Record<string, string> = {
 function inline(text: string, url: string, dist: string): string {
   const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return text.replace(new RegExp(`${escaped}[^"')\\s]*`, 'g'), link => {
-    const path = join(dist, decodeURIComponent(new URL(link).pathname))
-    const type = MIME[extname(path).toLowerCase()]
-    if (!type || !existsSync(path)) return link
-    return `data:${type};base64,${readFileSync(path).toString('base64')}`
+    const path = urlPath(link)
+    if (path === undefined) return link
+    const file = join(dist, path)
+    const type = MIME[extname(file).toLowerCase()]
+    if (!type || !existsSync(file)) return link
+    return `data:${type};base64,${readFileSync(file).toString('base64')}`
   })
-}
-
-async function open(page: Page, url: string, story: string): Promise<void> {
-  await page.goto(`${url}?jig-canvas&story=${encodeURIComponent(story)}`)
-  await page.locator(DONE).waitFor({ state: 'attached', timeout: 15_000 })
 }
 
 interface ThemeSetting {
@@ -338,6 +344,9 @@ interface ThemeSetting {
   media: boolean
   all: string[]
 }
+
+/** Whether `classList` takes the theme. The canvas sets `data-theme`, which takes any text. */
+const isClassName = (theme: string) => theme !== '' && !/\s/.test(theme)
 
 /** Sets a theme on the canvas page, the way the toolbar does, with an optional class. */
 async function applyTheme(page: Page, { id, className, media, all }: ThemeSetting) {
@@ -350,7 +359,7 @@ async function applyTheme(page: Page, { id, className, media, all }: ThemeSettin
       root.classList.remove(...themes)
       if (name) root.classList.add(name)
     },
-    { theme: id, name: className, themes: all },
+    { theme: id, name: className, themes: all.filter(isClassName) },
   )
 }
 
@@ -380,7 +389,7 @@ interface Collected {
 /** Opens one story. A docs page gives prose and sections, a story gives its HTML. */
 async function collectStory(run: Run, story: string, into: Collected): Promise<void> {
   const { page, url, root, onStory } = run
-  await open(page, url, story)
+  await openStory(page, url, story)
   if ((await page.locator('html').getAttribute('data-jig-phase')) === 'failed') {
     into.failed.push(story)
     onStory?.(story, 'failed')
@@ -430,8 +439,12 @@ async function probeTheme(
   const { first, themes, properties, base } = probe
   const tries: [string | null, boolean][] = [
     [null, false],
-    [theme, false],
-    [theme, theme === 'dark'],
+    ...(isClassName(theme)
+      ? ([
+          [theme, false],
+          [theme, theme === 'dark'],
+        ] as [string, boolean][])
+      : []),
   ]
   for (const [className, media] of tries) {
     await applyTheme(page, { id: theme, className, media, all: themes })
@@ -608,14 +621,15 @@ async function readDesign(
   { page, url }: Run,
   setup: { name: string; themeOptions: string[]; firstStory: ComponentStory | undefined },
 ): Promise<Design> {
-  if (setup.firstStory) await open(page, url, setup.firstStory.name)
+  if (setup.firstStory) await openStory(page, url, setup.firstStory.name)
   const declared = await page.evaluate(readVariables)
   const properties = declared.map(variable => variable.name)
   const themes = await readThemes(page, properties, setup.themeOptions)
+  const themeIds = themes.switchable.map(theme => theme.id)
   const text = await page.evaluate(readText)
   const { tokens, notExported } = mapTokens({
     name: setup.name,
-    themes: themes.switchable.map(theme => theme.id),
+    themes: themeIds,
     variables: tokenSources(declared, themes),
     families: text.families,
     textStyles: text.styles,
@@ -624,8 +638,8 @@ async function readDesign(
   const strip = properties.filter(
     property => exportedNames.has(tokenName(property)) && tokenName(property) === property.slice(2),
   )
-  const pageCss = await page.evaluate(readCss, [])
-  const bundleCss = await page.evaluate(readCss, strip)
+  const pageCss = await page.evaluate(readCss, { strip: [], themes: themeIds })
+  const bundleCss = await page.evaluate(readCss, { strip, themes: themeIds })
   for (const href of pageCss.other)
     notExported.push(`The stylesheet ${href}: it is from another origin.`)
   return { tokens, notExported, switchable: themes.switchable, exportedNames, pageCss, bundleCss }
@@ -643,12 +657,7 @@ export async function exportDesignSystem({
   onStory,
 }: DesignSystemOptions): Promise<DesignSystemReport> {
   const root = resolve(dist)
-  const { chromium } = await import('playwright')
-  const { server, url } = await serve(root)
-  const browser = await chromium.launch()
-  try {
-    const page = await browser.newPage({ viewport })
-    await page.goto(url)
+  return withPage(root, viewport, async (page, url) => {
     const run: Run = { page, url, root, onStory }
     const { names, themeOptions } = await readShell(page)
     const name = title ?? ((await page.title()) || 'Design system')
@@ -678,8 +687,5 @@ export async function exportDesignSystem({
       failed,
       notExported,
     }
-  } finally {
-    await browser.close()
-    server.close()
-  }
+  })
 }

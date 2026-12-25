@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -21,16 +21,20 @@ const state = vi.hoisted(() => ({
   closed: 0,
   calls: [] as string[],
   media: [] as string[],
+  noBrowser: false,
 }))
 
 vi.mock('playwright', () => ({
   chromium: {
-    launch: async () => ({
-      newPage: async () => makePage(),
-      close: async () => {
-        state.closed += 1
-      },
-    }),
+    launch: async () => {
+      if (state.noBrowser) throw new Error('no browser')
+      return {
+        newPage: async () => makePage(),
+        close: async () => {
+          state.closed += 1
+        },
+      }
+    },
   },
 }))
 vi.mock('../src/server.js', () => ({
@@ -111,6 +115,7 @@ afterEach(() => {
   document.documentElement.removeAttribute('class')
   state.calls = []
   state.media = []
+  state.noBrowser = false
   state.closed = 0
 })
 
@@ -277,6 +282,45 @@ describe('exportDesignSystem', () => {
     expect(dump(dir, report, report.files)).toMatchSnapshot()
   })
 
+  it('takes a theme whose name cannot be a class', async () => {
+    setup({
+      options: ['light', 'high contrast'],
+      themeValues: { light: { '--bg': '#fff' }, 'high contrast': { '--bg': '#000' } },
+    })
+    const { exportDesignSystem } = await import('../src/collect')
+    const dir = out()
+    await exportDesignSystem({ dist: '/nowhere', out: dir })
+    const tokens = JSON.parse(readFileSync(join(dir, 'project/tokens.json'), 'utf8')) as {
+      color: { themes: { id: string }[] }
+    }
+    expect(tokens.color.themes.map(theme => theme.id)).toEqual(['light', 'high contrast'])
+  })
+
+  it('keeps a token that a component sets for itself, and takes out the theme rules', async () => {
+    setup()
+    const rules = [
+      ':root { --bg: #fff; --fg: #111; }',
+      '.dark { --bg: #000; }',
+      '[data-theme="dark"] { --bg: #000; }',
+      '[data-theme] { --fg: #111; }',
+      'html.x { --fg: #222; background: url("page.png"); }',
+      '.card { --bg: #eee; }',
+      '.dark .card { --bg: #333; }',
+      '.hero { background: url("hero.png"); }',
+    ]
+    document.head.innerHTML = `<style>${rules.join('\n')}</style>`
+    const { exportDesignSystem } = await import('../src/collect')
+    const dir = out()
+    await exportDesignSystem({ dist: '/nowhere', out: dir })
+    expect(
+      readFileSync(join(dir, 'project/components/bundle.css'), 'utf8').replace(/\s+/g, ' ').trim(),
+    ).toBe(
+      'html.x { background: url("http://localhost:3000/page.png"); } ' +
+        '.card { --bg: #eee; } .dark .card { --bg: #333; } ' +
+        '.hero { background: url("http://localhost:3000/hero.png"); }',
+    )
+  })
+
   it('leaves out a theme that no try changes, and a media try only for dark', async () => {
     setup({
       options: ['', 'light', 'night'],
@@ -346,6 +390,29 @@ describe('exportDesignSystem', () => {
     const { exportDesignSystem } = await import('../src/collect')
     await exportDesignSystem({ dist: '/nowhere', out: out() })
     expect(state.calls.filter(call => call.endsWith('?jig-canvas&story='))).toHaveLength(2)
+  })
+
+  it('puts the images of the build into the HTML, and keeps a link that it cannot read', async () => {
+    const image = (path: string) => `<img src="http://127.0.0.1:1/${path}">`
+    const dist = mkdtempSync(join(tmpdir(), 'jig-dist-'))
+    writeFileSync(join(dist, 'a b.PNG'), 'png')
+    writeFileSync(join(dist, 'data.bin'), 'bin')
+    const html = `${image('a%20b.PNG?v=1')}${image('none.png')}${image('data.bin')}${image('50%.png')}`
+    setup({ names: ['UI/A'], bodies: { 'UI/A': { body: `<div data-jig-story>${html}</div>` } } })
+    const { exportDesignSystem } = await import('../src/collect')
+    const dir = out()
+    await exportDesignSystem({ dist, out: dir })
+    expect(readFileSync(join(dir, 'project/components/A/preview.html'), 'utf8')).toContain(
+      html.replace('http://127.0.0.1:1/a%20b.PNG?v=1', 'data:image/png;base64,cG5n'),
+    )
+  })
+
+  it('closes the server when the browser does not start', async () => {
+    setup()
+    state.noBrowser = true
+    const { exportDesignSystem } = await import('../src/collect')
+    await expect(exportDesignSystem({ dist: '/nowhere', out: out() })).rejects.toThrow('no browser')
+    expect(state.calls).toEqual(['server.close'])
   })
 
   it('exports a build with no stories and keeps the docs prose of a folder', async () => {
