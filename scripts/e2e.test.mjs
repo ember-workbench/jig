@@ -290,6 +290,17 @@ test('an uncaught error fails the story, but a ResizeObserver notice does not', 
   await page.close()
 })
 
+test('a step with no await does not fail the story that comes after it', async () => {
+  await open('#/story/Examples/Step%20with%20no%20await')
+  await phase().getByText('Played').waitFor()
+  await select('UI/Button')
+  await phase().getByText('Ready').waitFor()
+  // The step of the story before ends now, on the stage of the new story.
+  await page.waitForTimeout(1500)
+  assert.equal(await phase().textContent(), 'Ready')
+  await page.close()
+})
+
 test('the canvas alone: a story that does not exist fails, and args that are not JSON give the defaults', async () => {
   page = await newPage()
   const phaseIs = value => page.locator(`html[data-jig-phase="${value}"]`).waitFor()

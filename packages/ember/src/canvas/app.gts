@@ -11,7 +11,7 @@ import { checkA11y, highlight } from './a11y.ts'
 import { applyGlobals } from './globals.ts'
 import { machinesPlugin } from './machines.ts'
 import { startShowcase } from './showcase.ts'
-import { StoryRunner } from './runner.ts'
+import { ReplacedError, StoryRunner } from './runner.ts'
 import StoryView from './story-view.gts'
 
 /** The route-level modules of the host app. The canvas has its own, and does not load these. */
@@ -122,7 +122,10 @@ function crashOnErrors(runner: StoryRunner): void {
   window.addEventListener('error', event => {
     if (!isNotice(event)) crash(event.error ?? event.message)
   })
-  window.addEventListener('unhandledrejection', event => crash(event.reason))
+  window.addEventListener('unhandledrejection', event => {
+    // A step with no `await`, from the story before: it is not an error of this story.
+    if (!(event.reason instanceof ReplacedError)) crash(event.reason)
+  })
 }
 
 /** A page of its own: `?jig-canvas&story=UI/Button&args={...}`. Screenshots use this. */

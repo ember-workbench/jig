@@ -4,7 +4,7 @@
 
 Fixes for the canvas and the shell:
 
-- A story that is replaced while its setup or its play function runs leaves no mock and no step for the new story.
+- A story that is replaced while its setup or its play function runs leaves no mock and no step for the new story. A step with no `await` does not fail the new story.
 - Each cleanup of a story runs, also after one that throws.
 - The Accessibility panel shows the result of the last check only. Two checks at the same time do not fail.
 - A `ResizeObserver loop` notice of the browser does not fail the story.

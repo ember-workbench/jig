@@ -17,6 +17,9 @@ import type { JigPlugin, PlayContext } from '../plugin.ts'
 
 const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
+/** What a step gives when another run replaced its play function. The new story is not broken. */
+export class ReplacedError extends Error {}
+
 export interface RunnerOptions {
   owner: object
   registry: Registry
@@ -229,7 +232,7 @@ export class StoryRunner implements StageHooks {
   /** A step of the play function of `turn`. When the story is replaced, the function stops here. */
   async #step<T>(turn: number, label: string, work: () => T | Promise<T>): Promise<T> {
     const checkTurn = () => {
-      if (turn !== this.#turn) throw new Error('Another run replaced this play function.')
+      if (turn !== this.#turn) throw new ReplacedError('Another run replaced this play function.')
     }
     checkTurn()
     const id = ++this.#steps
