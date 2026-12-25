@@ -302,6 +302,86 @@ module('Integration | StoryRunner', function (hooks) {
     assert.true(runner.machine.matches(Stage.Ready), 'B is still on the stage')
   })
 
+  // QUnit gives an error that nothing handles to the test that runs, so each test waits for the end
+  // of the step.
+  for (const [ending, work] of [
+    ['passes', () => {}],
+    [
+      'fails',
+      () => {
+        throw new Error('There is no button "Save".')
+      },
+    ],
+  ] as const) {
+    test(`a step with no await that ${ending} late does nothing to the next story`, async function (assert) {
+      const log: string[] = []
+      const { open, passed } = gate()
+      const { runner, reports, end } = await stageOf(this.owner, {
+        A: {
+          play: ({ step }: PlayContext) => {
+            const late = async () => {
+              await passed
+              work()
+            }
+            void step('one', late)
+            void step('two', late).then(() => log.push('after two'))
+            void (async () => {
+              await step('three', late)
+              await step('four', () => void log.push('four'))
+            })()
+          },
+        },
+        B: {},
+      })
+      runner.show('A')
+      await end('A')
+      assert.true(runner.machine.matches(Stage.Played))
+      runner.show('B')
+      await end('B')
+      reports.length = 0
+      open()
+      await new Promise(resolve => setTimeout(resolve, 50))
+      assert.deepEqual(reports, [])
+      assert.deepEqual(log, [])
+      assert.true(runner.machine.matches(Stage.Ready), 'B is still on the stage')
+    })
+  }
+
+  test('a step with no await ends with no error after the stage is cleared', async function (assert) {
+    const { open, passed } = gate()
+    const { runner, end } = await stageOf(this.owner, {
+      A: { play: ({ step }: PlayContext) => void step('one', () => passed) },
+    })
+    runner.show('A')
+    await end('A')
+    await runner.clear()
+    runner.machine.stop()
+    open()
+    await new Promise(resolve => setTimeout(resolve, 50))
+    assert.strictEqual(runner.current, null)
+  })
+
+  test('a step with no await that fails on its own stage is an error of the story', async function (assert) {
+    const failure = new Error('There is no button "Save".')
+    const { open, passed } = gate()
+    let ended: Promise<unknown> | undefined
+    const { runner, end } = await stageOf(this.owner, {
+      A: {
+        play: ({ step }: PlayContext) => {
+          ended = step('one', async () => {
+            await passed
+            throw failure
+          })
+          ended.catch(() => {})
+        },
+      },
+    })
+    runner.show('A')
+    await end('A')
+    open()
+    await assert.rejects(ended!, failure)
+  })
+
   test('a harness state from a control puts the component in that state', async function (assert) {
     const { show, runner } = await stage(this.owner)
     await show('UI/Disclosure')

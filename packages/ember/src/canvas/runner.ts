@@ -20,6 +20,14 @@ const reasonOf = (error: unknown) => (error instanceof Error ? error.message : S
 /** What a step gives when another run replaced its play function. The new story is not broken. */
 export class ReplacedError extends Error {}
 
+/** One run of a play function. */
+interface Play {
+  /** The turn of the stage when it started: a different turn is another run. */
+  readonly turn: number
+  /** The function ended. A step that goes on has no `await`, so nothing reads its error. */
+  ended: boolean
+}
+
 export interface RunnerOptions {
   owner: object
   registry: Registry
@@ -211,14 +219,18 @@ export class StoryRunner implements StageHooks {
 
   async #play(): Promise<void> {
     const story = this.current!
-    const turn = ++this.#turn
-    const step: PlayContext['step'] = (label, work) => this.#step(turn, label, work)
+    const play: Play = { turn: ++this.#turn, ended: false }
+    const step: PlayContext['step'] = (label, work) => this.#step(play, label, work)
     const base = { ...this.context, step }
     let context: object = base
-    for (const plugin of this.plugins) {
-      context = { ...context, ...(await plugin.playContext?.(base, story, this)) }
+    try {
+      for (const plugin of this.plugins) {
+        context = { ...context, ...(await plugin.playContext?.(base, story, this)) }
+      }
+      await story.module.story.play!(context as never)
+    } finally {
+      play.ended = true
     }
-    await story.module.story.play!(context as never)
     await settled()
   }
 
@@ -227,30 +239,38 @@ export class StoryRunner implements StageHooks {
    * shows if it passed. A step that throws stops the play function.
    */
   step = <T>(label: string, work: () => T | Promise<T>): Promise<T> =>
-    this.#step(this.#turn, label, work)
+    this.#step({ turn: this.#turn, ended: false }, label, work)
 
-  /** A step of the play function of `turn`. When the story is replaced, the function stops here. */
-  async #step<T>(turn: number, label: string, work: () => T | Promise<T>): Promise<T> {
-    const checkTurn = () => {
-      if (turn !== this.#turn) throw new ReplacedError('Another run replaced this play function.')
-    }
-    checkTurn()
+  /** A step of a play function. When another run replaces the function, it stops here. */
+  async #step<T>(play: Play, label: string, work: () => T | Promise<T>): Promise<T> {
+    const isReplaced = () => play.turn !== this.#turn
+    if (isReplaced()) return this.#stop(play)
     const id = ++this.#steps
     this.#report({ type: 'step', step: { id, label, status: 'pending' } })
     if (this.pace) await new Promise(resolve => setTimeout(resolve, this.pace))
-    checkTurn()
+    if (isReplaced()) return this.#stop(play)
     try {
       const result = await work()
       await settled()
-      checkTurn()
+      if (isReplaced()) return this.#stop(play)
       this.#report({ type: 'step', step: { id, label, status: 'passed' } })
       return result
     } catch (error) {
+      if (isReplaced()) return this.#stop(play)
       const reason = reasonOf(error)
-      if (turn === this.#turn)
-        this.#report({ type: 'step', step: { id, label, status: 'failed', error: reason } })
+      this.#report({ type: 'step', step: { id, label, status: 'failed', error: reason } })
       throw error
     }
+  }
+
+  /**
+   * The end of a step whose play function another run replaced. The function that waits for the
+   * step gets an error. With no function to wait, the step never ends: the browser would give its
+   * error to the new story, or to the next test.
+   */
+  #stop(play: Play): Promise<never> {
+    if (play.ended) return new Promise<never>(() => {})
+    return Promise.reject(new ReplacedError('Another run replaced this play function.'))
   }
 
   /** The plugins apply the args that are theirs: the ones for controls they added. */
