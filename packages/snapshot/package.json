@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/snapshot",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Screenshots of every Jig story, compared with a baseline (`jig-snapshot dist-jig`), and a design system for Claude (`jig-design-system dist-jig`).",
   "keywords": [
     "ember",

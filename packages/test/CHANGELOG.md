@@ -1,5 +1,14 @@
 # @jig-ts/test
 
+## 0.3.1
+
+### Patch Changes
+
+- f165000: A story that fails with an empty error message now gives the reason "The story failed." in its test.
+- Updated dependencies [48eac55]
+  - @jig-ts/ember@0.3.1
+  - @jig-ts/core@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes
