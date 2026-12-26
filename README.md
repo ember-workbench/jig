@@ -22,7 +22,7 @@ export const template = <template>
 </template>
 ```
 
-> **Status: 0.x, not on npm yet.** The plan, and what changed while it was built, is in
+> **Status: 0.x, on npm.** The API can change before 1.0. The plan, and what changed while it was built, is in
 > [the plan](https://ember-workbench.dev/jig/docs/prd/2026-12-01-jig-plan/index.html), in the
 > [knowledge base](https://ember-workbench.dev/jig/docs/index.html).
 
