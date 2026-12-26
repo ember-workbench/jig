@@ -13,9 +13,20 @@ import type {
 } from '@jig-ts/core'
 import { setActionSink } from '../actions.ts'
 import { holding, settled } from '../settled.ts'
-import type { JigPlugin } from '../plugin.ts'
+import type { JigPlugin, PlayContext } from '../plugin.ts'
 
 const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
+
+/** What a step gives when another run replaced its play function. The new story is not broken. */
+export class ReplacedError extends Error {}
+
+/** One run of a play function. */
+interface Play {
+  /** The turn of the stage when it started: a different turn is another run. */
+  readonly turn: number
+  /** The function ended. A step that goes on has no `await`, so nothing reads its error. */
+  ended: boolean
+}
 
 export interface RunnerOptions {
   owner: object
@@ -58,6 +69,8 @@ export class StoryRunner implements StageHooks {
   #args: Args = {}
   #cleanups: (() => void | Promise<void>)[] = []
   #steps = 0
+  /** Changes when the work on the stage is replaced: a setup or a play function sees that it is old. */
+  #turn = 0
   readonly #setup: StorySetup[]
   readonly #report: (message: CanvasMessage) => void
 
@@ -123,12 +136,22 @@ export class StoryRunner implements StageHooks {
 
   /** Removes the story, and runs the cleanup of its setup functions. */
   async clear(): Promise<void> {
+    this.#turn++
     this.current = null
     await settled()
     setActionSink(undefined)
     const cleanups = this.#cleanups.reverse()
     this.#cleanups = []
-    for (const cleanup of cleanups) await cleanup()
+    // Each one runs, so that no mock stays for the next story. The first error is the reason.
+    const errors: unknown[] = []
+    for (const cleanup of cleanups) {
+      try {
+        await cleanup()
+      } catch (error) {
+        errors.push(error)
+      }
+    }
+    if (errors.length) throw errors[0]
   }
 
   report(message: CanvasMessage): void {
@@ -139,7 +162,11 @@ export class StoryRunner implements StageHooks {
 
   load(name: string): Promise<void> {
     return holding(async () => {
-      await this.clear()
+      const cleared = this.clear()
+      const turn = this.#turn
+      await cleared
+      // Another story came during the cleanup: it is the next one.
+      if (turn !== this.#turn) return
       const story = this.registry.get(name)
       if (!story) throw new Error(`There is no story named "${name}".`)
       this.#next = story
@@ -174,8 +201,14 @@ export class StoryRunner implements StageHooks {
       ...this.#setup,
       ...(own === undefined ? [] : Array.isArray(own) ? own : [own]),
     ]
+    const turn = this.#turn
     for (const setup of setups) {
       const cleanup = await setup(this.context)
+      if (turn !== this.#turn) {
+        // Another story came while this setup ran: undo it, and do not run the others.
+        await cleanup?.()
+        return
+      }
       if (cleanup) this.#cleanups.push(cleanup)
     }
   }
@@ -186,12 +219,18 @@ export class StoryRunner implements StageHooks {
 
   async #play(): Promise<void> {
     const story = this.current!
-    const base = { ...this.context, step: this.step }
+    const play: Play = { turn: ++this.#turn, ended: false }
+    const step: PlayContext['step'] = (label, work) => this.#step(play, label, work)
+    const base = { ...this.context, step }
     let context: object = base
-    for (const plugin of this.plugins) {
-      context = { ...context, ...(await plugin.playContext?.(base, story, this)) }
+    try {
+      for (const plugin of this.plugins) {
+        context = { ...context, ...(await plugin.playContext?.(base, story, this)) }
+      }
+      await story.module.story.play!(context as never)
+    } finally {
+      play.ended = true
     }
-    await story.module.story.play!(context as never)
     await settled()
   }
 
@@ -199,20 +238,39 @@ export class StoryRunner implements StageHooks {
    * One named part of a play function. The Interactions panel shows it while it runs, and
    * shows if it passed. A step that throws stops the play function.
    */
-  step = async <T>(label: string, work: () => T | Promise<T>): Promise<T> => {
+  step = <T>(label: string, work: () => T | Promise<T>): Promise<T> =>
+    this.#step({ turn: this.#turn, ended: false }, label, work)
+
+  /** A step of a play function. When another run replaces the function, it stops here. */
+  async #step<T>(play: Play, label: string, work: () => T | Promise<T>): Promise<T> {
+    const isReplaced = () => play.turn !== this.#turn
+    if (isReplaced()) return this.#stop(play)
     const id = ++this.#steps
     this.#report({ type: 'step', step: { id, label, status: 'pending' } })
     if (this.pace) await new Promise(resolve => setTimeout(resolve, this.pace))
+    if (isReplaced()) return this.#stop(play)
     try {
       const result = await work()
       await settled()
+      if (isReplaced()) return this.#stop(play)
       this.#report({ type: 'step', step: { id, label, status: 'passed' } })
       return result
     } catch (error) {
+      if (isReplaced()) return this.#stop(play)
       const reason = reasonOf(error)
       this.#report({ type: 'step', step: { id, label, status: 'failed', error: reason } })
       throw error
     }
+  }
+
+  /**
+   * The end of a step whose play function another run replaced. The function that waits for the
+   * step gets an error. With no function to wait, the step never ends: the browser would give its
+   * error to the new story, or to the next test.
+   */
+  #stop(play: Play): Promise<never> {
+    if (play.ended) return new Promise<never>(() => {})
+    return Promise.reject(new ReplacedError('Another run replaced this play function.'))
   }
 
   /** The plugins apply the args that are theirs: the ones for controls they added. */

@@ -1,9 +1,29 @@
 import type { TOC } from '@ember/component/template-only'
+import type { NetworkRequest } from '@jig-ts/core'
+import { clock } from './clock.ts'
 import type { ShellController } from './controller.ts'
 import { tid } from './test-id.ts'
 
-// Not `time`: a helper with the name of an element would replace the element.
-const clock = (ms: number) => new Date(ms).toLocaleTimeString(undefined, { hour12: false })
+/** One request. The template starts and ends with no white space: it adds no text node to the table. */
+const RequestRow: TOC<{ Args: { request: NetworkRequest; t: ShellController['t'] } }> = <template><tr
+    class="jig-network__row {{if @request.blocked 'jig-network__row--blocked'}}"
+    data-jig-request="{{@request.method}} {{@request.url}}"
+    data-jig-blocked={{if @request.blocked "true"}}
+  >
+    <td><code>{{@request.method}}</code></td>
+    <td><code>{{@request.url}}</code></td>
+    <td>
+      {{#if @request.blocked}}
+        {{@t "network.blocked"}}
+      {{else if @request.status}}
+        {{@request.status}}
+      {{else}}
+        {{@t "network.failed"}}
+      {{/if}}
+    </td>
+    <td>{{@request.handler}}</td>
+    <td><time>{{clock @request.time}}</time></td>
+  </tr></template>
 
 /**
  * The requests of the story: method, path, status, the mock handler that answered, and the
@@ -23,25 +43,7 @@ const NetworkPanel: TOC<{ Args: { jig: ShellController } }> = <template>
       </thead>
       <tbody aria-live="polite">
         {{#each @jig.m.requests as |request|}}
-          <tr
-            class="jig-network__row {{if request.blocked 'jig-network__row--blocked'}}"
-            data-jig-request="{{request.method}} {{request.url}}"
-            data-jig-blocked={{if request.blocked "true"}}
-          >
-            <td><code>{{request.method}}</code></td>
-            <td><code>{{request.url}}</code></td>
-            <td>
-              {{#if request.blocked}}
-                {{@jig.t "network.blocked"}}
-              {{else if request.status}}
-                {{request.status}}
-              {{else}}
-                {{@jig.t "network.failed"}}
-              {{/if}}
-            </td>
-            <td>{{request.handler}}</td>
-            <td><time>{{clock request.time}}</time></td>
-          </tr>
+          <RequestRow @request={{request}} @t={{@jig.t}} />
         {{/each}}
       </tbody>
     </table>

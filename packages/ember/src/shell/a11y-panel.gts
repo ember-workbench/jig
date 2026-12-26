@@ -40,6 +40,37 @@ const Violation: TOC<ViolationSignature> = <template>
   </li>
 </template>
 
+interface ViolationsSignature {
+  Args: {
+    open: A11yViolation[]
+    known: A11yViolation[]
+    mark: ViolationSignature['Args']['mark']
+    t: ShellController['t']
+  }
+}
+
+/**
+ * The result of a check: the problems, then the known exceptions. The template starts and ends
+ * with no white space, so that it adds no text node to the page.
+ */
+const Violations: TOC<ViolationsSignature> = <template>{{#if @open.length}}
+    <ul class="jig-a11y__list">
+      {{#each @open as |violation|}}
+        <Violation @violation={{violation}} @mark={{@mark}} />
+      {{/each}}
+    </ul>
+  {{else}}
+    <p class="jig-empty jig-ok">{{@t "a11y.none"}}</p>
+  {{/if}}
+  {{#if @known.length}}
+    <p class="jig-empty" data-jig-a11y-known-title>{{@t "a11y.known"}}</p>
+    <ul class="jig-a11y__list jig-a11y__list--known" data-jig-a11y-known>
+      {{#each @known as |violation|}}
+        <Violation @violation={{violation}} @mark={{@mark}} />
+      {{/each}}
+    </ul>
+  {{/if}}</template>
+
 interface Signature {
   Args: { jig: ShellController }
 }
@@ -77,25 +108,9 @@ export default class A11yPanel extends Component<Signature> {
         <p class="jig-empty" role="status">{{@jig.t "a11y.running"}}</p>
       {{else if (this.is "failed")}}
         <p class="jig-error" role="alert">{{@jig.t "a11y.failed"}} {{@jig.m.a11yError}}</p>
-      {{else}}
-        {{#if this.open.length}}
-          <ul class="jig-a11y__list">
-            {{#each this.open as |violation|}}
-              <Violation @violation={{violation}} @mark={{this.mark}} />
-            {{/each}}
-          </ul>
-        {{else}}
-          <p class="jig-empty jig-ok">{{@jig.t "a11y.none"}}</p>
-        {{/if}}
-        {{#if this.known.length}}
-          <p class="jig-empty" data-jig-a11y-known-title>{{@jig.t "a11y.known"}}</p>
-          <ul class="jig-a11y__list jig-a11y__list--known" data-jig-a11y-known>
-            {{#each this.known as |violation|}}
-              <Violation @violation={{violation}} @mark={{this.mark}} />
-            {{/each}}
-          </ul>
-        {{/if}}
-      {{/if}}
+      {{else~}}
+        <Violations @open={{this.open}} @known={{this.known}} @mark={{this.mark}} @t={{@jig.t}} />
+      {{~/if}}
     </div>
   </template>
 }

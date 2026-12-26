@@ -5,8 +5,8 @@ import { ember } from '@harnessed-ts/ember'
 import Application from 'test-app/app'
 import config from 'test-app/config/environment'
 import { buildRegistry, Shell } from '@jig-ts/core'
-import type { CanvasMessage, ShellMessage, StoryModule } from '@jig-ts/core'
-import { ShellController, type JigOptions } from '@jig-ts/ember'
+import type { CanvasMessage, ControlDefinitions, ShellMessage, StoryModule } from '@jig-ts/core'
+import { ShellController, type JigOptions, type JigPlugin } from '@jig-ts/ember'
 import { ShellView, builtInPlugins } from '@jig-ts/ember/shell'
 import { harnessed, JigHarness } from '@jig-ts/harnessed'
 
@@ -205,6 +205,145 @@ module('Integration | Shell', function (hooks) {
     assert.strictEqual(jig.machine.selected, registry.names[0])
   })
 
+  test('the arrow keys do nothing with a modifier, in a field, or outside the sidebar', async function (assert) {
+    await open()
+    // No harness presses a key with a modifier, so the DOM does.
+    const press = (target: Element, key: string, more: KeyboardEventInit = {}) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more })
+      target.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'])
+      assert.false(press(document.body, 'ArrowDown', { [modifier]: true }), modifier)
+    assert.false(press(document.body, 'ArrowLeft'), 'another key')
+    assert.false(press(find('[data-jig-sidebar] input')!, 'ArrowDown'), 'the filter field')
+    assert.false(press(find('.jig-tabs')!, 'ArrowDown'), 'the panels')
+    assert.strictEqual(jig.machine.selected, null)
+    assert.true(press(find('[data-jig-story-link]')!, 'ArrowDown'), 'a story link')
+    assert.strictEqual(jig.machine.selected, registry.names[0])
+  })
+
+  test('the shell has defaults for each option', async function (assert) {
+    await open({ canvasUrl: undefined, title: undefined })
+    assert.strictEqual(jig.title, 'Jig')
+    assert.strictEqual(jig.canvasUrl, `${location.pathname}?jig-canvas`)
+    assert.deepEqual(jig.themes, ['light', 'dark'])
+    assert.deepEqual(jig.viewports.map(viewport => viewport.id), ['phone', 'tablet', 'desktop'])
+    assert.deepEqual(jig.backgrounds.map(background => background.id), ['light', 'gray', 'dark'])
+    assert.strictEqual(jig.machine.panel, 'controls')
+    assert.strictEqual(jig.machine.selected, null)
+    jig.destroy()
+    await open({ themes: ['sepia'], backgrounds: [] })
+    assert.deepEqual(jig.themes, ['sepia'])
+    assert.deepEqual(jig.backgrounds, [])
+  })
+
+  test('the shell remembers the open panel and the closed panels', async function (assert) {
+    await open()
+    await shell.openPanel('Actions')
+    await shell.togglePanels()
+    jig.destroy()
+    await open()
+    assert.strictEqual(jig.machine.panel, 'actions')
+    await shell.panelsShown.should.be.false()
+  })
+
+  test('a plugin adds a panel, a tool, text and controls, and gets each message after the machine', async function (assert) {
+    const seen: string[] = []
+    const plugin: JigPlugin = {
+      name: 'mine',
+      panels: [{ id: 'mine', title: 'mine.title', component: <template>My panel</template> }],
+      tools: [{ id: 'mine', component: <template><i class="my-tool"></i></template> }],
+      messages: { 'mine.title': 'Mine', 'mine.other': 'Other' },
+      controls: (story): ControlDefinitions =>
+        story.name === 'UI/Link' ? { extra: { type: 'string', label: 'Extra', defaultValue: 'x' } } : {},
+      shell: owner => message => {
+        seen.push(`${owner.title} ${message.type} ${owner.machine.log.length}`)
+      },
+    }
+    await open({ plugins: [{ name: 'empty' }, plugin], messages: { 'mine.other': 'From the app' } })
+    assert.strictEqual(jig.plugins.at(-1), plugin)
+    assert.dom('.my-tool').exists()
+    await shell.openPanel('Mine')
+    await shell.panelText.should.equal('My panel')
+    assert.strictEqual(jig.t('mine.other'), 'From the app')
+    await select('UI/Link')
+    assert.deepEqual(jig.machine.args, { extra: 'x' })
+    await fromCanvas({ type: 'action', entry: { name: 'a', message: 'a', time: 0 } })
+    assert.deepEqual(seen, ['Test Jig ready 0', 'Test Jig action 1'])
+  })
+
+  test('each message of the canvas reaches the machine', async function (assert) {
+    await open()
+    await select('UI/Counter/Adds twice')
+    const story = 'UI/Counter/Adds twice'
+    const { machine } = jig
+    const request = { method: 'GET', url: '/a', status: 200, time: 1 }
+    await fromCanvas({ type: 'phase', story, phase: 'ready' })
+    await fromCanvas({ type: 'step', step: { id: 1, label: 's', status: 'pending' } })
+    await fromCanvas({ type: 'request', request })
+    await fromCanvas({ type: 'blocked', method: 'PUT', url: '/b' })
+    await fromCanvas({ type: 'a11y:failed', message: 'no axe' })
+    await fromCanvas({
+      type: 'machines',
+      machines: [{ name: 'm', configuration: [], events: [], svg: '<svg></svg>' }],
+    })
+    assert.strictEqual(machine.steps.length, 1)
+    assert.deepEqual(machine.requests[0], request)
+    assert.deepEqual(machine.blocked, [{ method: 'PUT', url: '/b' }])
+    assert.strictEqual(machine.a11yError, 'no axe')
+    assert.strictEqual(machine.machines[0]?.name, 'm')
+    await fromCanvas({ type: 'failed', story: 'UI/Button', message: 'too late' })
+    assert.strictEqual(machine.error, null)
+    await fromCanvas({ type: 'failed', story, message: 'broken' })
+    assert.strictEqual(machine.error, 'broken')
+  })
+
+  test('a shell that is destroyed follows no link and no key', async function (assert) {
+    await open()
+    jig.destroy()
+    history.replaceState(null, '', '#/story/UI/Button')
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    for (const key of ['ArrowDown', '/'])
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+    assert.strictEqual(jig.machine.selected, null)
+    assert.dom('[data-jig-sidebar] input').isNotFocused()
+  })
+
+  test('destroy removes each listener that the shell added to the page', async function (assert) {
+    const listening = new Set<string>()
+    const spied = [window, document].map(target => {
+      const { addEventListener, removeEventListener } = target
+      const id = target === window ? 'window' : 'document'
+      target.addEventListener = (type: string, ...rest: [never]) => {
+        listening.add(`${id} ${type}`)
+        addEventListener.call(target, type, ...rest)
+      }
+      target.removeEventListener = (type: string, ...rest: [never]) => {
+        listening.delete(`${id} ${type}`)
+        removeEventListener.call(target, type, ...rest)
+      }
+      return () => {
+        Reflect.deleteProperty(target, 'addEventListener')
+        Reflect.deleteProperty(target, 'removeEventListener')
+      }
+    })
+    try {
+      const controller = new ShellController(
+        registry,
+        { App: Application, config, modules: {}, stories: {}, canvasUrl: 'about:blank' },
+        builtInPlugins(),
+      )
+      for (const name of ['window popstate', 'window hashchange', 'window message', 'document keydown'])
+        assert.true(listening.has(name), name)
+      controller.destroy()
+      assert.deepEqual([...listening], [])
+    } finally {
+      for (const restore of spied) restore()
+    }
+  })
+
   test('the / key moves the focus to the filter field', async function (assert) {
     await open()
     await shell.filterShortcut.should.equal('/')
@@ -226,6 +365,41 @@ module('Integration | Shell', function (hooks) {
     assert.strictEqual(jig.machine.selected, 'UI/Counter')
     assert.deepEqual(jig.machine.args, { step: 4 })
     await shell.controls.shownValue('Step').should.equal('4')
+  })
+
+  test('a link with a name that is not encoded correctly shows the error of a missing story', async function (assert) {
+    history.replaceState(null, '', '#/story/100%')
+    await open()
+    await shell.phase.should.equal('Failed')
+    await shell.storyError.should.include('There is no story named "100%"')
+    assert.strictEqual(location.hash, '#/story/100%25', 'the shell writes the correct address')
+  })
+
+  test('the handle resizes the panels, and stops when the browser takes the pointer', async function (assert) {
+    await open()
+    // No harness drags the handle, so the DOM does.
+    const handle = find('.jig-handle') as HTMLElement
+    handle.setPointerCapture = () => {}
+    const pointer = async (type: string, clientY: number) => {
+      handle.dispatchEvent(new PointerEvent(type, { clientY, pointerId: 1, bubbles: true }))
+      await settled()
+    }
+    const height = () => Number(handle.getAttribute('aria-valuenow'))
+    await pointer('pointermove', window.innerHeight - 200)
+    assert.strictEqual(height(), 280, 'no drag without a press')
+    await pointer('pointerdown', window.innerHeight - 280)
+    await pointer('pointermove', window.innerHeight - 300)
+    assert.strictEqual(height(), 300)
+    assert.dom('[data-jig-shell]').hasClass('jig-shell--dragging')
+    await pointer('pointerup', window.innerHeight - 300)
+    assert.dom('[data-jig-shell]').doesNotHaveClass('jig-shell--dragging')
+    assert.strictEqual(jig.recall('panels-height', 0), 300)
+
+    await pointer('pointerdown', window.innerHeight - 300)
+    await pointer('pointercancel', 0)
+    await pointer('pointermove', window.innerHeight - 200)
+    assert.strictEqual(height(), 300, 'the pointer moves without a press')
+    assert.dom('[data-jig-shell]').doesNotHaveClass('jig-shell--dragging')
   })
 
   test('it lists the requests that the canvas blocked', async function (assert) {

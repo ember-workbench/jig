@@ -239,6 +239,118 @@ test('the A11y panel lists real axe-core problems, and marks one in the canvas',
   await page.close()
 })
 
+/** Sends messages to the canvas as the shell does, and gives the replies of `types`. */
+const ask = (messages, types, ms) =>
+  page.evaluate(
+    async ([messages, types, ms]) => {
+      const canvas = document.querySelector('iframe.jig-frame').contentWindow
+      const replies = []
+      const note = event => {
+        const message = event.data?.message
+        if (event.source === canvas && types.includes(message?.type)) replies.push(message)
+      }
+      globalThis.addEventListener('message', note)
+      for (const message of messages) canvas.postMessage({ jig: 1, message }, '*')
+      await new Promise(resolve => globalThis.setTimeout(resolve, ms))
+      globalThis.removeEventListener('message', note)
+      return replies
+    },
+    [messages, types, ms],
+  )
+
+test('two accessibility checks at the same time give one result: the last one', async () => {
+  await open('#/story/Examples/Accessibility problem')
+  await phase().getByText('Ready').waitFor()
+  await page.locator('#jig-tab-a11y .jig-badge').waitFor()
+  const check = { type: 'a11y' }
+  const replies = await ask([check, check, check], ['a11y:done', 'a11y:failed'], 1500)
+  assert.deepEqual(
+    replies.map(reply => reply.type),
+    ['a11y:done'],
+  )
+  assert.ok(replies[0].violations.length)
+  await page.close()
+})
+
+test('an uncaught error fails the story, but a ResizeObserver notice does not', async () => {
+  await open('#/story/UI/Button')
+  await phase().getByText('Ready').waitFor()
+  const frame = page.frames().find(item => item.url().includes('jig-canvas'))
+  const fire = message =>
+    frame.evaluate(
+      text => void globalThis.dispatchEvent(new ErrorEvent('error', { message: text })),
+      message,
+    )
+  await fire('ResizeObserver loop completed with undelivered notifications.')
+  await fire('ResizeObserver loop limit exceeded')
+  await page.waitForTimeout(200)
+  assert.equal(await phase().textContent(), 'Ready')
+  await fire('ResizeObserver is not defined')
+  await phase().getByText('Failed').waitFor()
+  await page.close()
+})
+
+test('a step with no await does not fail the story that comes after it', async () => {
+  await open('#/story/Examples/Step%20with%20no%20await')
+  await phase().getByText('Played').waitFor()
+  await select('UI/Button')
+  await phase().getByText('Ready').waitFor()
+  // The step of the story before ends now, on the stage of the new story.
+  await page.waitForTimeout(1500)
+  assert.equal(await phase().textContent(), 'Ready')
+  await page.close()
+})
+
+test('the canvas alone: a story that does not exist fails, and args that are not JSON give the defaults', async () => {
+  page = await newPage()
+  const phaseIs = value => page.locator(`html[data-jig-phase="${value}"]`).waitFor()
+  await page.goto(`${url}?jig-canvas&story=No/Such`)
+  await phaseIs('failed')
+  await page.getByText('There is no story named "No/Such".').waitFor()
+  await page.goto(`${url}?jig-canvas&story=UI/Button&args=nonsense`)
+  await phaseIs('ready')
+  await page.getByRole('button', { name: 'Save' }).waitFor()
+  await page.goto(`${url}?jig-canvas`)
+  await page.locator('body.ember-application').waitFor({ state: 'attached' })
+  assert.equal(await page.locator('html').getAttribute('data-jig-phase'), null)
+  await page.close()
+})
+
+test('the shell runs the play function again', async () => {
+  await open('#/story/Examples/Failing play')
+  await phase().getByText('Failed').waitFor()
+  await page.getByRole('tab', { name: /Interactions/ }).click()
+  const failed = page.locator('[data-jig-step="failed"]')
+  await failed.getByText('expected 5, saw 1').waitFor()
+  await page.getByRole('button', { name: 'Run again' }).click()
+  await failed.getByText('expected 5, saw 2').waitFor()
+  await page.close()
+})
+
+test('a blocked request adds no listener to the canvas', async () => {
+  page = await newPage()
+  await page.addInitScript(() => {
+    const add = globalThis.addEventListener
+    globalThis.messageListeners = 0
+    globalThis.addEventListener = function (type, ...rest) {
+      if (type === 'message') globalThis.messageListeners++
+      return add.call(this, type, ...rest)
+    }
+  })
+  await page.goto(`${url}#/story/UI/Button`)
+  await phase().getByText('Ready').waitFor()
+  const frame = page.frames().find(item => item.url().includes('jig-canvas'))
+  const count = () =>
+    frame.evaluate(async () => {
+      await fetch('/api/x')
+      return globalThis.messageListeners
+    })
+  const first = await count()
+  assert.equal(await count(), first)
+  await page.locator('.jig-alert--warn').getByText('(2)').waitFor()
+  await page.close()
+})
+
 test('the Source panel shows the story file', async () => {
   await open('#/story/UI/Button')
   await page.getByRole('tab', { name: 'Source' }).click()

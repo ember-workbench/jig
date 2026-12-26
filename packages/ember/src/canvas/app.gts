@@ -5,13 +5,13 @@ import Route from '@ember/routing/route'
 import Component from '@glimmer/component'
 import Resolver from 'ember-resolver'
 import { createChannel, decodeArgs, defaultBackgrounds, installNetworkGuard } from '@jig-ts/core'
-import type { CanvasMessage, Registry, ShellMessage } from '@jig-ts/core'
+import type { CanvasMessage, Globals, Registry, ShellMessage } from '@jig-ts/core'
 import type { JigOptions } from '../start.ts'
 import { checkA11y, highlight } from './a11y.ts'
 import { applyGlobals } from './globals.ts'
 import { machinesPlugin } from './machines.ts'
 import { startShowcase } from './showcase.ts'
-import { StoryRunner } from './runner.ts'
+import { ReplacedError, StoryRunner } from './runner.ts'
 import StoryView from './story-view.gts'
 
 /** The route-level modules of the host app. The canvas has its own, and does not load these. */
@@ -58,6 +58,91 @@ function markPage(message: CanvasMessage, registry: Registry): void {
   }
 }
 
+/**
+ * The browser sends an `error` event when a ResizeObserver has more work for the next frame.
+ * Nothing is broken, so the story does not fail.
+ */
+const isNotice = (event: ErrorEvent) => /^ResizeObserver loop /.test(event.message)
+
+const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
+
+/** Checks the accessibility of the story on the stage, and reports the result. */
+function a11yCheck(runner: StoryRunner): () => void {
+  let checks = 0
+  return () => {
+    const check = ++checks
+    // The result of an older check can be about another story: only the last one counts.
+    const report = (result: CanvasMessage) => {
+      if (check === checks) runner.report(result)
+    }
+    const element = runner.element
+    if (!element) return report({ type: 'a11y:failed', message: 'There is no story.' })
+    checkA11y(element, runner.current?.module.story.parameters?.a11y?.known).then(
+      violations => report({ type: 'a11y:done', violations }),
+      (error: unknown) => report({ type: 'a11y:failed', message: reasonOf(error) }),
+    )
+  }
+}
+
+/** What the canvas does with a message of the shell. The plugins get each message after it. */
+function shellHandler(runner: StoryRunner, options: JigOptions): (message: ShellMessage) => void {
+  const check = a11yCheck(runner)
+  const setGlobals = (globals: Globals) => {
+    runner.globals = globals
+    applyGlobals(document, globals, options.backgrounds ?? defaultBackgrounds)
+  }
+  return message => {
+    switch (message.type) {
+      case 'select':
+        setGlobals(message.globals)
+        runner.show(message.story, message.args)
+        break
+      case 'globals':
+        setGlobals(message.globals)
+        break
+      case 'args':
+        runner.setArgs(message.args)
+        break
+      case 'play':
+        runner.machine.replay()
+        break
+      case 'highlight':
+        highlight(document, message.selector)
+        break
+      case 'a11y':
+        check()
+        break
+    }
+  }
+}
+
+/** An error that Ember does not handle: the story is broken, and the shell must show it. */
+function crashOnErrors(runner: StoryRunner): void {
+  const crash = (reason: unknown) => runner.machine.crash(reasonOf(reason))
+  window.addEventListener('error', event => {
+    if (!isNotice(event)) crash(event.error ?? event.message)
+  })
+  window.addEventListener('unhandledrejection', event => {
+    // A step with no `await`, from the story before: it is not an error of this story.
+    if (!(event.reason instanceof ReplacedError)) crash(event.reason)
+  })
+}
+
+/** A page of its own: `?jig-canvas&story=UI/Button&args={...}`. Screenshots use this. */
+function showFromUrl(
+  runner: StoryRunner,
+  registry: Registry,
+  listen: (listener: (message: CanvasMessage) => void) => void,
+): void {
+  const query = new URLSearchParams(window.location.search)
+  const name = query.get('story')
+  if (name === null) return
+  const story = registry.get(name)
+  const args = story ? decodeArgs(story.module.story.props?.__controls ?? {}, query.get('args')) : {}
+  if (query.has('showcase')) listen(startShowcase(runner, name, args))
+  runner.show(name, args)
+}
+
 /** Makes the runner, and links it to the shell (or, without a shell, to the page URL). */
 function connect(owner: object, registry: Registry, options: JigOptions): StoryRunner {
   // A canvas URL that names a story runs alone, in a frame or not: `<jig-showcase>` frames it.
@@ -81,49 +166,14 @@ function connect(owner: object, registry: Registry, options: JigOptions): StoryR
     plugins,
     mocks: options.mocks ?? [],
   })
-  const handlers = plugins.map(plugin => plugin.canvas?.(runner))
-
+  const handlers = [shellHandler(runner, options), ...plugins.map(plugin => plugin.canvas?.(runner))]
   channel.on(message => {
-    if (message.type === 'select' || message.type === 'globals') {
-      runner.globals = message.globals
-      applyGlobals(document, message.globals, options.backgrounds ?? defaultBackgrounds)
-    }
-    if (message.type === 'select') runner.show(message.story, message.args)
-    else if (message.type === 'args') runner.setArgs(message.args)
-    else if (message.type === 'play') runner.machine.replay()
-    else if (message.type === 'highlight') highlight(document, message.selector)
-    else if (message.type === 'a11y') {
-      const element = runner.element
-      if (!element) runner.report({ type: 'a11y:failed', message: 'There is no story.' })
-      else {
-        checkA11y(element, runner.current?.module.story.parameters?.a11y?.known).then(
-          violations => runner.report({ type: 'a11y:done', violations }),
-          (error: unknown) =>
-            runner.report({ type: 'a11y:failed', message: error instanceof Error ? error.message : String(error) }),
-        )
-      }
-    }
     for (const handle of handlers) handle?.(message)
   })
-
-  // An error that Ember does not handle: the story is broken, and the shell must show it.
-  const crash = (reason: unknown) =>
-    runner.machine.crash(reason instanceof Error ? reason.message : String(reason))
-  window.addEventListener('error', event => crash(event.error ?? event.message))
-  window.addEventListener('unhandledrejection', event => crash(event.reason))
+  crashOnErrors(runner)
 
   if (framed) channel.post({ type: 'ready' })
-  else {
-    // A page of its own: `?jig-canvas&story=UI/Button&args={...}`. Screenshots use this.
-    const query = new URLSearchParams(window.location.search)
-    const name = query.get('story')
-    const story = name === null ? undefined : registry.get(name)
-    if (name !== null) {
-      const args = story ? decodeArgs(story.module.story.props?.__controls ?? {}, query.get('args')) : {}
-      if (query.has('showcase')) listeners.push(startShowcase(runner, name, args))
-      runner.show(name, args)
-    }
-  }
+  else showFromUrl(runner, registry, listener => listeners.push(listener))
   return runner
 }
 
@@ -131,17 +181,13 @@ function connect(owner: object, registry: Registry, options: JigOptions): StoryR
 export function startCanvas(options: JigOptions, registry: Registry): Application {
   const prefix = options.config.modulePrefix
   if (options.block?.length) {
+    // One channel for all requests: each channel adds a listener to the page.
+    const channel = createChannel<ShellMessage, CanvasMessage>({ self: window, peer: () => window.parent })
     installNetworkGuard({
       block: options.block,
       onBlocked: (method, url) => {
         console.warn(`[jig] Blocked ${method} ${url}: mock it in the story's setup.`)
-        if (window.parent !== window) {
-          createChannel<ShellMessage, CanvasMessage>({ self: window, peer: () => window.parent }).post({
-            type: 'blocked',
-            method,
-            url,
-          })
-        }
+        if (window.parent !== window) channel.post({ type: 'blocked', method, url })
       },
     })
   }

@@ -139,78 +139,92 @@ export const Story: TOC<{ Args: { name: string } }> = <template>
   {{/let}}
 </template>
 
+// The parts of a docs page. Each template starts and ends with no white space, so that a part
+// adds no text node to the page.
+
+/** The prose of the page: a template component, or HTML. */
+const DocsProse: TOC<{ Args: { prose: unknown } }> = <template>{{#if @prose}}
+    <div data-jig-docs-prose>
+      {{#if (isHtml @prose)}}
+        {{safe @prose}}
+      {{else}}
+        {{#let (asComponent @prose) as |Prose|}}<Prose />{{/let}}
+      {{/if}}
+    </div>
+  {{/if}}</template>
+
+/** The controls of a story, one row for each. */
+const ControlsTable: TOC<{ Args: { module: StoryModule } }> = <template>{{#let (controlsOf @module) as |controls|}}
+    {{#if controls.length}}
+      <table data-jig-docs-controls>
+        <caption>Controls</caption>
+        <thead>
+          <tr><th scope="col">Control</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr>
+        </thead>
+        <tbody>
+          {{#each controls as |control|}}
+            <tr>
+              <td><code>{{control.name}}</code></td>
+              <td><code>{{control.type}}</code></td>
+              <td><code>{{control.defaultValue}}</code></td>
+              <td>{{control.description}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    {{/if}}
+  {{/let}}</template>
+
+/** The actions of a story, one row for each. */
+const ActionsTable: TOC<{ Args: { module: StoryModule } }> = <template>{{#let (actionsOf @module) as |actions|}}
+    {{#if actions.length}}
+      <table data-jig-docs-actions>
+        <caption>Actions</caption>
+        <thead>
+          <tr><th scope="col">Action</th><th scope="col">Description</th></tr>
+        </thead>
+        <tbody>
+          {{#each actions as |action|}}
+            <tr><td><code>{{action.name}}</code></td><td>{{action.description}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    {{/if}}
+  {{/let}}</template>
+
+/** One story of the page: its prose, its preview, its controls and actions, and its source. */
+const DocsStory: TOC<{ Args: DocsEntry }> = <template><section data-jig-docs-story={{@name}} data-jig-docs-actions-listed>
+    <h2 class="jig-docs__heading">
+      {{lastSegment @name}}
+      <a class="jig-docs__open" href={{hrefFor @name}} target="_top">Open the story</a>
+    </h2>
+    {{#if @module.docs}}
+      <div data-jig-docs-story-prose>
+        {{#let (asComponent @module.docs) as |Docs|}}<Docs />{{/let}}
+      </div>
+    {{/if}}
+    <div class="jig-docs__story">
+      <div class="jig-docs__bar">{{@name}}</div>
+      <div class="jig-docs__canvas"><StoryPreview @module={{@module}} /></div>
+    </div>
+    <ControlsTable @module={{@module}} /><ActionsTable @module={{@module}} />
+    {{~#if @module.__jigSource}}
+      <details>
+        <summary>Source</summary>
+        <StorySource @module={{@module}} />
+      </details>
+    {{/if}}
+  </section></template>
+
 const DocsPage: TOC<{ Args: { group: string; prose: unknown; stories: DocsEntry[] } }> =
   <template>
     <style>{{DOCS_CSS}}</style>
     <article class="jig-docs" data-jig-docs>
       <h1>{{lastSegment @group}}</h1>
-      {{#if @prose}}
-        <div data-jig-docs-prose>
-          {{#if (isHtml @prose)}}
-            {{safe @prose}}
-          {{else}}
-            {{#let (asComponent @prose) as |Prose|}}<Prose />{{/let}}
-          {{/if}}
-        </div>
-      {{/if}}
-      {{#each @stories key="name" as |entry|}}
+      <DocsProse @prose={{@prose}} />
+      {{~#each @stories key="name" as |entry|}}
         {{! data-jig-docs-actions-listed: this page lists the actions, so a story without the table has none. }}
-        <section data-jig-docs-story={{entry.name}} data-jig-docs-actions-listed>
-          <h2 class="jig-docs__heading">
-            {{lastSegment entry.name}}
-            <a class="jig-docs__open" href={{hrefFor entry.name}} target="_top">Open the story</a>
-          </h2>
-          {{#if entry.module.docs}}
-            <div data-jig-docs-story-prose>
-              {{#let (asComponent entry.module.docs) as |Docs|}}<Docs />{{/let}}
-            </div>
-          {{/if}}
-          <div class="jig-docs__story">
-            <div class="jig-docs__bar">{{entry.name}}</div>
-            <div class="jig-docs__canvas"><StoryPreview @module={{entry.module}} /></div>
-          </div>
-          {{#let (controlsOf entry.module) as |controls|}}
-            {{#if controls.length}}
-              <table data-jig-docs-controls>
-                <caption>Controls</caption>
-                <thead>
-                  <tr><th scope="col">Control</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr>
-                </thead>
-                <tbody>
-                  {{#each controls as |control|}}
-                    <tr>
-                      <td><code>{{control.name}}</code></td>
-                      <td><code>{{control.type}}</code></td>
-                      <td><code>{{control.defaultValue}}</code></td>
-                      <td>{{control.description}}</td>
-                    </tr>
-                  {{/each}}
-                </tbody>
-              </table>
-            {{/if}}
-          {{/let}}
-          {{#let (actionsOf entry.module) as |actions|}}
-            {{#if actions.length}}
-              <table data-jig-docs-actions>
-                <caption>Actions</caption>
-                <thead>
-                  <tr><th scope="col">Action</th><th scope="col">Description</th></tr>
-                </thead>
-                <tbody>
-                  {{#each actions as |action|}}
-                    <tr><td><code>{{action.name}}</code></td><td>{{action.description}}</td></tr>
-                  {{/each}}
-                </tbody>
-              </table>
-            {{/if}}
-          {{/let}}
-          {{#if entry.module.__jigSource}}
-            <details>
-              <summary>Source</summary>
-              <StorySource @module={{entry.module}} />
-            </details>
-          {{/if}}
-        </section>
+        <DocsStory @name={{entry.name}} @module={{entry.module}} />
       {{/each}}
     </article>
   </template>
@@ -218,6 +232,31 @@ const DocsPage: TOC<{ Args: { group: string; prose: unknown; stories: DocsEntry[
 function docsTemplate(group: string, prose: unknown, stories: DocsEntry[]) {
   return <template><DocsPage @group={{group}} @prose={{prose}} @stories={{stories}} /></template>
 }
+
+/** The page of a folder with stories: its prose, then each story. */
+function folderPage(group: string, prose: unknown, modules: StoryModule[], names: string[]): StoryModule {
+  const entries = storiesIn(names, group).map(name => ({
+    name,
+    module: modules.find(module => module?.story?.name === name)!,
+  }))
+  return {
+    story: { name: `${group}/Docs`, parameters: { docs: true, test: { skip: true } } },
+    template: docsTemplate(group, prose, entries),
+  }
+}
+
+/** The page of a docs file for a folder with no stories: a guide page. */
+const guidePage = (file: DocsModule): StoryModule => ({
+  story: {
+    name: file.title,
+    parameters: {
+      docs: true,
+      test: { skip: true },
+      ...(file.order === undefined ? {} : { order: file.order }),
+    },
+  },
+  template: docsTemplate(file.title, file.default, []),
+})
 
 export interface DocsOptions {
   /** A docs page for every folder with stories. Off, only folders with a `*.docs.md` get one. */
@@ -247,28 +286,10 @@ export function withDocs(
 
   const pages: Record<string, unknown> = {}
   for (const group of groups) {
-    const entries = storiesIn(names, group).map(name => ({
-      name,
-      module: modules.find(module => module.story.name === name)!,
-    }))
-    pages[`jig:docs/${group}`] = {
-      story: { name: `${group}/Docs`, parameters: { docs: true, test: { skip: true } } },
-      template: docsTemplate(group, prose.get(group), entries),
-    } satisfies StoryModule
+    pages[`jig:docs/${group}`] = folderPage(group, prose.get(group), modules, names)
   }
-  // A docs file for a folder with no stories is a page of its own: a guide page.
   for (const file of files.filter(m => !withStories.has(m.title))) {
-    pages[`jig:docs/${file.title}`] = {
-      story: {
-        name: file.title,
-        parameters: {
-          docs: true,
-          test: { skip: true },
-          ...(file.order === undefined ? {} : { order: file.order }),
-        },
-      },
-      template: docsTemplate(file.title, file.default, []),
-    } satisfies StoryModule
+    pages[`jig:docs/${file.title}`] = guidePage(file)
   }
   return { ...stories, ...pages }
 }
