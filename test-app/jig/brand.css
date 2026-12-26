@@ -1,0 +1,63 @@
+/*
+ * The Workbench type and code colours for the guide (BRAND.md sections 10 and 11). The shell
+ * reads them from its --jig-* properties. This file loads after the shell styles, and each
+ * selector has the specificity of the shell's theme rules or more, so these values win.
+ */
+
+/* The GitHub high-contrast pair. light-dark() follows the color-scheme that the shell sets. */
+html:root .jig-root {
+  --jig-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --jig-code-keyword: light-dark(#a0111f, #ff9492);
+  --jig-code-constant: light-dark(#023b95, #91cbff);
+  --jig-code-string: light-dark(#032563, #addcff);
+  --jig-code-string-expression: light-dark(#032563, #addcff);
+  --jig-code-function: light-dark(#622cbc, #dbb7ff);
+  --jig-code-parameter: light-dark(#702c00, #ffb757);
+  --jig-code-comment: light-dark(#66707b, #bdc4cc);
+  --jig-code-link: light-dark(#023b95, #91cbff);
+  --jig-code-inserted: light-dark(#024c1a, #72f088);
+  --jig-code-deleted: light-dark(#6e011a, #ffb1af);
+  --jig-code-changed: light-dark(#702c00, #ffb757);
+}
+
+/* A font shorthand resets the ligatures. JetBrains Mono joins => into one glyph, and code must
+   show each character. */
+html:root
+  .jig-root
+  :is(code, pre, .jig-log__list, .jig-network, .jig-steps__list, .jig-a11y__target, .jig-source) {
+  font-variant-ligatures: none;
+}
+
+/* The browser gives <code> its own monospace font, so the code of the Source panel needs this. */
+html:root .jig-root :is(code, pre) {
+  font-family: var(--jig-mono);
+}
+
+/* A docs page is light in both themes, so its code blocks use the light half of the pair. */
+html [data-jig-docs] {
+  max-width: 46rem;
+}
+
+html [data-jig-docs] :is(code, pre) {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+}
+
+html [data-jig-docs] pre {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #0e1116;
+  background: #fff;
+  border-color: #d1d9e0;
+  --jig-code-keyword: #a0111f;
+  --jig-code-constant: #023b95;
+  --jig-code-string: #032563;
+  --jig-code-string-expression: #032563;
+  --jig-code-function: #622cbc;
+  --jig-code-parameter: #702c00;
+  --jig-code-comment: #66707b;
+  --jig-code-link: #023b95;
+  --jig-code-inserted: #024c1a;
+  --jig-code-deleted: #6e011a;
+  --jig-code-changed: #702c00;
+}

@@ -27,6 +27,8 @@ in Markdown.
 
 ## Prose
 
+Read https://ember-workbench.dev/BRAND.md before a change to the site, the guide or a demo.
+
 Write the site and the guide at about 80% strictness to ASD-STE100 Simplified Technical English:
 
 - Use the active voice. Use the imperative for instructions.

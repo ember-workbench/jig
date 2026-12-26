@@ -32,7 +32,7 @@ A changed story keeps its baseline, and the new image and a diff go to
 `__screenshots__/.new/`. Take the baselines on the computer that compares them: fonts differ
 between operating systems.
 
-## The showcase
+## The `<jig-showcase>` element
 
 `<jig-showcase>` from `@jig-ts/showcase` puts a story that plays itself in any page, as on
 the [Jig home page](https://ember-workbench.dev/jig/).

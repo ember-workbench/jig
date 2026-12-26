@@ -73,7 +73,7 @@ the SVG tells how the command chose each part.
 The `project/` folder is the design system. Ask Claude Code to publish it as a Design System
 artifact, for example: "Publish design-system/project as a Design System artifact". Claude
 reads the README first, and uses the tokens by name. The previews are static renditions:
-Claude sees the HTML and the classes, not the Ember components.
+Claude sees the HTML and the classes. It does not see the Ember components.
 
 ## The kitchen sink
 

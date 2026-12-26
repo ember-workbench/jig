@@ -54,7 +54,7 @@ axe finds some problems only. It cannot tell if a label is clear, if the focus o
 sense, or if a screen reader says the right thing at the right time. Test with a keyboard and
 with a screen reader too. A play function can test the focus order through a harness.
 
-## The showcase
+## The `<jig-showcase>` element
 
 With reduced motion, `<jig-showcase>` plays its story one time, with no moving cursor, and
 stops. Its captions are `aria-hidden`: the story itself is the content.
