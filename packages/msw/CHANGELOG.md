@@ -1,5 +1,11 @@
 # @jig-ts/msw
 
+## 0.3.1
+
+### Patch Changes
+
+- @jig-ts/core@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes

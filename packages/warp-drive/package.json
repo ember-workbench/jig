@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/warp-drive",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Records in the WarpDrive (ember-data) store for each Jig story, removed after it.",
   "keywords": [
     "ember",

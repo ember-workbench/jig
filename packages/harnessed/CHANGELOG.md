@@ -1,5 +1,13 @@
 # @jig-ts/harnessed
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [48eac55]
+  - @jig-ts/ember@0.3.1
+  - @jig-ts/core@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes
