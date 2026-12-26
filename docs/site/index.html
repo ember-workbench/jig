@@ -32,501 +32,839 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Jig: a component workshop for Ember." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
-    />
-    <!-- Code blocks are dark in both schemes, like an editor, so one theme. -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
-    />
+
+    <meta name="theme-color" content="#1b1c1e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Mona+Sans:wght@400..600&display=swap"
     />
+    <link rel="stylesheet" href="workbench-landing.css" />
     <link rel="stylesheet" href="site.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="workbench-footer.css" />
     <link rel="stylesheet" href="vendor/scribe-palette/palette.css" />
     <script type="module" src="vendor/scribe-palette/palette.js"></script>
+    <script src="site.js" defer></script>
   </head>
   <body>
-    <nav class="site-nav">
-      <div class="container">
-        <ul>
-          <li class="brand">
-            <a href="https://joegaudet.com/" class="brand-link"
-              ><img src="logo.svg" alt="" width="28" height="28" /><strong>Jig</strong></a
-            >
-          </li>
-        </ul>
-        <ul>
-          <li class="wide-only"><a href="#why">Why</a></li>
-          <li><a href="guide/">Live demo</a></li>
-          <li><a href="#panels">Panels</a></li>
-          <li class="wide-only"><a href="#testing">Testing</a></li>
-          <li class="wide-only"><a href="#examples">Examples</a></li>
-          <li class="wide-only"><a href="#storybook">vs Storybook</a></li>
-          <li class="wide-only"><a href="https://github.com/ember-workbench/jig">GitHub</a></li>
-          <li>
-            <div
-              data-scribe-palette
-              data-index="search-index.json"
-              data-label="Search the guide"
-            ></div>
-          </li>
-        </ul>
-      </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- workbench-header: written by scripts/workbench-footer/footer.mjs; do not edit -->
+    <!-- prettier-ignore -->
+    <header class="wb-header">
+<div class="wb-bar">
+<a class="wb-home" href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="26" height="26"><span>Ember Workbench</span></a>
+<a class="wb-tool" href="./"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="26" height="26">Jig</a>
+<nav class="wb-nav" aria-label="Site">
+<ul>
+<li><a href="https://ember-workbench.dev/#tools">Tools</a></li>
+<li><a href="guide/install/">Guide</a></li>
+<li><a href="guide/">Live demo</a></li>
+<li><a href="https://github.com/ember-workbench/jig">GitHub</a></li>
+</ul>
+</nav>
+<a class="wb-search" data-workbench-search="header" href="https://ember-workbench.dev/?q=" aria-label="Search this site and the Workbench"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 20 20"/></svg><span class="wb-search-label">Search</span><span class="wb-search-key" aria-hidden="true"></span></a>
+<details class="wb-menu">
+<summary>Menu</summary>
+<nav aria-label="Site menu">
+<ul>
+<li><a href="https://ember-workbench.dev/#tools">Tools</a></li>
+<li><a href="guide/install/">Guide</a></li>
+<li><a href="guide/">Live demo</a></li>
+<li><a href="https://github.com/ember-workbench/jig">GitHub</a></li>
+</ul>
+</nav>
+</details>
+</div>
+</header>
+    <!-- /workbench-header -->
 
-    <header class="hero-band">
-      <div class="wood" aria-hidden="true"></div>
-      <script>
-        // A new wood grain on each load: a random seed and grain size.
-        ;(() => {
-          const wood = document.currentScript.previousElementSibling
-          const s = Math.floor(Math.random() * 10000)
-          const f = `${(0.0004 + Math.random() * 0.0004).toFixed(5)} ${(0.007 + Math.random() * 0.005).toFixed(4)}`
-          const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900' preserveAspectRatio='none'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='2' seed='${s}'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.83  0 0 0 0 0.64  1 0 0 0 0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0'/></feComponentTransfer></filter><rect width='1600' height='900' filter='url(#g)'/></svg>`
-          wood.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`
-        })()
-      </script>
-      <div class="container hero">
-        <div class="hero-copy">
-          <p class="eyebrow">A component workshop for Ember</p>
-          <h1>A component workshop <span class="gradient-text">inside your Ember app</span>.</h1>
-          <p class="hero-sub">
+    <!-- The Scribe palette of this site. On ember-workbench.dev the palette of the Workbench takes its place. -->
+    <div
+      data-scribe-palette
+      data-index="search-index.json"
+      data-label="Search the guide"
+      hidden
+    ></div>
+    <div class="wb-page" style="--a: #1590cf; --at: #7ec2e5">
+      <header class="px top" id="top">
+        <h1>A component workshop inside your Ember app</h1>
+        <div>
+          <p class="s2">
             Write a <code>.story.gts</code> file. Jig shows the component alone, with typed
-            controls, an actions log, accessibility checks and a docs page. The same stories run as
-            QUnit tests and as screenshots. Jig needs only Embroider and Vite.
+            controls, an actions log, accessibility checks and a docs page.
           </p>
-          <div class="hero-actions">
-            <a href="guide/" role="button">Open the live demo</a>
-            <a href="https://github.com/ember-workbench/jig" role="button" class="ghost">GitHub</a>
-          </div>
-          <div class="install">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code>npx @jig-ts/cli init</code>
+          <div class="acts">
+            <a class="b1" href="guide/">Open the live demo</a
+            ><a class="b2" href="https://github.com/ember-workbench/jig">GitHub</a>
           </div>
         </div>
-
-        <figure class="hero-art">
-          <div class="jw" aria-hidden="true">
-            <div class="jw-bar"><i></i><i></i><i></i><span>localhost:4200/jig</span></div>
-            <div class="jw-body">
-              <div class="jw-side">
-                <p class="jw-find">Find a story</p>
-                <p class="jw-group">UI</p>
-                <ul>
-                  <li>Button</li>
-                  <li class="open">Counter</li>
-                  <li class="sub">Default</li>
-                  <li class="sub cur">Adds twice</li>
-                  <li>Dialog</li>
-                </ul>
-                <p class="jw-group">Forms</p>
-                <ul>
-                  <li>Field</li>
-                  <li>Sign-up</li>
-                </ul>
+      </header>
+      <div
+        class="stage"
+        role="img"
+        aria-label="An example app that uses Jig. Each tag names a part."
+      >
+        <div class="in14">
+          <div
+            class="fg"
+            style="
+              height: 580px;
+              --f0: #1b1c1e;
+              --f1: #232427;
+              --f2: #2a2b2f;
+              --f3: #34363b;
+              --fl: rgba(255, 255, 255, 0.09);
+              --fl2: rgba(255, 255, 255, 0.15);
+              --ft: #ededee;
+              --fs: #b5b7bc;
+              --fm: #a0a3a9;
+              --fi: #ededee;
+              --fit: #1b1c1e;
+              --dot: rgba(255, 255, 255, 0.13);
+              --ok: #7bcf9d;
+              --wa: #e6b962;
+              --no: #f49a8b;
+              --in: #8fb7f0;
+              --vi: #c2a8f2;
+              --hk: #cf9bee;
+              --hs: #7bcf9d;
+              --hf: #8fb7f0;
+              --hn: #e6b962;
+              --hc: #9da0a6;
+              --rd: #33363b;
+              --rd2: #454950;
+              --mapb: #26282b;
+              --wat: #1d2f3a;
+              --prk: #26392e;
+              --a: #1590cf;
+              --at: #7ec2e5;
+            "
+          >
+            <div
+              class="a lr f0"
+              style="left: 0; top: 0; bottom: 0; width: 214px; padding: 14px 10px"
+            >
+              <div class="in m" style="margin-bottom: 12px">Find a story</div>
+              <div class="r q" style="height: 32px; padding: 0 10px 0 10px; border-radius: 8px">
+                UI
               </div>
-              <div class="jw-main">
-                <div class="jw-tools">
-                  <span class="on">1280</span><span>768</span><span>390</span
-                  ><span class="jw-grow"></span><span>Light</span><span class="on">Dark</span>
+              <div class="r s" style="height: 32px; padding: 0 10px 0 26px; border-radius: 8px">
+                Button
+              </div>
+              <div class="r q" style="height: 32px; padding: 0 10px 0 26px; border-radius: 8px">
+                Counter
+              </div>
+              <div class="r s" style="height: 32px; padding: 0 10px 0 42px; border-radius: 8px">
+                Default
+              </div>
+              <div class="r f3 q" style="height: 32px; padding: 0 10px 0 42px; border-radius: 8px">
+                Adds twice
+              </div>
+              <div class="r s" style="height: 32px; padding: 0 10px 0 26px; border-radius: 8px">
+                Dialog
+              </div>
+              <div class="r q" style="height: 32px; padding: 0 10px 0 10px; border-radius: 8px">
+                Forms
+              </div>
+              <div class="r s" style="height: 32px; padding: 0 10px 0 26px; border-radius: 8px">
+                Field
+              </div>
+              <div class="r s" style="height: 32px; padding: 0 10px 0 26px; border-radius: 8px">
+                Sign-up
+              </div>
+            </div>
+            <div class="a" style="left: 214px; right: 0; top: 0; height: 330px">
+              <div class="r sb lb" style="height: 54px; padding: 0 18px">
+                <h4>UI/Counter/Adds twice</h4>
+                <span class="r" style="gap: 8px"
+                  ><span
+                    class="r f0"
+                    style="border-radius: 9px; padding: 3px; box-shadow: inset 0 0 0 1px var(--fl)"
+                    ><span class="f3 q num" style="padding: 3px 11px; border-radius: 7px">1280</span
+                    ><span class="s num" style="padding: 3px 11px">768</span
+                    ><span class="s num" style="padding: 3px 11px">390</span></span
+                  ><span class="sbn">Dark</span></span
+                >
+              </div>
+              <div class="dots f0" style="height: 276px; display: grid; place-items: center">
+                <div
+                  class="bx"
+                  style="
+                    width: 290px;
+                    padding: 26px;
+                    text-align: center;
+                    box-shadow:
+                      inset 0 0 0 1px var(--fl2),
+                      0 24px 50px -22px rgba(0, 0, 0, 0.5);
+                  "
+                >
+                  <p class="m" style="margin: 0">Count</p>
+                  <p
+                    class="num"
+                    style="
+                      margin: 0 0 16px;
+                      font-size: 64px;
+                      font-weight: 600;
+                      line-height: 1.1;
+                      letter-spacing: -0.04em;
+                    "
+                  >
+                    4
+                  </p>
+                  <span class="pb" style="height: 40px; font-size: 15px; padding: 0 22px"
+                    >Add 2</span
+                  >
                 </div>
-                <div class="jw-canvas">
-                  <div class="jw-counter">
-                    <span class="jw-label">Count</span>
-                    <b>4</b>
-                    <span class="jw-btn">Add 2</span>
+              </div>
+            </div>
+            <div
+              class="a lt g"
+              style="
+                left: 214px;
+                right: 0;
+                top: 330px;
+                bottom: 0;
+                grid-template-columns: 1fr 1fr 1fr;
+              "
+            >
+              <div class="lr" style="padding: 18px 20px">
+                <h4>Controls</h4>
+                <div style="padding-top: 12px">
+                  <div>
+                    <p class="s" style="margin: 0 0 5px; font-size: 13px">Step</p>
+                    <div class="in sb" style=""><span>2</span></div>
                   </div>
                 </div>
-                <div class="jw-tabs">
-                  <span>Controls</span><span>Actions <em>2</em></span
-                  ><span class="on">Interactions</span><span>Accessibility</span>
+                <p class="s" style="margin: 14px 0 6px; font-size: 13px">From 1 to 10</p>
+                <div
+                  style="position: relative; height: 6px; border-radius: 9px; background: var(--f3)"
+                >
+                  <div
+                    style="width: 14%; height: 6px; border-radius: 9px; background: var(--a)"
+                  ></div>
+                  <span
+                    style="
+                      position: absolute;
+                      left: 12%;
+                      top: -6px;
+                      width: 18px;
+                      height: 18px;
+                      border-radius: 50%;
+                      background: var(--f1);
+                      box-shadow: 0 0 0 2px var(--a);
+                    "
+                  ></span>
                 </div>
-                <ol class="jw-steps">
-                  <li>
-                    <span class="ok">&#10003;</span><code>harness.add()</code
-                    ><small>count is 2</small>
-                  </li>
-                  <li>
-                    <span class="ok">&#10003;</span><code>harness.add()</code
-                    ><small>count is 4</small>
-                  </li>
-                  <li><span class="ok">&#10003;</span><code>axe</code><small>0 problems</small></li>
-                </ol>
+              </div>
+              <div class="lr" style="padding: 18px 20px">
+                <h4>Interactions</h4>
+                <div class="g mo" style="gap: 0; padding-top: 8px; font-size: 13px">
+                  <span class="r lb" style="gap: 10px; height: 42px"
+                    ><svg
+                      class="ok"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      style="flex: none"
+                    >
+                      <path d="M3 8.6 6.4 12 13 4.6"></path></svg
+                    >harness.add(2)</span
+                  ><span class="r lb" style="gap: 10px; height: 42px"
+                    ><svg
+                      class="ok"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      style="flex: none"
+                    >
+                      <path d="M3 8.6 6.4 12 13 4.6"></path></svg
+                    >count is 2</span
+                  ><span class="r lb" style="gap: 10px; height: 42px"
+                    ><svg
+                      class="ok"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      style="flex: none"
+                    >
+                      <path d="M3 8.6 6.4 12 13 4.6"></path></svg
+                    >harness.add(2)</span
+                  ><span class="r lb" style="gap: 10px; height: 42px"
+                    ><svg
+                      class="ok"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      style="flex: none"
+                    >
+                      <path d="M3 8.6 6.4 12 13 4.6"></path></svg
+                    >count is 4</span
+                  >
+                </div>
+              </div>
+              <div style="padding: 18px 20px">
+                <h4>Accessibility</h4>
+                <p
+                  class="r ok"
+                  style="gap: 9px; margin: 12px 0 0; font-weight: 600; font-size: 16px"
+                >
+                  <svg
+                    class="ok"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <path d="M3 8.6 6.4 12 13 4.6"></path></svg
+                  >0 problems
+                </p>
+                <p class="s" style="margin: 8px 0 0; line-height: 1.55">axe ran on this story.</p>
+                <h4 style="padding-top: 20px">Actions</h4>
+                <pre class="s" style="padding-top: 8px">onChange  count is 4</pre>
               </div>
             </div>
           </div>
-          <figcaption>
-            A drawing of the workshop with one story open. The
-            <a href="guide/">live demo</a> is the real one.
-          </figcaption>
-        </figure>
+          <span class="tg tl_" style="top: 193px; height: 24px">a story</span
+          ><span class="wire" style="left: 192px; top: 205px; width: 17px"></span
+          ><span class="pin" style="left: 205px; top: 201px"></span
+          ><span class="tg tl_" style="top: 338px; height: 24px"><code>createStoryProps</code></span
+          ><span class="wire" style="left: 192px; top: 350px; width: 230px"></span
+          ><span class="pin" style="left: 418px; top: 346px"></span
+          ><span class="tg tr_" style="top: 15px; height: 24px">light and dark</span
+          ><span class="wire" style="left: 1228px; top: 27px; width: 20px"></span
+          ><span class="pin" style="left: 1224px; top: 23px"></span
+          ><span class="tg tr_" style="top: 178px; height: 24px">your component</span
+          ><span class="wire" style="left: 990px; top: 190px; width: 258px"></span
+          ><span class="pin" style="left: 986px; top: 186px"></span
+          ><span class="tg tr_" style="top: 380px; height: 24px">axe</span
+          ><span class="wire" style="left: 1102px; top: 392px; width: 146px"></span
+          ><span class="pin" style="left: 1098px; top: 388px"></span
+          ><span class="tg tr_" style="top: 518px; height: 24px"><code>play()</code></span
+          ><span class="wire" style="left: 970px; top: 530px; width: 278px"></span
+          ><span class="pin" style="left: 966px; top: 526px"></span>
+        </div>
       </div>
-    </header>
 
-    <main class="container">
-      <section id="why">
-        <p class="eyebrow">Why</p>
-        <h2>
-          A story is a <code>.gts</code> file<a
-            class="section-link"
-            href="#why"
-            aria-label="Link to “A story is a .gts file”"
-            >#</a
-          >
-        </h2>
-        <pre><code class="language-typescript">import { createStoryActions, createStoryProps } from '@jig-ts/ember'
-import Counter from 'my-app/components/counter'
-import { CounterHarness } from 'my-app/components/counter.harness'
+      <main id="main">
+        <section id="why" class="px scn">
+          <div class="side">
+            <div>
+              <h2>
+                A story is a <code>.gts</code> file<a
+                  class="section-link"
+                  href="#why"
+                  aria-label="Link to “A story is a .gts file”"
+                  >#</a
+                >
+              </h2>
+              <p class="sub">The same stories run as QUnit tests and as screenshots.</p>
+            </div>
+            <div class="win">
+              <pre
+                class="cb"
+              ><i class="k">import</i> { createStoryActions, createStoryProps } <i class="k">from</i> <i class="t">'@jig-ts/ember'</i>
+<i class="k">import</i> Counter <i class="k">from</i> <i class="t">'my-app/components/counter'</i>
+<i class="k">import</i> { CounterHarness } <i class="k">from</i> <i class="t">'my-app/components/counter.harness'</i>
 
-export const story = {
-  name: 'UI/Counter/Adds twice',
+<i class="k">export</i> <i class="k">const</i> story = {
+  name: <i class="t">'UI/Counter/Adds twice'</i>,
   harness: CounterHarness,
   props: createStoryProps({
-    step: { type: 'number', label: 'Step', defaultValue: 2, min: 1, max: 10 },
+    step: { <i class="k">type</i>: <i class="t">'number'</i>, label: <i class="t">'Step'</i>, defaultValue: <i class="n">2</i>, min: <i class="n">1</i>, max: <i class="n">10</i> },
   }),
   actions: createStoryActions({
-    onChange: (count: number) =&gt; `count is ${count}`,
+    onChange: (count: number) =&gt; <i class="t">`count is ${count}`</i>,
   }),
-  play: async ({ harness }) =&gt; {
-    await harness.add(2)
+  play: <i class="k">async</i> ({ harness }) =&gt; {
+    <i class="k">await</i> harness.add(<i class="n">2</i>)
   },
 }
 
-export const template = &lt;template&gt;
-  &lt;Counter @step={{story.props.step}} @onChange={{story.actions.onChange}} /&gt;
-&lt;/template&gt;</code></pre>
-        <div class="cards">
-          <article>
-            <h3>Only Ember</h3>
+<i class="k">export</i> <i class="k">const</i> template = <i class="f">&lt;template</i>&gt;
+  <i class="f">&lt;Counter</i> <i class="f">@step</i>={{story.props.step}} <i class="f">@onChange</i>={{story.actions.onChange}} /&gt;
+<i class="f">&lt;/template</i>&gt;</pre>
+            </div>
+          </div>
+          <div class="win">
+            <div class="pn p3">
+              <div>
+                <h3>Only Ember</h3>
+                <p>
+                  Stories are <code>&lt;template&gt;</code> tags with your own imports. Your app's
+                  own Embroider build compiles them. Jig needs no renderer adapter, no second build
+                  and no webpack.
+                </p>
+              </div>
+              <div>
+                <h3>Your app, without its pages</h3>
+                <p>
+                  The canvas runs your app's services, components and styles in an iframe, without
+                  its routes. You can mock a service for one story. Jig blocks every request that
+                  you did not mock.
+                </p>
+              </div>
+              <div>
+                <h3>Typed controls</h3>
+                <p>
+                  <code>createStoryProps</code> declares each control and its type. The Controls
+                  panel is a
+                  <a href="https://ember-workbench.dev/ember-formwright/">Formwright</a> form. Every
+                  change is in the URL, so a link opens the same state.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="panels" class="px scn">
+          <h2>
+            Panels for controls, actions, accessibility and docs<a
+              class="section-link"
+              href="#panels"
+              aria-label="Link to “Panels for controls, actions, accessibility and docs”"
+              >#</a
+            >
+          </h2>
+          <div class="win">
+            <div class="pn p2">
+              <div>
+                <h3>Controls and Actions</h3>
+                <p>
+                  When you change an arg, the story updates in place. The component keeps its state.
+                  Each action call goes to the log.
+                </p>
+              </div>
+              <div>
+                <h3>Interactions</h3>
+                <p>
+                  Each harness call of a play function is a step, with its status. One click runs
+                  the play function again.
+                </p>
+              </div>
+              <div>
+                <h3>Accessibility</h3>
+                <p>
+                  axe-core checks the story when it is ready and after each change. When you point
+                  at a problem, Jig marks the element in the canvas.
+                </p>
+              </div>
+              <div>
+                <h3>Docs and Source</h3>
+                <p>
+                  Each folder gets a docs page with its stories, controls and source. A
+                  <code>.docs.md</code> file adds prose.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="after">
             <p>
-              Stories are <code>&lt;template&gt;</code> tags with your own imports. Your app's own
-              Embroider build compiles them. Jig needs no renderer adapter, no second build and no
-              webpack.
+              The toolbar sets the canvas size, the app theme, the background and a grid. The shell
+              has light and dark themes, your brand colours and translatable strings.
+              <a href="guide/">Open the live demo →</a>
             </p>
-          </article>
-          <article>
-            <h3>Your app, without its pages</h3>
-            <p>
-              The canvas runs your app's services, components and styles in an iframe, without its
-              routes. You can mock a service for one story. Jig blocks every request that you did
-              not mock.
-            </p>
-          </article>
-          <article>
-            <h3>Typed controls</h3>
-            <p>
-              <code>createStoryProps</code> declares each control and its type. The Controls panel
-              is a <a href="https://ember-workbench.dev/ember-formwright/">Formwright</a> form.
-              Every change is in the URL, so a link opens the same state.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="panels">
-        <p class="eyebrow">Panels</p>
-        <h2>
-          Panels for controls, actions, accessibility and docs<a
-            class="section-link"
-            href="#panels"
-            aria-label="Link to “Panels for controls, actions, accessibility and docs”"
-            >#</a
-          >
-        </h2>
-        <div class="cards">
-          <article>
-            <h3>Controls and Actions</h3>
-            <p>
-              When you change an arg, the story updates in place. The component keeps its state.
-              Each action call goes to the log.
-            </p>
-          </article>
-          <article>
-            <h3>Interactions</h3>
-            <p>
-              Each harness call of a play function is a step, with its status. One click runs the
-              play function again.
-            </p>
-          </article>
-          <article>
-            <h3>Accessibility</h3>
-            <p>
-              axe-core checks the story when it is ready and after each change. When you point at a
-              problem, Jig marks the element in the canvas.
-            </p>
-          </article>
-          <article>
-            <h3>Docs and Source</h3>
-            <p>
-              Each folder gets a docs page with its stories, controls and source. A
-              <code>.docs.md</code> file adds prose.
-            </p>
-          </article>
-        </div>
-        <p>
-          The toolbar sets the canvas size, the app theme, the background and a grid. The shell has
-          light and dark themes, your brand colours and translatable strings.
-          <a href="guide/">Open the live demo →</a>
-        </p>
-      </section>
-
-      <section id="testing">
-        <p class="eyebrow">Testing</p>
-        <h2>
-          Stories run as QUnit tests<a
-            class="section-link"
-            href="#testing"
-            aria-label="Link to “Stories run as QUnit tests”"
-            >#</a
-          >
-        </h2>
-        <pre><code class="language-typescript">// tests/stories-test.ts: one QUnit test for each story
-import { jigStoryTests } from '@jig-ts/test'
-import { harnessed } from '@jig-ts/harnessed'
+          </div>
+        </section>
+        <section id="testing" class="px scn">
+          <div class="side flip">
+            <div>
+              <h2>
+                Stories run as QUnit tests<a
+                  class="section-link"
+                  href="#testing"
+                  aria-label="Link to “Stories run as QUnit tests”"
+                  >#</a
+                >
+              </h2>
+              <p class="sub">
+                A story test fails when the story throws or when a play step fails. The test also
+                fails when the story sends a request with no mock.
+              </p>
+            </div>
+            <div class="win">
+              <pre
+                class="cb"
+              ><i class="c">// tests/stories-test.ts: one QUnit test for each story</i>
+<i class="k">import</i> { jigStoryTests } <i class="k">from</i> <i class="t">'@jig-ts/test'</i>
+<i class="k">import</i> { harnessed } <i class="k">from</i> <i class="t">'@jig-ts/harnessed'</i>
 
 jigStoryTests({
-  stories: import.meta.glob('../app/**/*.story.gts', { eager: true }),
+  stories: <i class="k">import</i>.meta.glob(<i class="t">'../app/**/*.story.gts'</i>, { eager: true }),
   plugins: [harnessed()],
   block: [/^\/api\//],
-})</code></pre>
-        <p>
-          A story test fails when the story throws or when a play step fails. The test also fails
-          when the story sends a request with no mock. A harness with
-          <code>static states</code> gives the Controls panel a "Harness state" control.
-          <code>jig-snapshot dist-jig</code> compares a screenshot of each story with its baseline.
-          <code>JigHarness</code> drives Jig itself, for tests of the workshop.
-        </p>
-      </section>
-
-      <section id="examples">
-        <p class="eyebrow">Examples</p>
-        <h2>
-          Stories for eight Workbench libraries<a
-            class="section-link"
-            href="#examples"
-            aria-label="Link to “Stories for eight Workbench libraries”"
-            >#</a
-          >
-        </h2>
-        <div class="cards">
-          <article>
-            <h3>
-              <a href="https://ember-workbench.dev/ember-joinery/stories/">Joinery stories</a>
-            </h3>
-            <p>
-              A story for each <a href="https://ember-workbench.dev/ember-joinery/">Joinery</a>
-              component and add-on. These include dialogs, menus, the data table, charts, the
-              calendar and the rich text editor.
-            </p>
-          </article>
-          <article>
-            <h3>
-              <a href="https://ember-workbench.dev/ember-formwright/stories/">Formwright stories</a>
-            </h3>
-            <p>
-              A story for each
-              <a href="https://ember-workbench.dev/ember-formwright/">Formwright</a>
-              component, control and add-on, each one in a real form.
-            </p>
-          </article>
-          <article>
-            <h3>
-              <a href="https://ember-workbench.dev/ember-lattice/stories/">Lattice stories</a>
-            </h3>
-            <p>
-              A story for each
-              <a href="https://ember-workbench.dev/ember-lattice/">Lattice</a> surface: lists,
-              feeds, tables, boards and sheets.
-            </p>
-          </article>
-          <article>
-            <h3><a href="https://ember-workbench.dev/meridian/stories/">Meridian stories</a></h3>
-            <p>
-              A story for each
-              <a href="https://ember-workbench.dev/meridian/">Meridian</a> component and provider
-              adapter, with live data. These include maps, place search, directions, draw tools and
-              hexagon clusters.
-            </p>
-          </article>
-          <article>
-            <h3>
-              <a href="https://ember-workbench.dev/ember-marquetry/stories/">Marquetry stories</a>
-            </h3>
-            <p>
-              A story for each
-              <a href="https://ember-workbench.dev/ember-marquetry/">Marquetry</a> component: the
-              catalog parts, <code>Render</code>, <code>Chat</code> and the inspector.
-            </p>
-          </article>
-          <article>
-            <h3><a href="https://ember-workbench.dev/benchdog/stories/">Benchdog stories</a></h3>
-            <p>
-              The <a href="https://ember-workbench.dev/benchdog/">Benchdog</a> <code>Flag</code> and
-              <code>Toolbar</code> components.
-            </p>
-          </article>
-          <article>
-            <h3>
-              <a href="https://ember-workbench.dev/switchyard/stories/">Switchyard stories</a>
-            </h3>
-            <p>
-              The <a href="https://ember-workbench.dev/switchyard/">Switchyard</a> announcer and
-              debug components.
-            </p>
-          </article>
-          <article>
-            <h3><a href="https://ember-workbench.dev/scribe/stories/">Scribe stories</a></h3>
-            <p>
-              The <code>Search</code> component and the command palette of
-              <a href="https://ember-workbench.dev/scribe/">Scribe</a>.
-            </p>
-          </article>
-          <article>
-            <h3><a href="https://joegaudet.com/foreman/stories/">Foreman stories</a></h3>
-            <p>
-              A story for each <a href="https://joegaudet.com/foreman/">Foreman</a> component: the
-              chat, the composer, tool calls and approvals, the launchers, the speech indicator and
-              the inspector.
-            </p>
-          </article>
-        </div>
-        <p>
-          Each library keeps its stories next to its own test app. The library builds them with
-          <code>JIG_BUILD=1 vite build</code>, as your app would.
-        </p>
-      </section>
-
-      <section id="storybook">
-        <p class="eyebrow">vs Storybook</p>
-        <h2>
-          For an Ember app on Vite<a
-            class="section-link"
-            href="#storybook"
-            aria-label="Link to “For an Ember app on Vite”"
-            >#</a
-          >
-        </h2>
-        <table class="compare">
-          <thead>
-            <tr>
-              <th scope="col"></th>
-              <th scope="col">Jig</th>
-              <th scope="col">Storybook</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Build</th>
-              <td>Your app's Vite build, one plugin</td>
-              <td>Its own builder and config</td>
-            </tr>
-            <tr>
-              <th scope="row">Story format</th>
-              <td><code>.story.gts</code> with <code>&lt;template&gt;</code></td>
-              <td>CSF, with an Ember renderer adapter</td>
-            </tr>
-            <tr>
-              <th scope="row">Your services and DI</th>
-              <td>The real app container</td>
-              <td>An owner that you supply</td>
-            </tr>
-            <tr>
-              <th scope="row">Arg change</th>
-              <td>Updates in place</td>
-              <td>Remounts the component</td>
-            </tr>
-            <tr>
-              <th scope="row">Play functions</th>
-              <td>harnessed harnesses, one step per call</td>
-              <td>Testing Library, or harnessed's adapter</td>
-            </tr>
-            <tr>
-              <th scope="row">Stories as tests</th>
-              <td>In your QUnit run</td>
-              <td>Vitest or the test runner</td>
-            </tr>
-            <tr>
-              <th scope="row">Addons</th>
-              <td>The built-in panels</td>
-              <td>A large ecosystem</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>
-          Storybook is the right choice for many frameworks in one place, and for its addons. Jig is
-          for an Ember team that wants the workshop to be part of the app.
-        </p>
-      </section>
-
-      <section id="packages">
-        <p class="eyebrow">Packages</p>
-        <h2>
-          Packages<a class="section-link" href="#packages" aria-label="Link to “Packages”">#</a>
-        </h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Package</th>
-              <th>For</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>@jig-ts/ember</code></td>
-              <td>The shell, the canvas, story helpers, docs pages</td>
-            </tr>
-            <tr>
-              <td><code>@jig-ts/vite</code></td>
-              <td>The Jig page on the dev server, the static build, story sources</td>
-            </tr>
-            <tr>
-              <td><code>@jig-ts/core</code></td>
-              <td>Controls, the registry, the shell and canvas machines (Switchyard)</td>
-            </tr>
-            <tr>
-              <td><code>@jig-ts/harnessed</code></td>
-              <td>Play functions through harnesses, harness states, shell harnesses</td>
-            </tr>
-            <tr>
-              <td><code>@jig-ts/test</code></td>
-              <td>One QUnit test for each story</td>
-            </tr>
-            <tr>
-              <td><code>@jig-ts/snapshot</code></td>
-              <td><code>jig-snapshot</code>: screenshots compared with baselines</td>
-            </tr>
-            <tr>
-              <td><code>@jig-ts/showcase</code></td>
-              <td><code>&lt;jig-showcase&gt;</code>: a story that plays itself, in any page</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </main>
-
+})</pre>
+            </div>
+          </div>
+          <div class="win">
+            <div class="pn p3">
+              <div>
+                <h3>Harness states</h3>
+                <p>
+                  A harness with <code>static states</code> gives the Controls panel a "Harness
+                  state" control.
+                </p>
+              </div>
+              <div>
+                <h3>Screenshots</h3>
+                <p>
+                  <code>jig-snapshot dist-jig</code> compares a screenshot of each story with its
+                  baseline.
+                </p>
+              </div>
+              <div>
+                <h3>Tests of the workshop</h3>
+                <p><code>JigHarness</code> drives Jig itself, for tests of the workshop.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="install" class="px scn">
+          <div class="side">
+            <div>
+              <h2>
+                Add Jig to your app<a
+                  class="section-link"
+                  href="#install"
+                  aria-label="Link to “Add Jig to your app”"
+                  >#</a
+                >
+              </h2>
+              <p class="sub">
+                Jig needs only Embroider and Vite. Run the commands in the folder of your app. The
+                <a href="guide/install/">guide</a> tells what they add.
+              </p>
+            </div>
+            <div class="win">
+              <pre class="cb"><i class="f">npx</i> <i class="t">@jig-ts/cli init</i>
+<i class="f">pnpm</i> <i class="t">install</i>
+<i class="f">pnpm</i> <i class="t">jig</i>  <i class="c"># the dev server, at /jig/</i></pre>
+            </div>
+          </div>
+        </section>
+        <section id="examples" class="px scn">
+          <h2>
+            Stories for nine Workbench tools<a
+              class="section-link"
+              href="#examples"
+              aria-label="Link to “Stories for nine Workbench tools”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            Each library keeps its stories next to its own test app. The library builds them with
+            <code>JIG_BUILD=1 vite build</code>, as your app would.
+          </p>
+          <div class="g4">
+            <div>
+              <h3>
+                <a href="https://ember-workbench.dev/ember-joinery/stories/">Joinery stories</a>
+              </h3>
+              <p>
+                A story for each <a href="https://ember-workbench.dev/ember-joinery/">Joinery</a>
+                component and add-on. These include dialogs, menus, the data table, charts, the
+                calendar and the rich text editor.
+              </p>
+            </div>
+            <div>
+              <h3>
+                <a href="https://ember-workbench.dev/ember-formwright/stories/"
+                  >Formwright stories</a
+                >
+              </h3>
+              <p>
+                A story for each
+                <a href="https://ember-workbench.dev/ember-formwright/">Formwright</a>
+                component, control and add-on, each one in a real form.
+              </p>
+            </div>
+            <div>
+              <h3>
+                <a href="https://ember-workbench.dev/ember-lattice/stories/">Lattice stories</a>
+              </h3>
+              <p>
+                A story for each
+                <a href="https://ember-workbench.dev/ember-lattice/">Lattice</a> surface: lists,
+                feeds, tables, boards and sheets.
+              </p>
+            </div>
+            <div>
+              <h3><a href="https://ember-workbench.dev/meridian/stories/">Meridian stories</a></h3>
+              <p>
+                A story for each
+                <a href="https://ember-workbench.dev/meridian/">Meridian</a> component and provider
+                adapter, with live data. These include maps, place search, directions, draw tools
+                and hexagon clusters.
+              </p>
+            </div>
+            <div>
+              <h3>
+                <a href="https://ember-workbench.dev/ember-marquetry/stories/">Marquetry stories</a>
+              </h3>
+              <p>
+                A story for each
+                <a href="https://ember-workbench.dev/ember-marquetry/">Marquetry</a> component: the
+                catalog parts, <code>Render</code>, <code>Chat</code> and the inspector.
+              </p>
+            </div>
+            <div>
+              <h3><a href="https://ember-workbench.dev/benchdog/stories/">Benchdog stories</a></h3>
+              <p>
+                The <a href="https://ember-workbench.dev/benchdog/">Benchdog</a>
+                <code>Flag</code> and <code>Toolbar</code> components.
+              </p>
+            </div>
+            <div>
+              <h3>
+                <a href="https://ember-workbench.dev/switchyard/stories/">Switchyard stories</a>
+              </h3>
+              <p>
+                The <a href="https://ember-workbench.dev/switchyard/">Switchyard</a> announcer and
+                debug components.
+              </p>
+            </div>
+            <div>
+              <h3><a href="https://ember-workbench.dev/scribe/stories/">Scribe stories</a></h3>
+              <p>
+                The <code>Search</code> component and the command palette of
+                <a href="https://ember-workbench.dev/scribe/">Scribe</a>.
+              </p>
+            </div>
+            <div>
+              <h3><a href="https://ember-workbench.dev/foreman/stories/">Foreman stories</a></h3>
+              <p>
+                A story for each
+                <a href="https://ember-workbench.dev/foreman/">Foreman</a> component: the chat, the
+                composer, tool calls and approvals, the launchers, the speech indicator and the
+                inspector.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="storybook" class="px scn">
+          <h2>
+            For an Ember app on Vite<a
+              class="section-link"
+              href="#storybook"
+              aria-label="Link to “For an Ember app on Vite”"
+              >#</a
+            >
+          </h2>
+          <p class="sub">
+            Storybook is the right choice for many frameworks in one place, and for its addons. Jig
+            is for an Ember team that wants the workshop to be part of the app.
+          </p>
+          <div class="tbl gap" tabindex="0" role="region" aria-label="Jig and Storybook">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="sr">Feature</span></th>
+                  <th scope="col">Jig</th>
+                  <th scope="col">Storybook</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Build</th>
+                  <td>Your app's Vite build, one plugin</td>
+                  <td>Its own builder and config</td>
+                </tr>
+                <tr>
+                  <th scope="row">Story format</th>
+                  <td><code>.story.gts</code> with <code>&lt;template&gt;</code></td>
+                  <td>CSF, with an Ember renderer adapter</td>
+                </tr>
+                <tr>
+                  <th scope="row">Your services and DI</th>
+                  <td>The real app container</td>
+                  <td>An owner that you supply</td>
+                </tr>
+                <tr>
+                  <th scope="row">Arg change</th>
+                  <td>Updates in place</td>
+                  <td>Remounts the component</td>
+                </tr>
+                <tr>
+                  <th scope="row">Play functions</th>
+                  <td>harnessed harnesses, one step per call</td>
+                  <td>Testing Library, or harnessed's adapter</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stories as tests</th>
+                  <td>In your QUnit run</td>
+                  <td>Vitest or the test runner</td>
+                </tr>
+                <tr>
+                  <th scope="row">Addons</th>
+                  <td>The built-in panels</td>
+                  <td>A large ecosystem</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="packages" class="px scn">
+          <h2>
+            Packages<a class="section-link" href="#packages" aria-label="Link to “Packages”">#</a>
+          </h2>
+          <div class="tbl gap" tabindex="0" role="region" aria-label="The packages">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>@jig-ts/ember</code></th>
+                  <td>The shell, the canvas, story helpers, docs pages</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@jig-ts/vite</code></th>
+                  <td>The Jig page on the dev server, the static build, story sources</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@jig-ts/core</code></th>
+                  <td>Controls, the registry, the shell and canvas machines (Switchyard)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@jig-ts/harnessed</code></th>
+                  <td>Play functions through harnesses, harness states, shell harnesses</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@jig-ts/test</code></th>
+                  <td>One QUnit test for each story</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@jig-ts/snapshot</code></th>
+                  <td><code>jig-snapshot</code>: screenshots compared with baselines</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@jig-ts/showcase</code></th>
+                  <td><code>&lt;jig-showcase&gt;</code>: a story that plays itself, in any page</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="related" class="px scn">
+          <h2>
+            Works well with<a
+              class="section-link"
+              href="#related"
+              aria-label="Link to “Works well with”"
+              >#</a
+            >
+          </h2>
+          <div class="win">
+            <ul class="pn p4 rel">
+              <li>
+                <a href="https://ember-workbench.dev/harnessed/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/harnessed.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Harnessed</h3>
+                    <p>Test harnesses for components and pages</p>
+                  </div></a
+                >
+              </li>
+              <li>
+                <a href="https://ember-workbench.dev/joinery/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/ember-joinery.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Joinery</h3>
+                    <p>shadcn/ui components for Ember</p>
+                  </div></a
+                >
+              </li>
+              <li>
+                <a href="https://ember-workbench.dev/switchyard/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/switchyard.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Switchyard</h3>
+                    <p>Statecharts, written as classes</p>
+                  </div></a
+                >
+              </li>
+              <li>
+                <a href="https://ember-workbench.dev/scribe/"
+                  ><img
+                    src="https://ember-workbench.dev/images/logos/scribe.svg"
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  <div>
+                    <h3>Scribe</h3>
+                    <p>Search and a command palette</p>
+                  </div></a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
     <!-- workbench-footer: written by scripts/workbench-footer/footer.mjs; do not edit -->
     <!-- prettier-ignore -->
     <footer class="wb-footer">
 <div class="wb-inner">
 <div class="wb-row">
-<p class="wb-brand"><a class="wb-name" href="./"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="24" height="24">Jig</a> <span>MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://ember-workbench.dev/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></span></p>
+<a class="wb-name" href="./"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="30" height="30">Jig</a>
 <ul class="wb-links">
+<li><a href="guide/install/">Guide</a></li>
 <li><a href="guide/">Live demo</a></li>
 <li><a href="https://github.com/ember-workbench/jig">GitHub</a></li>
 <li><a href="https://github.com/ember-workbench/jig/blob/main/CONTRIBUTING.md">Contributing</a></li>
 </ul>
+<a class="wb-search" data-workbench-search="footer" href="https://ember-workbench.dev/?q=" aria-label="Search all the tools"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5 20 20"/></svg><span class="wb-search-label">Search</span><span class="wb-search-key" aria-hidden="true"></span></a>
 </div>
-<div class="wb-family">
-<a href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a>
 <div class="wb-kinds">
 <div class="wb-kind"><span>Libraries</span>
 <ul class="wb-tools" data-kind="library">
@@ -534,16 +872,20 @@ jigStoryTests({
 <li><a href="https://ember-workbench.dev/formwright/"><img src="https://ember-workbench.dev/images/logos/ember-formwright.svg" alt="" width="16" height="16">Formwright</a></li>
 <li><a href="https://ember-workbench.dev/lattice/"><img src="https://ember-workbench.dev/images/logos/ember-lattice.svg" alt="" width="16" height="16">Lattice</a></li>
 <li><a href="https://ember-workbench.dev/switchyard/"><img src="https://ember-workbench.dev/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
-<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/dovetail/"><img src="https://ember-workbench.dev/images/logos/dovetail.svg" alt="" width="16" height="16">Dovetail</a></li>
+<li><a href="https://ember-workbench.dev/ledger/"><img src="https://ember-workbench.dev/images/logos/ledger.svg" alt="" width="16" height="16">Ledger</a></li>
+<li><a href="https://ember-workbench.dev/inlay/"><img src="https://ember-workbench.dev/images/logos/inlay.svg" alt="" width="16" height="16">Inlay</a></li>
 <li><a href="https://ember-workbench.dev/real-enums/"><img src="https://ember-workbench.dev/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
 <li><a href="https://ember-workbench.dev/millwork/"><img src="https://ember-workbench.dev/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
+<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/veneer/"><img src="https://ember-workbench.dev/images/logos/veneer.svg" alt="" width="16" height="16">Veneer</a></li>
 <li><a href="https://ember-workbench.dev/marquetry/"><img src="https://ember-workbench.dev/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
 <li><a href="https://ember-workbench.dev/meridian/"><img src="https://ember-workbench.dev/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
 <li><a href="https://ember-workbench.dev/spline/"><img src="https://ember-workbench.dev/images/logos/spline.svg" alt="" width="16" height="16">Spline</a></li>
 <li><a href="https://ember-workbench.dev/scribe/"><img src="https://ember-workbench.dev/images/logos/scribe.svg" alt="" width="16" height="16">Scribe</a></li>
 <li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
+<li><a href="https://ember-workbench.dev/foreman/"><img src="https://ember-workbench.dev/images/logos/foreman.svg" alt="" width="16" height="16">Foreman</a></li>
+<li><a href="https://ember-workbench.dev/biscuit/"><img src="https://ember-workbench.dev/images/logos/biscuit.svg" alt="" width="16" height="16">Biscuit</a></li>
 </ul>
 </div>
 <div class="wb-kind"><span>Apps</span>
@@ -556,16 +898,22 @@ jigStoryTests({
 <div class="wb-kind"><span>Tooling</span>
 <ul class="wb-tools" data-kind="tooling">
 <li><a href="https://ember-workbench.dev/jig/" aria-current="page"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
+<li><a href="https://ember-workbench.dev/till/"><img src="https://ember-workbench.dev/images/logos/till.svg" alt="" width="16" height="16">Till</a></li>
+<li><a href="https://ember-workbench.dev/railyard/"><img src="https://ember-workbench.dev/images/logos/railyard.svg" alt="" width="16" height="16">Railyard</a></li>
 <li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
 </ul>
 </div>
 </div>
+<div class="wb-end">
+<p class="wb-brand">MIT © <a class="wb-holder" href="https://joegaudet.com/"><img src="https://ember-workbench.dev/images/joe.webp" alt="" width="22" height="22">Joe Gaudet</a></p>
+<p class="wb-family"><a href="https://ember-workbench.dev/"><img src="https://ember-workbench.dev/images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a></p>
+<ul class="wb-links">
+<li><a href="https://ember-workbench.dev/status/">Status</a></li>
+<li><a href="https://ember-workbench.dev/knowledge-base/">Knowledge base</a></li>
+</ul>
 </div>
 </div>
 </footer>
     <!-- /workbench-footer -->
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
   </body>
 </html>

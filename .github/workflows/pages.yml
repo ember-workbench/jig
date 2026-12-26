@@ -1,8 +1,8 @@
 name: pages
 
 # Publishes docs/site to GitHub Pages at ember-workbench.dev/jig/, with the guide built into guide/:
-# a Jig static build of test-app's stories, and the skillsaw knowledge base as one bundle in
-# docs/ (`skillsaw publish tree`).
+# a Jig static build of test-app's stories, with the guide as static pages below it. The skillsaw
+# knowledge base is one bundle in docs/ (`skillsaw publish tree`).
 # release.yml dispatches this after a release.
 on:
   push:
@@ -16,6 +16,9 @@ on:
       - 'packages/*/src/**'
       - 'test-app/**'
       - 'scripts/scribe-palette/**'
+      - 'scripts/guide-site.mjs'
+      - 'scripts/workbench-footer/**'
+      - 'workbench-footer.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 

@@ -10,16 +10,16 @@ import { buildIndex } from './build-index.mjs'
 export const SITE = join(dirname(fileURLToPath(import.meta.url)), '../..', 'docs/site')
 
 /**
- * The folders that are not hand-written pages: the vendored bundle, and the app builds (the
- * guide is the Jig static build of the stories, and it has no HTML text to index).
+ * The files with no HTML text to index: the vendored bundle, and the app builds. The workshop is
+ * guide/index.html, and the static guide pages (scripts/guide-site.mjs) are in folders below it.
  */
-const SKIP = ['vendor/', 'guide/', 'demo/']
+const SKIP = [/^vendor\//, /^demo\//, /^guide\/(?![^/]+\/index\.html$)/]
 
 /** Each HTML page of the site. The URL of `guide/index.html` is `guide/`, as the links are. */
 export function pagesOf(root = SITE) {
   return readdirSync(root, { recursive: true })
     .map(file => file.split(sep).join('/'))
-    .filter(file => file.endsWith('.html') && !SKIP.some(folder => file.startsWith(folder)))
+    .filter(file => file.endsWith('.html') && !SKIP.some(path => path.test(file)))
     .sort()
     .map(file => ({
       url: file.replace(/(^|\/)index\.html$/, '$1') || './',

@@ -1,9 +1,18 @@
 {
   "slug": "jig",
+  "header": true,
   "links": [
+    ["Guide", "guide/install/"],
     ["Live demo", "guide/"],
     ["GitHub", "https://github.com/ember-workbench/jig"],
     ["Contributing", "https://github.com/ember-workbench/jig/blob/main/CONTRIBUTING.md"]
   ],
-  "targets": [{ "type": "html", "root": "docs/site", "pages": ["index.html"] }]
+  "targets": [
+    {
+      "type": "html",
+      "root": "docs/site",
+      "pages": ["index.html"],
+      "guide": true
+    }
+  ]
 }

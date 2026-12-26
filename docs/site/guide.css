@@ -1,0 +1,222 @@
+/* The base of the static guide pages (scripts/guide-site.mjs): the layout, the text, the tables and
+   the code. workbench-guide.css loads after this file. It has the colours and sizes of the family. */
+:root {
+  /* The light blue of the Jig gem, for the links. */
+  --wb-tool: #7ec2e5;
+  /* The code colours, for the kinds of token that Shiki gives. */
+  --code-foreground: #ededee;
+  --code-token-keyword: #cf9bee;
+  --code-token-string: #7bcf9d;
+  --code-token-string-expression: #7bcf9d;
+  --code-token-function: #8fb7f0;
+  --code-token-constant: #e6b962;
+  --code-token-parameter: #e6b962;
+  --code-token-comment: #9da0a6;
+  --code-token-punctuation: #ededee;
+  --code-token-link: #8fb7f0;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.65 var(--g-font);
+}
+
+a {
+  color: var(--g-accent);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+  z-index: 50;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #ededee;
+  color: #1b1c1e;
+}
+
+.guide-layout {
+  display: grid;
+  margin: 0 auto;
+}
+
+.guide-main {
+  min-width: 0;
+}
+
+.guide-sidebar {
+  position: sticky;
+  align-self: start;
+  overflow-y: auto;
+}
+
+.guide-sidebar summary {
+  display: none;
+}
+
+.guide-sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The box of a link starts 12px to the left of its text. The column scrolls, so it needs that
+   space inside. */
+.guide-layout > .guide-sidebar {
+  margin-left: -12px;
+}
+
+.guide-sidebar nav {
+  padding-left: 12px;
+}
+
+.guide-sidebar a {
+  display: block;
+  margin-right: 4px;
+  border-radius: 8px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.section-link {
+  margin-inline-start: 0.35em;
+  color: #a0a3a9;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+
+:is(h2, h3):hover > .section-link,
+.section-link:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .section-link {
+    opacity: 0.6;
+  }
+}
+
+.guide-prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.08);
+  font: 0.88em var(--g-mono);
+  overflow-wrap: anywhere;
+}
+
+.guide-prose pre {
+  margin: 20px 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: var(--g-code-bg);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  font: 13px/1.72 var(--g-mono);
+  tab-size: 2;
+}
+
+.guide-prose pre code {
+  font: inherit;
+}
+
+/* A wide table scrolls inside its box, so the page does not scroll sideways on a phone. */
+.table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.table-wrap :is(th, td) {
+  padding: 11px 16px 11px 0;
+  border-bottom: 1px solid var(--g-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* A name in a table stays in one piece. The table scrolls when it needs more room. */
+.guide-prose .table-wrap td:first-child code {
+  white-space: nowrap;
+}
+
+.guide-prose .guide-demo {
+  margin-top: 48px;
+}
+
+.guide-around {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 720px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--g-border);
+}
+
+.guide-around a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.guide-around a:hover {
+  text-decoration: underline;
+}
+
+.guide-around a[rel='next'] {
+  margin-left: auto;
+  text-align: right;
+}
+
+.guide-around span {
+  display: block;
+  color: var(--g-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@media (max-width: 860px) {
+  .guide-layout > .guide-sidebar {
+    position: static;
+    margin: 0;
+  }
+
+  .guide-sidebar summary {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #2b2c30;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .guide-sidebar nav {
+    padding-top: 20px;
+  }
+
+  .table-wrap table {
+    min-width: 520px;
+  }
+}
