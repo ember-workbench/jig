@@ -581,10 +581,9 @@ test('the landing page shows a drawing of the workshop, and its button opens the
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(siteUrl)
-    const art = page.locator('.hero-band figure.hero-art')
-    await art.getByText('Adds twice').waitFor()
-    await art.getByRole('link', { name: 'live demo' }).waitFor()
-    await page.getByRole('link', { name: 'Open the live demo' }).click()
+    const art = page.locator('.stage[role="img"]')
+    await art.getByText('Adds twice', { exact: true }).waitFor()
+    await page.locator('header.top').getByRole('link', { name: 'Open the live demo' }).click()
     await page.locator('[data-jig-shell]').waitFor()
     assert.deepEqual(errors, [])
     await page.close()
@@ -627,7 +626,7 @@ test('the guide opens on its first page, and lists its pages in order', async ()
   await page.close()
 })
 
-test('the landing page: Ctrl+K (⌘K) opens the Scribe palette, and a hit goes to its heading', async () => {
+test('the landing page: the header, the footer, / and Ctrl+K (⌘K) open the Scribe palette, and a hit goes to its heading', async () => {
   const site = resolve(import.meta.dirname, '../docs/site')
   const { indexOf } = await import('./scribe-palette/index.mjs')
   writeFileSync(resolve(site, 'search-index.json'), JSON.stringify(indexOf()))
@@ -636,9 +635,19 @@ test('the landing page: Ctrl+K (⌘K) opens the Scribe palette, and a hit goes t
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto(landing.url)
-  await page.getByRole('button', { name: 'Search' }).waitFor()
+  const search = page.getByRole('combobox', { name: 'Search the guide' })
+  for (const place of ['.wb-header', '.wb-footer']) {
+    await page.locator(`${place} .wb-search`).click()
+    await search.waitFor()
+    await page.keyboard.press('Escape')
+    await search.waitFor({ state: 'hidden' })
+  }
+  await page.keyboard.press('/')
+  await search.waitFor()
+  await page.keyboard.press('Escape')
+  await search.waitFor({ state: 'hidden' })
   await page.keyboard.press('ControlOrMeta+k')
-  await page.getByRole('combobox', { name: 'Search the guide' }).waitFor()
+  await search.waitFor()
   await page.keyboard.type('qunit')
   await page.getByRole('option', { name: /Stories run as QUnit tests/ }).click()
   await page.waitForURL(/#testing$/)

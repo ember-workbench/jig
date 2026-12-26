@@ -36,14 +36,21 @@ app's modules without its routes, plus the story. The two sides exchange only me
 ## The website
 
 `docs/site` is the landing page. `pnpm site:build` makes the guide (a Jig static build of
-`test-app`'s stories) in `docs/site/guide`. `pages.yml` deploys both to
+`test-app`'s stories) in `docs/site/guide`. It then runs `scripts/guide-site.mjs`, which writes
+each `*.docs.md` file of `test-app/app/guide` as a static page too, at `guide/<page>/`. The static
+pages have the shared Workbench header, footer and search. `pages.yml` deploys the site to
 https://ember-workbench.dev/jig/. It also writes the skillsaw knowledge base (`docs/prd/` and
 `docs/index.html`, see AGENTS.md, "Plans and decisions") as one bundle to `docs/` of the site, at
 https://ember-workbench.dev/jig/docs/index.html. An old page address opens the page in its viewer.
 
-The search in the header of the landing page is the Scribe command palette. The bundle is a copy
+The header, the footer and each `workbench-*.css` file come from the Ember Workbench kit in
+`scripts/workbench-footer/`. Do not edit them. Change `workbench-footer.json`, then run
+`node scripts/workbench-footer/footer.mjs`. `site.css` and `guide.css` have the rules of this site.
+
+The search opens the palette of the Workbench on ember-workbench.dev. In other places `site.js`
+opens the Scribe command palette of this site. The bundle is a copy
 in `docs/site/vendor/scribe-palette/`. `pages.yml` runs `node scripts/scribe-palette/index.mjs`,
-which writes `search-index.json` from the hand-written pages (not the guide build).
+which writes `search-index.json` from the landing page and the static guide pages.
 `scripts/scribe-palette/README.md` tells how to update the bundle.
 
 To preview it as Pages serves it:
