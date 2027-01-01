@@ -74,6 +74,8 @@ export default class StoryView extends Component<StoryViewSignature> {
       <pre
         role="alert"
         data-jig-error
+        {{! The canvas has the styles of the app only, and not jig.css: the message brings its own. }}
+        {{! eslint-disable-next-line ember/template-no-inline-styles }}
         style="margin: 1rem; padding: 1rem; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px;"
       >{{@runner.stage.error}}</pre>
     {{/if}}

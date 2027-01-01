@@ -59,7 +59,7 @@ module('Integration | checkA11y', function (hooks) {
     assert.deepEqual(violations.map(v => v.id), [])
   })
 
-  test('highlight marks the elements of a selector, and null removes the mark', async function (assert) {
+  test('highlight marks the elements of a selector, and null removes the mark', async function () {
     await render(<template><p data-testid="a">A</p><p data-testid="b">B</p></template>)
     const paragraphs = new ParagraphHarness(ember())
     const marks = () => paragraphs.map(paragraph => paragraph.isMarked())

@@ -46,7 +46,7 @@ module('Integration | JigHarness', function (hooks) {
 
   /** The shell, with a harness on it: the test below never touches the DOM itself. */
   async function open() {
-    controller = new ShellController(
+    const opened = new ShellController(
       registry,
       {
         App: Application,
@@ -57,13 +57,14 @@ module('Integration | JigHarness', function (hooks) {
       },
       builtInPlugins(),
     )
-    await render(<template><ShellView @jig={{controller}} /></template>)
+    controller = opened
+    await render(<template><ShellView @jig={{opened}} /></template>)
     await fromCanvas({ type: 'ready' })
     const env = dom({ user: userEvent.setup(), afterAction: () => settled() })
     return new JigHarness(env)
   }
 
-  test('it selects a story by its full name, and filters the sidebar', async function (assert) {
+  test('it selects a story by its full name, and filters the sidebar', async function () {
     const jig = await open()
     await jig.selectStory('App/Greeting/Signed in')
     await jig.selectedStory.should.equal('App/Greeting/Signed in')
@@ -87,7 +88,7 @@ module('Integration | JigHarness', function (hooks) {
     await jig.controls.shownValue('Label').should.equal('Save')
   })
 
-  test('it reads the actions log and the play steps', async function (assert) {
+  test('it reads the actions log and the play steps', async function () {
     const jig = await open()
     await jig.selectStory('UI/Counter/Adds twice')
     await jig.actions.entries.should.eql([])
@@ -102,7 +103,7 @@ module('Integration | JigHarness', function (hooks) {
     await jig.interactions.steps.should.eql(['passed: counter.add(2)'])
   })
 
-  test('it reports the phase and the error of a story', async function (assert) {
+  test('it reports the phase and the error of a story', async function () {
     const jig = await open()
     await jig.selectStory('UI/Button')
     await jig.storyError.should.be.null()
@@ -111,7 +112,7 @@ module('Integration | JigHarness', function (hooks) {
     await jig.storyError.should.include('boom')
   })
 
-  test('it reaches the story in the canvas iframe with the story harness', async function (assert) {
+  test('it reaches the story in the canvas iframe with the story harness', async function () {
     const jig = await open()
     // The fixture page loads after the render. A harness query that starts on the blank page
     // keeps that document, so the test waits for the load first: no harness reads it.

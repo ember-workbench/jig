@@ -218,6 +218,8 @@ const DocsStory: TOC<{ Args: DocsEntry }> = <template><section data-jig-docs-sto
 
 const DocsPage: TOC<{ Args: { group: string; prose: unknown; stories: DocsEntry[] } }> =
   <template>
+    {{! The canvas has the styles of the app only, and not jig.css: the page brings its own. }}
+    {{! eslint-disable-next-line ember/template-no-forbidden-elements }}
     <style>{{DOCS_CSS}}</style>
     <article class="jig-docs" data-jig-docs>
       <h1>{{lastSegment @group}}</h1>

@@ -63,4 +63,22 @@ module('Integration | machines', function (hooks) {
     assert.deepEqual(view?.configuration, ['green'])
     await new TrafficLightHarness(ember()).status.should.equal('The light is green.')
   })
+
+  test('a story that is shown again shows and drives its new machine', async function (assert) {
+    const { runner, latest, handle, reports } = await stage(this.owner)
+    await latest()
+    const light = new TrafficLightHarness(ember())
+    await light.next()
+    await light.status.should.equal('The light is green.')
+
+    reports.length = 0
+    runner.show('Examples/Machine')
+    await waitUntil(() => reports.some(r => r.type === 'phase' && r.phase === 'ready'))
+    await settled()
+    await light.status.should.equal('The light is red.')
+    handle({ type: 'machine:send', machine: 'light', event: 'next' })
+    await settled()
+    assert.deepEqual((await latest())[0]?.configuration, ['green'])
+    await light.status.should.equal('The light is green.')
+  })
 })

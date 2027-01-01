@@ -1,5 +1,17 @@
 import js from '@eslint/js'
+import emberTemplates from 'eslint-plugin-ember/configs/template-lint-migration'
+import ember from 'eslint-plugin-ember/recommended'
+import globals from 'globals'
 import tseslint from 'typescript-eslint'
+
+// The code that runs in Ember: the addon and the test app.
+const emberFolders = ['packages/ember/src', 'test-app']
+/** Gives `configs` to the files of the Ember folders with one of the extensions. */
+const inEmber = (extensions, configs) =>
+  [configs].flat().map(config => ({
+    ...config,
+    files: emberFolders.map(folder => `${folder}/**/*.${extensions}`),
+  }))
 
 export default tseslint.config(
   {
@@ -81,5 +93,23 @@ export default tseslint.config(
         getComputedStyle: 'readonly',
       },
     },
+  },
+  ...inEmber('{ts,gts}', ember.configs.base),
+  ...inEmber('gts', ember.configs.gts),
+  // The rules of ember-template-lint, as rules of eslint-plugin-ember.
+  ...inEmber('gts', emberTemplates),
+  ...inEmber('gts', {
+    languageOptions: {
+      // These rules use no type information.
+      parser: ember.parser,
+      parserOptions: { projectService: false, project: null },
+      globals: globals.browser,
+    },
+  }),
+  {
+    // The story shows an image with no alt text on purpose: the Accessibility panel lists it. The
+    // Source panel shows the file to readers, so the exception is here and not in the file.
+    files: ['test-app/app/stories/a11y-problem.story.gts'],
+    rules: { 'ember/template-require-valid-alt-text': 'off' },
   },
 )
