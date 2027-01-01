@@ -46,6 +46,10 @@ export function installNetworkGuard({ block, onBlocked }: NetworkGuardOptions): 
   if (NativeXHR) {
     globalThis.XMLHttpRequest = class GuardedXMLHttpRequest extends NativeXHR {
       #blocked = false
+      #failed = false
+      override get readyState(): number {
+        return this.#failed ? 4 : super.readyState
+      }
       override open(
         method: string,
         url: string | URL,
@@ -54,12 +58,19 @@ export function installNetworkGuard({ block, onBlocked }: NetworkGuardOptions): 
         password?: string | null,
       ): void {
         this.#blocked = check(method, url) !== null
+        this.#failed = false
         super.open(method, url, async, username, password)
       }
       override send(body?: Document | XMLHttpRequestBodyInit | null): void {
         if (!this.#blocked) return super.send(body)
-        // A network error: status 0, as when the server is not there.
-        queueMicrotask(() => this.dispatchEvent(new ProgressEvent('error')))
+        queueMicrotask(() => this.#fail())
+      }
+      /** A network error: status 0 and the events of a browser when the server is not there. */
+      #fail(): void {
+        this.#failed = true
+        this.dispatchEvent(new Event('readystatechange'))
+        this.dispatchEvent(new ProgressEvent('error'))
+        this.dispatchEvent(new ProgressEvent('loadend'))
       }
     }
   }
