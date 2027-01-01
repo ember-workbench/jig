@@ -65,7 +65,7 @@ module('Integration | docs pages', function (hooks) {
     await page.code.should.include("name: 'UI/Button'")
   })
 
-  test('a docs page highlights the source of each story, and the code of its prose', async function (assert) {
+  test('a docs page highlights the source of each story, and the code of its prose', async function () {
     await show(this.owner, 'UI/Docs')
     const page = new DocsPageHarness(ember())
     await page.tokens('keyword').should.include('export')
@@ -85,7 +85,7 @@ module('Integration | docs pages', function (hooks) {
     await page.tokens('keyword').should.not.have.length(0)
   })
 
-  test('a story source without highlight from the Vite plugin shows as text', async function (assert) {
+  test('a story source without highlight from the Vite plugin shows as text', async function () {
     const old = {
       story: { name: 'Old/Plain' },
       template: <template>Plain</template>,
@@ -120,7 +120,7 @@ module('Integration | docs pages', function (hooks) {
     await page.storiesWithActionsListed.should.equal(4)
   })
 
-  test('a story with setup is not shown inline: the page links to it', async function (assert) {
+  test('a story with setup is not shown inline: the page links to it', async function () {
     const registry = buildRegistry(withDocs(stories, docs) as Record<string, StoryModule>)
     const runner = new StoryRunner({ owner: this.owner, registry })
     await render(<template><StoryView @runner={{runner}} /></template>)
@@ -196,7 +196,7 @@ module('Integration | docs pages', function (hooks) {
     assert.true(module.__jigSource!.startsWith('---\nname: Markdown/Badge'))
   })
 
-  test('a Kolay-style docs page embeds a story, renders a live block, and shows its code', async function (assert) {
+  test('a Kolay-style docs page embeds a story, renders a live block, and shows its code', async function () {
     await show(this.owner, 'Markdown/Docs')
     const page = new DocsPageHarness(ember())
     await new BadgeHarness(ember()).first().text.should.include('New (3)')

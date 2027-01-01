@@ -117,6 +117,8 @@ export default class ShellView extends Component<Signature> {
             aria-valuenow={{this.panelsHeight}}
             aria-valuemin="120"
             tabindex="0"
+            {{! A drag starts when the pointer goes down. }}
+            {{! eslint-disable-next-line ember/template-no-pointer-down-event-binding }}
             {{on "pointerdown" this.startDrag}}
             {{on "pointermove" this.drag}}
             {{on "pointerup" this.endDrag}}

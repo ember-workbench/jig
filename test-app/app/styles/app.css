@@ -41,3 +41,16 @@ body {
 .name-list li {
   padding-block: 0.375rem;
 }
+
+/* The decorator of `Examples/Decorated`, and the page of `Examples/Layout/Fullscreen`. */
+.demo-frame {
+  padding: 2rem;
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+}
+
+.demo-page-header {
+  padding: 1rem;
+  color: #fff;
+  background: #0f172a;
+}

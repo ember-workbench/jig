@@ -59,7 +59,7 @@ module('Integration | StoryRunner', function (hooks) {
     )
   })
 
-  test('it applies the args it is given, normalized', async function (assert) {
+  test('it applies the args it is given, normalized', async function () {
     const { show } = await stage(this.owner)
     await show('UI/Button', { label: 'Go', size: 'huge', disabled: 'true' })
     const button = new DemoButtonHarness(ember())
@@ -68,7 +68,7 @@ module('Integration | StoryRunner', function (hooks) {
     await button.joinery().should.include({ size: 'default' })
   })
 
-  test('an arg change updates the story and keeps its state', async function (assert) {
+  test('an arg change updates the story and keeps its state', async function () {
     const { show, runner } = await stage(this.owner)
     await show('UI/Counter')
     const counter = new CounterHarness(ember())
@@ -82,7 +82,7 @@ module('Integration | StoryRunner', function (hooks) {
     await counter.count.should.equal(6)
   })
 
-  test('a story that is shown again starts new, with default args', async function (assert) {
+  test('a story that is shown again starts new, with default args', async function () {
     const { show } = await stage(this.owner)
     await show('UI/Counter', { step: 4 })
     const counter = new CounterHarness(ember())
@@ -101,7 +101,7 @@ module('Integration | StoryRunner', function (hooks) {
     assert.strictEqual(action?.type === 'action' && action.entry.message, 'count is 1')
   })
 
-  test('it mocks services for one story only', async function (assert) {
+  test('it mocks services for one story only', async function () {
     const { show } = await stage(this.owner)
     const greeting = new GreetingHarness(ember())
     await show('App/Greeting/Signed in')
@@ -110,7 +110,7 @@ module('Integration | StoryRunner', function (hooks) {
     await greeting.text.should.equal('You are signed out.')
   })
 
-  test('it wraps a story in its decorators and the global ones', async function (assert) {
+  test('it wraps a story in its decorators and the global ones', async function () {
     const Frame: TOC<{ Blocks: { default: [] } }> = <template>
       <section data-testid="global">{{yield}}</section>
     </template>
@@ -382,7 +382,7 @@ module('Integration | StoryRunner', function (hooks) {
     await assert.rejects(ended!, failure)
   })
 
-  test('a harness state from a control puts the component in that state', async function (assert) {
+  test('a harness state from a control puts the component in that state', async function () {
     const { show, runner } = await stage(this.owner)
     await show('UI/Disclosure')
     const disclosure = new DisclosureHarness(ember())
@@ -401,7 +401,7 @@ module('Integration | StoryRunner', function (hooks) {
     await disclosure.content.should.be.null()
   })
 
-  test('a link with a harness state opens the story in that state', async function (assert) {
+  test('a link with a harness state opens the story in that state', async function () {
     const { show } = await stage(this.owner)
     await show('UI/Disclosure', { harnessState: 'open' })
     await new DisclosureHarness(ember()).content.should.not.be.null()

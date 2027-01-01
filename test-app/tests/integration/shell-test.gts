@@ -54,7 +54,7 @@ module('Integration | Shell', function (hooks) {
 
   async function open(options: Partial<JigOptions> = {}, stories = registry) {
     posted = []
-    jig = new ShellController(
+    const opened = new ShellController(
       stories,
       {
         App: Application,
@@ -67,7 +67,8 @@ module('Integration | Shell', function (hooks) {
       },
       builtInPlugins(options),
     )
-    await render(<template><ShellView @jig={{jig}} /></template>)
+    jig = opened
+    await render(<template><ShellView @jig={{opened}} /></template>)
     await fromCanvas({ type: 'ready' })
     shell = new JigHarness(ember())
   }
@@ -91,7 +92,7 @@ module('Integration | Shell', function (hooks) {
     await settled()
   }
 
-  test('it lists the stories as a tree and filters them', async function (assert) {
+  test('it lists the stories as a tree and filters them', async function () {
     await open()
     await shell.title.should.equal('Test Jig')
     await shell.listedStories.should.have.length(registry.names.length)
@@ -119,7 +120,7 @@ module('Integration | Shell', function (hooks) {
     })
   })
 
-  test('the phase badge follows the canvas, and a failure shows', async function (assert) {
+  test('the phase badge follows the canvas, and a failure shows', async function () {
     await open()
     await select('UI/Button')
     await shell.phase.should.equal('Loading')
@@ -157,13 +158,13 @@ module('Integration | Shell', function (hooks) {
     assert.strictEqual(location.hash, '#/story/UI/Button')
   })
 
-  test('a story without controls says so', async function (assert) {
+  test('a story without controls says so', async function () {
     await open()
     await select('UI/Link')
     await shell.panelText.should.equal('This story has no controls.')
   })
 
-  test('the Actions panel shows the log, with a count on its tab', async function (assert) {
+  test('the Actions panel shows the log, with a count on its tab', async function () {
     await open()
     await select('UI/Counter')
     await shell.openPanel('Actions')
@@ -402,7 +403,7 @@ module('Integration | Shell', function (hooks) {
     assert.dom('[data-jig-shell]').doesNotHaveClass('jig-shell--dragging')
   })
 
-  test('it lists the requests that the canvas blocked', async function (assert) {
+  test('it lists the requests that the canvas blocked', async function () {
     await open()
     await select('Examples/Blocked request')
     await fromCanvas({ type: 'blocked', method: 'GET', url: '/api/things' })
@@ -433,7 +434,7 @@ module('Integration | Shell', function (hooks) {
     assert.strictEqual(sent.type === 'globals' && sent.globals.background, 'gray')
   })
 
-  test('the shell theme is light, dark or the system one, and the browser remembers it', async function (assert) {
+  test('the shell theme is light, dark or the system one, and the browser remembers it', async function () {
     await open()
     await shell.shellTheme.should.be.null()
     await shell.useTool('Jig theme', 'dark')
@@ -552,7 +553,7 @@ module('Integration | Shell', function (hooks) {
     assert.false(posted.some(message => message.type === 'a11y'))
   })
 
-  test('the Source panel shows the story file', async function (assert) {
+  test('the Source panel shows the story file', async function () {
     await open()
     await select('UI/Button')
     await shell.openPanel('Source')
@@ -560,7 +561,7 @@ module('Integration | Shell', function (hooks) {
     await shell.source.source.should.include('<DemoButton')
   })
 
-  test('the Source panel highlights the story file', async function (assert) {
+  test('the Source panel highlights the story file', async function () {
     await open()
     await select('UI/Button')
     await shell.openPanel('Source')

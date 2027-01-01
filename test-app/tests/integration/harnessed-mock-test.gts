@@ -146,7 +146,7 @@ module('Integration | harnessed mocks', function (hooks) {
     runner.machine.stop()
   })
 
-  test('a scenario change installs the other handlers and renders the story again', async function (assert) {
+  test('a scenario change installs the other handlers and renders the story again', async function () {
     const { runner, show, names } = await stage(this.owner)
     await show('Mock/Scenarios')
     await names.names.should.eql(['Ada', 'Grace'])
@@ -174,7 +174,7 @@ module('Integration | harnessed mocks', function (hooks) {
     runner.machine.stop()
   })
 
-  test('a harness with `get mocks()` gives its backend to the story', async function (assert) {
+  test('a harness with `get mocks()` gives its backend to the story', async function () {
     const { runner, show, names } = await stage(this.owner)
     await show('Mock/Harness')
     await names.names.should.eql(['From the harness'])
@@ -182,7 +182,7 @@ module('Integration | harnessed mocks', function (hooks) {
     runner.machine.stop()
   })
 
-  test('mocks for every story come from the runner options, and a story can override them', async function (assert) {
+  test('mocks for every story come from the runner options, and a story can override them', async function () {
     const { runner, show, names } = await stage(this.owner, [
       http.get('/api/things', () => json([{ name: 'Global' }])),
     ])
