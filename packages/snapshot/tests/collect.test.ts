@@ -22,6 +22,7 @@ const state = vi.hoisted(() => ({
   calls: [] as string[],
   media: [] as string[],
   noBrowser: false,
+  pageOptions: undefined as unknown,
 }))
 
 vi.mock('playwright', () => ({
@@ -29,7 +30,10 @@ vi.mock('playwright', () => ({
     launch: async () => {
       if (state.noBrowser) throw new Error('no browser')
       return {
-        newPage: async () => makePage(),
+        newPage: async (options: unknown) => {
+          state.pageOptions = options
+          return makePage()
+        },
         close: async () => {
           state.closed += 1
         },
@@ -248,6 +252,7 @@ describe('exportDesignSystem', () => {
       title: 'Mine',
       viewport: { width: 10, height: 20 },
     })
+    expect(state.pageOptions).toEqual({ viewport: { width: 10, height: 20 } })
     expect(dump(dir, report, report.files)).toMatchSnapshot()
   })
 

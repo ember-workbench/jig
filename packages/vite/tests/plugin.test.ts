@@ -37,11 +37,12 @@ describe('story source', () => {
     const html = (await highlighter(['gts']))(code, 'gts')
     expect(html).toContain('<span class="jig-code-keyword">export</span>')
     expect(gts).toContain(`export const __jigSourceHtml = ${JSON.stringify(html)}`)
-    const ts = 'export const story: { name: string } = { name: "A" }'
+    // `<template>` is a type in TypeScript, and a tag in gts: each language has its own colours.
+    const ts = 'type template = string\nconst a = <template>x'
     const out = (await hook(source!, 'transform')(ts, '/app/b.story.ts')) as string
-    expect(out).toContain(
-      `export const __jigSourceHtml = ${JSON.stringify((await highlighter(['ts']))(ts, 'ts'))}`,
-    )
+    const tsHtml = (await highlighter(['ts']))(ts, 'ts')
+    expect(tsHtml).not.toBe((await highlighter(['gts']))(ts, 'gts'))
+    expect(out).toContain(`export const __jigSourceHtml = ${JSON.stringify(tsHtml)}`)
   })
 })
 

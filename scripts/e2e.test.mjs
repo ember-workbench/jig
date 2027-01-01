@@ -161,13 +161,28 @@ test('the Network panel shows a blocked request in red', async () => {
   await open('#/story/Examples/Blocked%20request')
   await canvas().getByText('the API answered 404').waitFor()
   await page.getByRole('tab', { name: /Network/ }).click()
-  await page.locator('[data-jig-request][data-jig-blocked="true"]').getByText('Blocked').waitFor()
+  const cell = page.locator('[data-jig-request][data-jig-blocked="true"]').getByText('Blocked')
+  await cell.waitFor()
+  assert.equal(await cell.evaluate(el => getComputedStyle(el).color), 'rgb(185, 28, 28)')
   await page.close()
 })
 
 test('a link in a story does not replace the story', async () => {
   await open('#/story/UI/Link')
+  const ignored = page.waitForEvent('console', {
+    predicate: message => message.text().includes('Ignored a transition to the "about" route'),
+    timeout: 5000,
+  })
   await canvas().getByRole('link', { name: 'About' }).click()
+  await ignored
+  // The link of a route that is open has the class `active`. The transition ends before this frame.
+  const active = await canvas()
+    .locator('body')
+    .evaluate(async body => {
+      for (const _ of [1, 2]) await new Promise(frame => globalThis.requestAnimationFrame(frame))
+      return body.querySelectorAll('a.active').length
+    })
+  assert.equal(active, 0)
   await canvas().getByText('A link to an app route renders').waitFor()
   await page.close()
 })
@@ -550,7 +565,17 @@ test('with reduced motion, the showcase plays once and stops', async () => {
   page = await newPage({ reducedMotion: 'reduce' })
   await page.goto(`${url}?jig-canvas&showcase&story=${encodeURIComponent('UI/Counter/Adds twice')}`)
   await page.getByRole('status').getByText('4').waitFor()
+  // A loop shows the story again: the page changes, and the count goes from 0 to 4 again.
+  await page.evaluate(() => {
+    globalThis.changes = 0
+    new MutationObserver(() => globalThis.changes++).observe(document.body, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    })
+  })
   await page.waitForTimeout(4000)
+  assert.equal(await page.evaluate(() => globalThis.changes), 0)
   assert.equal(await page.getByRole('status').textContent(), '4')
   await page.close()
 })

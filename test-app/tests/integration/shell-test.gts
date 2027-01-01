@@ -52,10 +52,10 @@ module('Integration | Shell', function (hooks) {
     await settled()
   }
 
-  async function open(options: Partial<JigOptions> = {}) {
+  async function open(options: Partial<JigOptions> = {}, stories = registry) {
     posted = []
     jig = new ShellController(
-      registry,
+      stories,
       {
         App: Application,
         config,
@@ -541,6 +541,15 @@ module('Integration | Shell', function (hooks) {
     await shell.openPanel('Accessibility')
     await fromCanvas({ type: 'a11y:failed', message: 'axe is not there' })
     await shell.panelText.should.include('axe is not there')
+
+    jig.destroy()
+    const off = { name: 'No check', parameters: { a11y: { disable: true } } }
+    await open({}, buildRegistry({ off: { story: off, template: <template></template> } }))
+    await select('No check')
+    await fromCanvas({ type: 'phase', story: 'No check', phase: 'ready' })
+    await shell.openPanel('Accessibility')
+    await shell.panelText.should.equal('This story turns the check off.')
+    assert.false(posted.some(message => message.type === 'a11y'))
   })
 
   test('the Source panel shows the story file', async function (assert) {
