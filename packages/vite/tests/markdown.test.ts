@@ -255,10 +255,11 @@ describe('a *.story.md story', () => {
   })
 
   it('takes the fence marked story over the first one', () => {
-    const marked = md.replace('```gts\n', '```css\nb {}\n```\n\n```gts story\n')
+    const marked = md.replace('```gts\n', '```gts\n<i>first</i>\n```\n\n```gts story\n')
     const code = storyModule(marked, 'badge.story.md')
-    expect(code).toContain('export const template = <template>')
-    expect(templates(code)).toContain('<DemoBadge')
+    const template = /^export const template = <template>([\s\S]*?)<\/template>/m.exec(code)![1]!
+    expect(template).toContain('<DemoBadge')
+    expect(template).not.toContain('first')
   })
 
   it('leaves out each part that the file does not give', () => {
