@@ -1,5 +1,12 @@
 # @jig-ts/warp-drive
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [fa6bfa9]
+  - @jig-ts/core@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes

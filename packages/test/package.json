@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/test",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Jig stories as tests: one QUnit test for each story, with its play function.",
   "keywords": [
     "ember",

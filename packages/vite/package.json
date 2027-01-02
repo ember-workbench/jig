@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/vite",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "The Vite plugin for Jig: the stories page on the dev server, the static build, and story sources.",
   "keywords": [
     "ember",

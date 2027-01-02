@@ -1,5 +1,11 @@
 # @jig-ts/core
 
+## 0.3.1
+
+### Patch Changes
+
+- fa6bfa9: A blocked `XMLHttpRequest` now ends as a real network error does: `readyState` becomes 4, and the `readystatechange` and `loadend` events come. Before, only the `error` event came, so code that waits for one of the others never ended.
+
 ## 0.3.0
 
 ### Minor Changes
