@@ -8,6 +8,7 @@
   },
   "license": "MIT",
   "scripts": {
+    "build:pages": "pnpm build && pnpm site:build && node scripts/scribe-palette/index.mjs && cp -R docs/site _site && npx -y @skillsaw/cli@0.6 publish tree --assets files --out _site/docs",
     "build": "tsc --build --force && pnpm -r --filter './packages/*' run build && tsc --build --force tsconfig.dependents.json",
     "typecheck": "tsc --build && tsc --build tsconfig.dependents.json && pnpm typecheck:tools && pnpm -r --filter @jig-ts/ember --filter test-app run typecheck",
     "typecheck:tools": "tsc -p tsconfig.tools.json",
