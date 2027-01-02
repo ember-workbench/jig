@@ -1,7 +1,0 @@
-{
-  "repo": "ember-workbench/jig",
-  "npm": {
-    "packages": "packages/*"
-  },
-  "pages": true
-}
