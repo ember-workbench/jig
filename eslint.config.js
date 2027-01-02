@@ -28,7 +28,6 @@ export default tseslint.config(
       'docs/**',
       // The Ember Workbench footer kit: a copy, kept as the kit writes it.
       'scripts/workbench-footer/**',
-      'scripts/release-kit/**',
       // The copy of buildIndex from the Scribe bundle (scripts/scribe-palette/sync.mjs).
       'scripts/scribe-palette/build-index.mjs',
       // Templates that `jig init` copies into an app.
