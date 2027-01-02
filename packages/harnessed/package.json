@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/harnessed",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Jig with harnessed: play functions that drive a component through its harness, harnesses for the Jig shell, and backend mocks for stories.",
   "keywords": [
     "ember",

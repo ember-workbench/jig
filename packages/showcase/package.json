@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/showcase",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "<jig-showcase>: a Jig story that plays itself, in any web page.",
   "keywords": [
     "ember",

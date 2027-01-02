@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Jig without Ember: story types, controls, the story registry, the shell-canvas channel and the shell machine.",
   "keywords": [
     "ember",

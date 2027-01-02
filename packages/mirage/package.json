@@ -1,6 +1,6 @@
 {
   "name": "@jig-ts/mirage",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A Mirage server for each Jig story: it starts before the story and shuts down after it.",
   "keywords": [
     "ember",
